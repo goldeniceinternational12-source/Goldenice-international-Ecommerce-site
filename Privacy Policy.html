@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B6914;
+            --black: #0A0A0A;
+            --charcoal: #1C1C1C;
+            --gray: #888888;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+            --cream: #FAF8F5;
+            --border: #EAEAEA;
+            --success: #2E7D32;
+            --danger: #C62828;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            color: var(--black);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: var(--gold);
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--black);
+            color: var(--white);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920') center/cover;
+            opacity: 0.12;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--light-gray);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--gold-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
+        }
+
+        /* Sidebar TOC */
+        .toc-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .toc-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .toc-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .toc-card h3 i {
+            color: var(--gold);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 0.3rem;
+        }
+
+        .toc-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.7rem 0.8rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .toc-link:hover {
+            background: var(--cream);
+            color: var(--gold);
+        }
+
+        .toc-link.active {
+            background: var(--black);
+            color: var(--white);
+            border-left-color: var(--gold);
+        }
+
+        .toc-number {
+            width: 24px;
+            height: 24px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .toc-link.active .toc-number {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .toc-progress {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .toc-progress-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 10px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        /* Content */
+        .content-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .policy-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 120px;
+        }
+
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        .section-header:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .section-title-area {
+            flex: 1;
+        }
+
+        .section-title-area h2 {
+            font-size: 1.4rem;
+            color: var(--black);
+            margin-bottom: 0.2rem;
+        }
+
+        .section-title-area .section-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .section-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--gray);
+        }
+
+        .section-toggle:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .section-toggle.rotated {
+            transform: rotate(180deg);
+        }
+
+        .section-body {
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+            opacity: 1;
+        }
+
+        .section-body.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .section-body p {
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .section-body strong {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .section-body ul, .section-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-body li {
+            margin-bottom: 0.6rem;
+        }
+
+        .section-body a {
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .section-body a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        .highlight-box {
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--charcoal);
+        }
+
+        .data-table tr:hover td {
+            background: var(--cream);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--light-gray);
+            color: var(--charcoal);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.4rem;
+        }
+
+        .tag.gold {
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--gold-dark);
+        }
+
+        /* Cookie Consent */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 -4px 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            padding: 1.5rem 2rem;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cookie-banner.visible {
+            transform: translateY(0);
+        }
+
+        .cookie-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cookie-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--black);
+        }
+
+        .cookie-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .cookie-text a {
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .cookie-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .cookie-btn.primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .cookie-btn.primary:hover {
+            background: var(--gold);
+        }
+
+        .cookie-btn.secondary {
+            background: var(--cream);
+            color: var(--charcoal);
+            border: 1px solid var(--border);
+        }
+
+        .cookie-btn.secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: var(--black);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800') center/cover;
+            opacity: 0.1;
+        }
+
+        .contact-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-cta p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--gold);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background: var(--gold-dark);
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar, .toc-sidebar, .cookie-banner, .back-to-top, .footer {
+                display: none;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .content-section {
+                box-shadow: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .toc-sidebar {
+                position: relative;
+                top: 0;
+            }
+            .toc-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .toc-item {
+                margin-bottom: 0;
+            }
+            .toc-link {
+                white-space: nowrap;
+            }
+            .toc-progress {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .content-section {
+                padding: 1.5rem;
+            }
+            .section-header {
+                flex-wrap: wrap;
+            }
+            .cookie-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .data-table {
+                font-size: 0.8rem;
+            }
+            .data-table th, .data-table td {
+                padding: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .section-title-area h2 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-logo">G</div>
+                <div>
+                    <div class="brand-name">Goldenice</div>
+                    <div class="brand-tagline">International</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./newarrivals.html">New Arrivals</a></li>
+                <li><a href="./mens.html">Men</a></li>
+                <li><a href="./womenwears.html">Women</a></li>
+                <li><a href="./kids.html">Kids</a></li>
+                <li><a href="./top sales.html">Sale</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-icon"><i class="fas fa-search"></i></button>
+                <button class="nav-icon">
+                <a href="./sign in.html"><i class="fas fa-user"></i></a>    </button>
+                <button class="nav-icon">
+                <a href="./bag.html"><i class="fas fa-shopping-bag"></i></a></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="./index.html">Home</a> <span>/</span>
+                n>
+                <span>Privacy Policy</span>
+            </div>
+            <h1>Privacy <span>Policy</span></h1>
+            <p>Your privacy matters to us. This policy explains how Goldenice International collects, uses, and protects your personal information.</p>
+            <div class="last-updated">
+                <i class="fas fa-calendar-check"></i>
+                Last Updated: May 5, 2026
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Table of Contents -->
+        <aside class="toc-sidebar">
+            <div class="toc-card">
+                <h3><i class="fas fa-list-ul"></i> Contents</h3>
+                <ul class="toc-list" id="tocList">
+                    <li class="toc-item">
+                        <a href="#introduction" class="toc-link active" onclick="setActive(this)">
+                            <span class="toc-number">1</span>
+                            Introduction
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#information-collected" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">2</span>
+                            Information We Collect
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#how-we-use" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">3</span>
+                            How We Use Information
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#cookies" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">4</span>
+                            Cookies & Tracking
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#data-sharing" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">5</span>
+                            Data Sharing
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#data-security" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">6</span>
+                            Data Security
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#your-rights" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">7</span>
+                            Your Rights
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#retention" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">8</span>
+                            Data Retention
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#children" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">9</span>
+                            Children's Privacy
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#changes" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">10</span>
+                            Policy Changes
+                        </a>
+                    </li>
+                    <li class="toc-item">
+                        <a href="#contact" class="toc-link" onclick="setActive(this)">
+                            <span class="toc-number">11</span>
+                            Contact Us
+                        </a>
+                    </li>
+                </ul>
+                <div class="toc-progress">
+                    <div class="toc-progress-label">
+                        <span>Reading progress</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Policy Content -->
+        <div class="content-section">
+            
+            <!-- Section 1 -->
+            <section class="policy-section" id="introduction">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">1</div>
+                    <div class="section-title-area">
+                        <h2>Introduction</h2>
+                        <span class="section-meta">Scope and acceptance of this policy</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>Welcome to Goldenice International. We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <strong>www.goldeniceintl.com</strong>, use our mobile application, or engage with our services.</p>
+                    
+                    <div class="highlight-box">
+                        <p><strong>Important:</strong> By accessing or using our services, you agree to the terms of this Privacy Policy. If you do not agree, please discontinue use of our platform immediately.</p>
+                    </div>
+
+                    <p>This policy applies to all visitors, customers, partners, and affiliates of Goldenice International, including users from the European Economic Area (EEA), United Kingdom, United States, and other jurisdictions. We comply with applicable data protection laws including the General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and other regional regulations.</p>
+
+                    <p>We may update this policy periodically. The "Last Updated" date at the top of this page indicates when the most recent changes were made. We encourage you to review this policy regularly.</p>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="policy-section" id="information-collected">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">2</div>
+                    <div class="section-title-area">
+                        <h2>Information We Collect</h2>
+                        <span class="section-meta">Types of personal and non-personal data</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>We collect several categories of information to provide and improve our services:</p>
+
+                    <h3 style="font-size: 1.1rem; margin: 1.5rem 0 1rem; color: var(--black);">2.1 Personal Information You Provide</h3>
+                    <ul>
+                        <li><strong>Account Information:</strong> Name, email address, phone number, shipping/billing address, date of birth</li>
+                        <li><strong>Payment Information:</strong> Credit card details, bank account information, billing address (processed securely via PCI-DSS compliant providers)</li>
+                        <li><strong>Profile Data:</strong> Preferences, size information, style preferences, wishlist items</li>
+                        <li><strong>Communications:</strong> Customer service inquiries, feedback, survey responses, email correspondence</li>
+                        <li><strong>Partner Data:</strong> Business name, tax ID, trade references (for wholesale and affiliate partners)</li>
+                    </ul>
+
+                    <h3 style="font-size: 1.1rem; margin: 1.5rem 0 1rem; color: var(--black);">2.2 Automatically Collected Information</h3>
+                    <ul>
+                        <li><strong>Device Information:</strong> IP address, browser type, operating system, device identifiers</li>
+                        <li><strong>Usage Data:</strong> Pages visited, time spent, click patterns, products viewed, cart activity</li>
+                        <li><strong>Location Data:</strong> General geographic location derived from IP address (with consent for precise GPS)</li>
+                        <li><strong>Cookies & Similar Technologies:</strong> See Section 4 for detailed information</li>
+                    </ul>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Data Category</th>
+                                <th>Source</th>
+                                <th>Purpose</th>
+                                <th>Legal Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Identity & Contact</td>
+                                <td>Directly from you</td>
+                                <td>Order fulfillment, account management</td>
+                                <td><span class="tag gold">Contract</span></td>
+                            </tr>
+                            <tr>
+                                <td>Financial</td>
+                                <td>Directly from you</td>
+                                <td>Payment processing, fraud prevention</td>
+                                <td><span class="tag gold">Contract</span></td>
+                            </tr>
+                            <tr>
+                                <td>Technical</td>
+                                <td>Automatic collection</td>
+                                <td>Website optimization, security</td>
+                                <td><span class="tag">Legitimate Interest</span></td>
+                            </tr>
+                            <tr>
+                                <td>Marketing</td>
+                                <td>Directly from you / Consent</td>
+                                <td>Personalized offers, newsletters</td>
+                                <td><span class="tag">Consent</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="policy-section" id="how-we-use">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">3</div>
+                    <div class="section-title-area">
+                        <h2>How We Use Your Information</h2>
+                        <span class="section-meta">Purposes and legal bases for processing</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>We use your personal information for the following purposes:</p>
+
+                    <ol>
+                        <li><strong>To Process Orders:</strong> Fulfilling purchases, processing payments, arranging shipping, providing order updates, and handling returns or exchanges.</li>
+                        
+                        <li><strong>To Manage Your Account:</strong> Creating and maintaining your account, authenticating logins, saving preferences, and providing customer support.</li>
+                        
+                        <li><strong>To Improve Our Services:</strong> Analyzing usage patterns, conducting market research, testing new features, and enhancing user experience.</li>
+                        
+                        <li><strong>To Communicate With You:</strong> Sending transactional emails (order confirmations, shipping notifications), responding to inquiries, and providing customer service.</li>
+                        
+                        <li><strong>For Marketing (With Consent):</strong> Sending promotional emails, personalized product recommendations, style guides, and special offers. You may opt out at any time.</li>
+                        
+                        <li><strong>For Security & Fraud Prevention:</strong> Detecting and preventing fraudulent transactions, unauthorized access, and other illegal activities.</li>
+                        
+                        <li><strong>For Legal Compliance:</strong> Complying with applicable laws, regulations, legal processes, and enforceable governmental requests.</li>
+                    </ol>
+
+                    <div class="highlight-box">
+                        <p><strong>Marketing Preferences:</strong> You can update your marketing preferences at any time by visiting your <a href="#">Account Settings</a> or clicking the "Unsubscribe" link in any promotional email.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="policy-section" id="cookies">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">4</div>
+                    <div class="section-title-area">
+                        <h2>Cookies & Tracking Technologies</h2>
+                        <span class="section-meta">How we use cookies and your choices</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>Goldenice International uses cookies and similar tracking technologies to enhance your browsing experience, analyze site traffic, and personalize content.</p>
+
+                    <h3 style="font-size: 1.1rem; margin: 1.5rem 0 1rem; color: var(--black);">4.1 Types of Cookies We Use</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cookie Type</th>
+                                <th>Purpose</th>
+                                <th>Duration</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Essential</strong></td>
+                                <td>Required for website functionality</td>
+                                <td>Session / 1 year</td>
+                                <td>Cart ID, Login session</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Functional</strong></td>
+                                <td>Remember preferences and settings</td>
+                                <td>1 year</td>
+                                <td>Language, Currency</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Analytics</strong></td>
+                                <td>Understand usage and improve site</td>
+                                <td>2 years</td>
+                                <td>Google Analytics</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marketing</strong></td>
+                                <td>Deliver relevant advertisements</td>
+                                <td>90 days</td>
+                                <td>Facebook Pixel</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 style="font-size: 1.1rem; margin: 1.5rem 0 1rem; color: var(--black);">4.2 Third-Party Tracking</h3>
+                    <p>We partner with trusted third parties who may set cookies:</p>
+                    <ul>
+                        <li><strong>Google Analytics:</strong> For website traffic analysis (anonymized IP where required)</li>
+                        <li><strong>Facebook/Meta:</strong> For targeted advertising and conversion tracking</li>
+                        <li><strong>Klaviyo:</strong> For email marketing automation</li>
+                        <li><strong>Stripe / PayPal:</strong> For secure payment processing</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>Managing Cookies:</strong> You can manage cookie preferences through our <a href="#" onclick="showCookieSettings()">Cookie Settings</a> or your browser settings. Note that disabling essential cookies may affect site functionality.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="policy-section" id="data-sharing">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">5</div>
+                    <div class="section-title-area">
+                        <h2>Data Sharing & Third Parties</h2>
+                        <span class="section-meta">Who we share data with and why</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>We do not sell your personal information. We only share data with third parties under the following circumstances:</p>
+
+                    <ul>
+                        <li><strong>Service Providers:</strong> We engage trusted companies to perform functions on our behalf, including payment processing (Stripe, PayPal), shipping (DHL, FedEx), cloud hosting (AWS), email delivery (Klaviyo), and customer support (Zendesk). These providers have access only to data necessary for their specific function.</li>
+                        
+                        <li><strong>Business Partners:</strong> With your explicit consent, we may share limited data with affiliated brands or partner retailers for co-marketing initiatives.</li>
+                        
+                        <li><strong>Legal Requirements:</strong> We may disclose information if required by law, court order, or governmental regulation, or to protect our rights, property, or safety.</li>
+                        
+                        <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, your data may be transferred as part of the business transaction. We will notify you before your data becomes subject to a different privacy policy.</li>
+                    </ul>
+
+                    <p>All third-party service providers are contractually obligated to maintain confidentiality and security standards consistent with this policy and applicable data protection laws.</p>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="policy-section" id="data-security">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">6</div>
+                    <div class="section-title-area">
+                        <h2>Data Security</h2>
+                        <span class="section-meta">How we protect your information</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>Goldenice International implements industry-standard security measures to protect your personal information:</p>
+
+                    <ul>
+                        <li><strong>Encryption:</strong> All data transmission uses TLS 1.3 encryption. Sensitive data at rest is encrypted using AES-256.</li>
+                        <li><strong>Access Controls:</strong> Role-based access restrictions ensure employees only access data necessary for their job function.</li>
+                        <li><strong>Regular Audits:</strong> We conduct quarterly security assessments and annual penetration testing by independent firms.</li>
+                        <li><strong>PCI-DSS Compliance:</strong> Payment card data is processed through PCI-DSS Level 1 certified providers. We never store full credit card numbers.</li>
+                        <li><strong>Incident Response:</strong> We maintain a documented breach response plan and will notify affected users within 72 hours of discovering any security incident.</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>Your Responsibility:</strong> Please choose a strong, unique password for your account and never share your login credentials. Enable two-factor authentication in your account settings for additional security.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section class="policy-section" id="your-rights">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">7</div>
+                    <div class="section-title-area">
+                        <h2>Your Rights & Choices</h2>
+                        <span class="section-meta">How to exercise your data protection rights</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>Depending on your location, you may have the following rights regarding your personal data:</p>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Right</th>
+                                <th>Description</th>
+                                <th>How to Exercise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Access</strong></td>
+                                <td>Request a copy of your personal data</td>
+                                <td><a href="#">Download My Data</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rectification</strong></td>
+                                <td>Correct inaccurate or incomplete data</td>
+                                <td><a href="#">Edit Profile</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Erasure</strong></td>
+                                <td>Request deletion of your personal data</td>
+                                <td><a href="#">Delete Account</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Restriction</strong></td>
+                                <td>Limit how we process your data</td>
+                                <td>Contact <a href="mailto:goldeniceinternational12@gmail.com">privacy@goldeniceintl.com</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Portability</strong></td>
+                                <td>Receive data in a structured format</td>
+                                <td><a href="#">Export Data</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Objection</strong></td>
+                                <td>Object to processing based on legitimate interests</td>
+                                <td><a href="#">Manage Preferences</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>To exercise any of these rights, please contact us using the information in Section 11. We will respond within 30 days of receiving your request. We may need to verify your identity before processing certain requests.</p>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section class="policy-section" id="retention">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">8</div>
+                    <div class="section-title-area">
+                        <h2>Data Retention</h2>
+                        <span class="section-meta">How long we keep your information</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>We retain your personal data only as long as necessary for the purposes outlined in this policy:</p>
+
+                    <ul>
+                        <li><strong>Account Data:</strong> Retained until you delete your account or for 7 years of inactivity.</li>
+                        <li><strong>Transaction Data:</strong> Retained for 7 years to comply with tax and accounting regulations.</li>
+                        <li><strong>Marketing Data:</strong> Retained until you unsubscribe or opt out, plus 2 years for suppression list compliance.</li>
+                        <li><strong>Communication Records:</strong> Retained for 3 years for customer service quality and dispute resolution.</li>
+                        <li><strong>Analytics Data:</strong> Anonymized after 26 months; raw data deleted.</li>
+                    </ul>
+
+                    <p>When data is no longer needed, we securely delete or anonymize it in accordance with our data retention schedule.</p>
+                </div>
+            </section>
+
+            <!-- Section 9 -->
+            <section class="policy-section" id="children">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">9</div>
+                    <div class="section-title-area">
+                        <h2>Children's Privacy</h2>
+                        <span class="section-meta">Protections for minors</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>Goldenice International does not knowingly collect personal information from children under 16 years of age. Our website and services are directed to individuals who are at least 16 years old or have parental consent.</p>
+
+                    <p>If you are a parent or guardian and believe your child has provided us with personal information without your consent, please contact us immediately at <a href="mailto:goldeniceinternational12@gmail.com">privacy@goldeniceintl.com</a>. We will promptly delete such information from our records.</p>
+
+                    <p>For our children's clothing line (ages 4–14), purchases must be made by an adult parent or guardian who provides their own information for order processing.</p>
+                </div>
+            </section>
+
+            <!-- Section 10 -->
+            <section class="policy-section" id="changes">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">10</div>
+                    <div class="section-title-area">
+                        <h2>Changes to This Policy</h2>
+                        <span class="section-meta">How we notify you of updates</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or service offerings.</p>
+
+                    <ul>
+                        <li><strong>Material Changes:</strong> For significant changes, we will notify you via email at least 30 days before the changes take effect.</li>
+                        <li><strong>Minor Changes:</strong> For non-material updates, we will update the "Last Updated" date at the top of this page.</li>
+                        <li><strong>Continued Use:</strong> Your continued use of our services after changes constitutes acceptance of the revised policy.</li>
+                    </ul>
+
+                    <p>We encourage you to review this policy periodically. Previous versions are available upon request.</p>
+                </div>
+            </section>
+
+            <!-- Section 11 -->
+            <section class="policy-section" id="contact">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">11</div>
+                    <div class="section-title-area">
+                        <h2>Contact Us</h2>
+                        <span class="section-meta">How to reach our privacy team</span>
+                    </div>
+                    <button class="section-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="section-body">
+                    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection Officer:</p>
+
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:goldeniceinternational12@gmail.com">privacy@goldeniceintl.com</a></li>
+                        <li><strong>Postal Address:</strong><br>
+                            Goldenice International<br>
+                            Attn: Data Protection Officer<br>
+                            Port-Harcourt, Rivers State<br>
+                            Nigeria<br>
+                            United States</li>
+                        <li><strong>Phone:</strong> 07065151245 (Monday–Friday, 9AM–6PM EST)</li>
+                    </ul>
+
+                    <p>For EU residents, you also have the right to lodge a complaint with your local data protection authority.</p>
+                </div>
+            </section>
+
+            <!-- Contact CTA -->
+            <div class="contact-cta">
+                <div class="contact-cta-content">
+                    <h3>Need clarification?</h3>
+                    <p>Our privacy team is available to answer your questions about data protection and your rights.</p>
+                    <a href="mailto:goldeniceinternational12@gmail.com" class="cta-btn">
+                        <i class="fas fa-envelope"></i> Contact Privacy Team
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-container">
+            <div class="cookie-text">
+                <h4>Your Privacy Choices</h4>
+                <p>We use cookies to enhance your experience, analyze site traffic, and deliver personalized content. By clicking "Accept All," you consent to our use of cookies. <a href="#cookies">Learn more</a></p>
+            </div>
+            <div class="cookie-actions">
+                <button class="cookie-btn secondary" onclick="rejectCookies()">Essential Only</button>
+                <button class="cookie-btn primary" onclick="acceptCookies()">Accept All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./Best Sellers.html">Best Sellers</a></li>
+                    <li><a href="./mens.html">Men's Collection</a></li>
+                    <li><a href="./womenwears.html">Women's Collection</a></li>
+                    <li><a href="./kids.html">Kids Collection</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    
+                    <li><a href="./Terms of Service.html">Terms of Service</a></li>
+                   
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./Sustainability.html">Sustainability</a></li>
+                    <li><a href="./press.html">Press</a></li>
+                    <li><a href="./blog.html">Blog</a></li>
+                </ul>
+            </div>
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Goldenice International. All rights reserved. | <a href="#" style="color: var(--gray);">Privacy Policy</a> | <a href="./Terms of Service.html" style="color: var(--gray);">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Cookie Consent
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('cookieConsent')) {
+                setTimeout(() => {
+                    document.getElementById('cookieBanner').classList.add('visible');
+                }, 1000);
+            }
+            initScrollSpy();
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookieConsent', 'all');
+            document.getElementById('cookieBanner').classList.remove('visible');
+            showToast('Cookies accepted. Enjoy personalized browsing!');
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('cookieConsent', 'essential');
+            document.getElementById('cookieBanner').classList.remove('visible');
+            showToast('Only essential cookies enabled.');
+        }
+
+        function showCookieSettings() {
+            showToast('Cookie settings panel would open here.');
+        }
+
+        // Section Toggle
+        function toggleSection(header) {
+            const body = header.nextElementSibling;
+            const toggle = header.querySelector('.section-toggle');
+            
+            if (body.classList.contains('collapsed')) {
+                body.classList.remove('collapsed');
+                toggle.classList.remove('rotated');
+            } else {
+                body.classList.add('collapsed');
+                toggle.classList.add('rotated');
+            }
+        }
+
+        // TOC Active State
+        function setActive(link) {
+            document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        }
+
+        // Scroll Spy & Progress
+        function initScrollSpy() {
+            const sections = document.querySelectorAll('.policy-section');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            const progressFill = document.getElementById('progressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                // Progress bar
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = Math.min((scrollTop / docHeight) * 100, 100);
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+
+                // Back to top
+                if (scrollTop > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+
+                // Active section
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollTop >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast show';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--black);
+                color: var(--white);
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                font-weight: 500;
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

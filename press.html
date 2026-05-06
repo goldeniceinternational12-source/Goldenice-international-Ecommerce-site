@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenice International | Press & Media Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A68B3C;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --gray: #2A2A2A;
+            --light-gray: #888;
+            --white: #F5F5F5;
+            --cream: #FAF8F3;
+            --border: #e8e4dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            background: var(--charcoal);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            padding: 5rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,98,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,169,98,0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.75);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Press Contact Bar */
+        .contact-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 5%;
+        }
+
+        .contact-bar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .contact-item strong {
+            color: var(--gold-dark);
+        }
+
+        .contact-btn {
+            padding: 10px 24px;
+            background: var(--black);
+            color: var(--gold);
+            border: none;
+            border-radius: 25px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .contact-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--light-gray);
+            font-size: 1.05rem;
+        }
+
+        /* Press Releases */
+        .press-section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .press-filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--charcoal);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--black);
+            color: var(--gold);
+            border-color: var(--black);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--charcoal);
+            padding: 10px 40px 10px 18px;
+            border-radius: 25px;
+            width: 280px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold);
+            width: 320px;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            padding: 8px;
+            font-size: 1.1rem;
+        }
+
+        .press-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .press-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .press-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .press-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .press-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .press-card:hover .press-image img {
+            transform: scale(1.05);
+        }
+
+        .press-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .press-content {
+            padding: 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .press-date {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .press-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .press-excerpt {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .press-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .read-more {
+            color: var(--gold-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: var(--black);
+        }
+
+        .press-share {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .share-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .share-btn:hover {
+            background: var(--black);
+            color: var(--gold);
+            border-color: var(--black);
+        }
+
+        /* Media Kit */
+        .mediakit-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+            color: var(--white);
+        }
+
+        .mediakit-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .mediakit-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .mediakit-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .boilerplate {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .boilerplate h3 {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .boilerplate-text {
+            color: rgba(255,255,255,0.85);
+            line-height: 1.9;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .copy-btn {
+            padding: 10px 24px;
+            background: rgba(201,169,98,0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .assets-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .asset-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .asset-card:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .asset-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(201,169,98,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .asset-info h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+            color: var(--white);
+        }
+
+        .asset-info p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .asset-size {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Coverage */
+        .coverage-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .coverage-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .coverage-card {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .coverage-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+
+        .coverage-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .coverage-quote {
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .coverage-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--light-gray);
+        }
+
+        .coverage-link {
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .coverage-link:hover {
+            color: var(--black);
+        }
+
+        /* Company Facts */
+        .facts-section {
+            padding: 5rem 5%;
+            background: var(--cream);
+        }
+
+        .facts-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .fact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .fact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .fact-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .fact-label {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 280px;
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--cream);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--black);
+            color: var(--gold);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-category {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-date {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .modal-text {
+            color: var(--charcoal);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .modal-text p {
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--black);
+            color: var(--gold);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 5000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.2rem; }
+            .press-grid { grid-template-columns: 1fr; }
+            .mediakit-grid { grid-template-columns: 1fr; }
+            .facts-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+            .gallery-item.wide { grid-column: span 2; }
+            .gallery-item.tall { grid-row: span 1; }
+            .nav-links { display: none; }
+            .contact-bar-inner { flex-direction: column; text-align: center; }
+            .press-filters { flex-direction: column; align-items: stretch; }
+            .search-box input { width: 100%; }
+            .search-box input:focus { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">For press inquiries: press@goldenice.com | Response within 24 hours</div>
+        <nav>
+            <a href="#" class="brand">Goldenice <span>International</span></a>
+            <ul class="nav-links">
+               
+                <li><a href="./Sustainability.html">Sustainability</a></li>
+                <li><a href="#" class="active">Press</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Newsroom</div>
+            <h1>Press & Media Center</h1>
+            <p>Official news, brand assets, and press resources for journalists, editors, and content creators covering Goldenice International.</p>
+        </div>
+    </section>
+
+    <!-- Contact Bar -->
+    <section class="contact-bar">
+        <div class="contact-bar-inner">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span><strong>Press:</strong> goldeniceinternational12@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span><strong>Media Line:</strong> 07040856276</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span><strong>HQ:</strong> Nigeria</span>
+                </div>
+            </div>
+            <a href="#mediakit" class="contact-btn">Download Media Kit</a>
+        </div>
+    </section>
+
+    <!-- Press Releases -->
+    <section class="press-section">
+        <div class="section-header">
+            <h2>Latest Press Releases</h2>
+            <p>Official announcements, collection launches, and company news.</p>
+        </div>
+        
+        <div class="press-filters">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterPress('all')">All News</button>
+                <button class="filter-btn" onclick="filterPress('collection')">Collections</button>
+                <button class="filter-btn" onclick="filterPress('company')">Company</button>
+                <button class="filter-btn" onclick="filterPress('sustainability')">Sustainability</button>
+                <button class="filter-btn" onclick="filterPress('awards')">Awards</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="pressSearch" placeholder="Search press releases..." oninput="searchPress()">
+                <button>🔍</button>
+            </div>
+        </div>
+
+        <div class="press-grid" id="pressGrid"></div>
+    </section>
+
+    <!-- Media Kit -->
+    <section class="mediakit-section" id="mediakit">
+        <div class="section-header">
+            <h2>Media Kit & Brand Assets</h2>
+            <p>Everything you need to accurately represent Goldenice International.</p>
+        </div>
+        <div class="mediakit-grid">
+            <div class="boilerplate">
+                <h3>About Goldenice International</h3>
+                <div class="boilerplate-text" id="boilerplateText">
+                    Goldenice International is a luxury evening wear house founded in 1998, dedicated to crafting exceptional formal attire for the modern gentleman. Headquartered in New York City, the brand operates at the intersection of timeless tailoring and contemporary sophistication, offering meticulously constructed tuxedos, dinner suits, dress shirts, and formal accessories. With a steadfast commitment to sustainability, Goldenice utilizes regenerative fibers, closed-loop manufacturing, and carbon-neutral shipping. The brand is available in 34 countries through flagship boutiques, premium department store partnerships, and goldenice.com.
+                </div>
+                <button class="copy-btn" onclick="copyBoilerplate()">
+                    <span>📋</span> Copy Boilerplate
+                </button>
+            </div>
+            <div class="assets-grid">
+                <div class="asset-card" onclick="downloadAsset('Brand Guidelines PDF')">
+                    <div class="asset-icon">📘</div>
+                    <div class="asset-info">
+                        <h4>Brand Guidelines</h4>
+                        <p>Logo usage, color palette, typography</p>
+                    </div>
+                    <span class="asset-size">2.4 MB</span>
+                </div>
+                <div class="asset-card" onclick="downloadAsset('Logos & Wordmarks')">
+                    <div class="asset-icon">🏷️</div>
+                    <div class="asset-info">
+                        <h4>Logos & Wordmarks</h4>
+                        <p>PNG, SVG, EPS formats (dark & light)</p>
+                    </div>
+                    <span class="asset-size">18 MB</span>
+                </div>
+                <div class="asset-card" onclick="downloadAsset('Product Photography')">
+                    <div class="asset-icon">📸</div>
+                    <div class="asset-info">
+                        <h4>Product Photography</h4>
+                        <p>High-res collection images (300dpi)</p>
+                    </div>
+                    <span class="asset-size">450 MB</span>
+                </div>
+                <div class="asset-card" onclick="downloadAsset('Executive Headshots')">
+                    <div class="asset-icon">👤</div>
+                    <div class="asset-info">
+                        <h4>Executive Headshots</h4>
+                        <p>Leadership team portraits</p>
+                    </div>
+                    <span class="asset-size">45 MB</span>
+                </div>
+                <div class="asset-card" onclick="downloadAsset('Fact Sheet 2026')">
+                    <div class="asset-icon">📊</div>
+                    <div class="asset-info">
+                        <h4>Company Fact Sheet 2026</h4>
+                        <p>Key statistics, milestones, timeline</p>
+                    </div>
+                    <span class="asset-size">1.2 MB</span>
+                </div>
+                <div class="asset-card" onclick="downloadAsset('B-Roll Footage')">
+                    <div class="asset-icon">🎬</div>
+                    <div class="asset-info">
+                        <h4>B-Roll Footage</h4>
+                        <p>Atelier, runway, and campaign video</p>
+                    </div>
+                    <span class="asset-size">1.8 GB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Coverage -->
+    <section class="coverage-section">
+        <div class="section-header">
+            <h2>As Seen In</h2>
+            <p>Recent editorial coverage and critic acclaim from leading publications.</p>
+        </div>
+        <div class="coverage-grid">
+            <div class="coverage-card">
+                <div class="coverage-logo">Vogue Hommes</div>
+                <p class="coverage-quote">"Goldenice has redefined what modern black tie means. Their latest evening collection is nothing short of masterful — a lesson in restraint, precision, and quiet luxury."</p>
+                <div class="coverage-meta">
+                    <span>March 2026</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="coverage-logo">The Wall Street Journal</div>
+                <p class="coverage-quote">"In an era of fast fashion, Goldenice International stands apart. The brand's vertical integration and commitment to regenerative wool sourcing represent a new standard for luxury menswear."</p>
+                <div class="coverage-meta">
+                    <span>February 2026</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="coverage-logo">GQ</div>
+                <p class="coverage-quote">"The best tuxedo money can buy right now. Goldenice's midnight velvet jacket is the piece every man needs in his formal wardrobe — impeccable construction, timeless silhouette."</p>
+                <div class="coverage-meta">
+                    <span>January 2026</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="coverage-logo">Business of Fashion</div>
+                <p class="coverage-quote">"Goldenice's circular collection launch marks a watershed moment for sustainable evening wear. The brand proves that environmental responsibility and uncompromising luxury are not mutually exclusive."</p>
+                <div class="coverage-meta">
+                    <span>December 2025</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="coverage-logo">Esquire</div>
+                <p class="coverage-quote">"From the red carpet to the boardroom, Goldenice delivers. Their bespoke program offers a level of personalization that rivals Savile Row at a fraction of the time."</p>
+                <div class="coverage-meta">
+                    <span>November 2025</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+            <div class="coverage-card">
+                <div class="coverage-logo">Forbes</div>
+                <p class="coverage-quote">"With 40% year-over-year growth and expansion into 12 new markets, Goldenice International is the luxury menswear brand to watch in 2026."</p>
+                <div class="coverage-meta">
+                    <span>October 2025</span>
+                    <a href="#" class="coverage-link" onclick="showToast('Opening external article...')">Read Article →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Facts -->
+    <section class="facts-section">
+        <div class="section-header">
+            <h2>At a Glance</h2>
+            <p>Key facts and figures about Goldenice International.</p>
+        </div>
+        <div class="facts-grid">
+            <div class="fact-item">
+                <div class="fact-number">1998</div>
+                <div class="fact-label">Year Founded</div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-number">34</div>
+                <div class="fact-label">Countries</div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-number">12</div>
+                <div class="fact-label">Flagship Boutiques</div>
+            </div>
+            <div class="fact-item">
+                <div class="fact-number">240+</div>
+                <div class="fact-label">Artisan Partners</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="gallery-section">
+        <div class="section-header">
+            <h2>Press Gallery</h2>
+            <p>High-resolution imagery available for editorial use. Click to view full size.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item wide" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&h=600&fit=crop" alt="Atelier craftsmanship">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Atelier Craftsmanship — Hand-finishing details</span>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop" alt="Black tie collection">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Classic Black Tie</span>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=800&fit=crop" alt="Navy dinner jacket">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Navy Shawl Collar</span>
+                </div>
+            </div>
+            <div class="gallery-item tall" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=900&fit=crop" alt="Fabric detail">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Italian Silk Lining Detail</span>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&h=800&fit=crop" alt="Ivory jacket">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Ivory Dinner Jacket</span>
+                </div>
+            </div>
+            <div class="gallery-item wide" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=600&fit=crop" alt="Flagship boutique">
+                <div class="gallery-overlay">
+                    <span class="gallery-caption">Madison Avenue Flagship — Interior</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Release Modal -->
+    <div class="modal-overlay" id="pressModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="modal-body">
+                <span class="modal-category" id="modalCategory"></span>
+                <div class="modal-date" id="modalDate"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-text" id="modalText"></div>
+                <div class="modal-actions">
+                    <button class="copy-btn" onclick="sharePress()">
+                        <span>🔗</span> Share
+                    </button>
+                    <button class="copy-btn" onclick="downloadAsset('Press Release PDF')">
+                        <span>⬇️</span> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="" alt="" id="lightboxImage">
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <span id="toastMessage">Copied to clipboard</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Goldenice International</h4>
+                <p>Crafting exceptional evening wear for the modern gentleman since 1998. Press resources updated regularly.</p>
+            </div>
+           
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><a href="mailto:goldeniceinternational12@gmail.com">press@goldenice.com</a></p>
+                <p>07040856276</p>
+                <p>Port-Harcourt, Rivers State,<br>Nigeria</p>
+            </div>
+            
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved. | Press Privacy | Terms of Use</p>
+        </div>
+    </footer>
+
+    <script>
+        // Press Release Data
+        const pressReleases = [
+            {
+                id: 1,
+                title: "Goldenice International Unveils Spring 2026 Evening Collection",
+                excerpt: "The new collection introduces twelve meticulously crafted silhouettes featuring regenerative merino wool and peace silk, debuting at Milan Fashion Week.",
+                category: "collection",
+                date: "April 15, 2026",
+                image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>NEW YORK, NY — April 15, 2026</strong> — Goldenice International, the luxury evening wear house, today unveiled its Spring 2026 collection at a private presentation during Milan Fashion Week. The twelve-piece offering represents the brand's most ambitious sustainability initiative to date, with every garment constructed from regenerative or recycled materials.</p>
+                    <p>Standout pieces include the "Midnight Horizon" tuxedo in carbon-negative velvet and the "Aurora" dinner jacket in peace silk — the first of its kind in the brand's 28-year history. Creative Director Julian Vance described the collection as "a dialogue between timeless elegance and planetary responsibility."</p>
+                    <p>The collection will be available in flagship boutiques and online beginning May 1, 2026, with prices ranging from $850 to $2,400.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Goldenice Reports 40% Year-Over-Year Revenue Growth",
+                excerpt: "Driven by expansion in Asian markets and strong direct-to-consumer performance, the brand exceeds $180M in annual revenue for fiscal year 2025.",
+                category: "company",
+                date: "March 28, 2026",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>NEW YORK, NY — March 28, 2026</strong> — Goldenice International announced today record financial results for fiscal year 2025, with revenue reaching $184 million, representing 40% growth over the previous year.</p>
+                    <p>The growth was fueled by a 65% increase in e-commerce sales and successful boutique openings in Tokyo, Singapore, and Dubai. Wholesale partnerships with Neiman Marcus, Selfridges, and Lane Crawford also contributed significantly to the brand's expansion.</p>
+                    <p>"This milestone reflects the trust our clients place in us," said CEO Isabella Carrington. "We are reinvesting every dollar into artisan training, sustainable innovation, and opening new markets."</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Goldenice Achieves B Corp Certification with Score of 142.3",
+                excerpt: "The certification validates the brand's commitment to environmental performance, worker welfare, and transparent governance across its global supply chain.",
+                category: "sustainability",
+                date: "March 10, 2026",
+                image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>NEW YORK, NY — March 10, 2026</strong> — Goldenice International has officially achieved B Corporation certification with an impact score of 142.3, significantly exceeding the median score of 50.9 for ordinary businesses.</p>
+                    <p>The certification, administered by B Lab, evaluated Goldenice across five impact areas: Governance, Workers, Community, Environment, and Customers. The brand scored particularly high in environmental stewardship (48.2) and worker welfare (38.7).</p>
+                    <p>"B Corp certification is not a destination — it is a commitment to continuous improvement," said Sustainability Director Amara Okafor. "We will publish annual impact reports detailing our progress toward net-positive operations by 2030."</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Goldenice Wins CFDA Award for Menswear Design Excellence",
+                excerpt: "Creative Director Julian Vance receives the prestigious Council of Fashion Designers of America award for the brand's contribution to American menswear.",
+                category: "awards",
+                date: "February 22, 2026",
+                image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>NEW YORK, NY — February 22, 2026</strong> — The Council of Fashion Designers of America (CFDA) has awarded Goldenice International's Creative Director, Julian Vance, the 2026 Menswear Designer of the Year award.</p>
+                    <p>The jury cited Vance's "unwavering dedication to craft, his innovative approach to sustainable luxury, and his ability to make formal wear feel relevant to a new generation of consumers." Vance is the youngest recipient of the award in two decades.</p>
+                    <p>"This honor belongs to our atelier team," Vance said during his acceptance speech at the American Museum of Natural History. "Every stitch is a testament to their skill."</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Goldenice Launches Circular Take-Back Program Globally",
+                excerpt: "Customers can now return any Goldenice garment for repair, resale, or fiber-to-fiber recycling, with store credit incentives up to $500.",
+                category: "sustainability",
+                date: "February 5, 2026",
+                image: "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>NEW YORK, NY — February 5, 2026</strong> — Goldenice International has expanded its Circular Program to all 34 markets, allowing customers to return any Goldenice garment regardless of condition or purchase date.</p>
+                    <p>Returned items are assessed by the brand's repair atelier in Naples, Italy. Garments suitable for refurbishment are resold through the Goldenice Pre-Loved platform. Items beyond repair are disassembled and their fibers recycled into new collections.</p>
+                    <p>Participants receive store credit ranging from $75 to $500 depending on garment condition and original value. Since its pilot launch in 2024, the program has diverted over 12,000 garments from landfills.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Goldenice Opens Tokyo Flagship in Ginza Six",
+                excerpt: "The 4,200-square-foot boutique represents the brand's largest retail investment in Asia, featuring a bespoke atelier and private client suites.",
+                category: "company",
+                date: "January 18, 2026",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=500&fit=crop",
+                content: `
+                    <p><strong>TOKYO, JAPAN — January 18, 2026</strong> — Goldenice International has opened its Tokyo flagship boutique in the prestigious Ginza Six complex, marking the brand's most significant retail expansion in the Asia-Pacific region.</p>
+                    <p>The 4,200-square-foot space, designed by architect Tadao Ando, includes a full bespoke atelier, three private client suites, and the brand's first Japanese tea ceremony room for VIP consultations.</p>
+                    <p>"Tokyo represents the future of luxury menswear," said CEO Isabella Carrington. "The sophistication and discernment of Japanese clients inspire us to reach new heights of excellence."</p>
+                `
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPress(pressReleases);
+        });
+
+        // Render Press Grid
+        function renderPress(items) {
+            const grid = document.getElementById('pressGrid');
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--light-gray);"><h3>No press releases found</h3></div>';
+                return;
+            }
+            
+            grid.innerHTML = items.map(item => `
+                <div class="press-card" onclick="openPressModal(${item.id})">
+                    <div class="press-image">
+                        <img src="${item.image}" alt="${item.title}" loading="lazy">
+                        <span class="press-category">${item.category}</span>
+                    </div>
+                    <div class="press-content">
+                        <div class="press-date">📅 ${item.date}</div>
+                        <h3 class="press-title">${item.title}</h3>
+                        <p class="press-excerpt">${item.excerpt}</p>
+                        <div class="press-footer">
+                            <span class="read-more">Read Full Release →</span>
+                            <div class="press-share" onclick="event.stopPropagation()">
+                                <button class="share-btn" onclick="shareItem('${item.title}')" title="Share">🔗</button>
+                                <button class="share-btn" onclick="downloadAsset('${item.title} PDF')" title="Download">⬇️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter
+        function filterPress(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                renderPress(pressReleases);
+            } else {
+                renderPress(pressReleases.filter(p => p.category === category));
+            }
+        }
+
+        // Search
+        function searchPress() {
+            const query = document.getElementById('pressSearch').value.toLowerCase();
+            const filtered = pressReleases.filter(p => 
+                p.title.toLowerCase().includes(query) || 
+                p.excerpt.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query)
+            );
+            renderPress(filtered);
+        }
+
+        // Modal
+        function openPressModal(id) {
+            const item = pressReleases.find(p => p.id === id);
+            if (!item) return;
+            
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalCategory').textContent = item.category;
+            document.getElementById('modalDate').textContent = item.date;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalText').innerHTML = item.content;
+            
+            document.getElementById('pressModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== document.getElementById('pressModal')) return;
+            document.getElementById('pressModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            document.getElementById('lightboxImage').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Copy Boilerplate
+        function copyBoilerplate() {
+            const text = document.getElementById('boilerplateText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Boilerplate copied to clipboard');
+            });
+        }
+
+        // Share
+        function shareItem(title) {
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: 'Check out this press release from Goldenice International',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showToast('Link copied to clipboard');
+            }
+        }
+
+        function sharePress() {
+            shareItem(document.getElementById('modalTitle').textContent);
+        }
+
+        // Download Asset
+        function downloadAsset(name) {
+            showToast(`Downloading ${name}...`);
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

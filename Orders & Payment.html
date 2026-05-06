@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order & Payment - Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #d4af37;
+            --gold-light: #f4e4bc;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-500: #6c757d;
+            --gray-700: #495057;
+            --success: #28a745;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-nav a:hover {
+            color: var(--gold);
+        }
+
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--gray-500);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Checkout Grid */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .card-header i {
+            font-size: 1.3rem;
+            color: var(--gold);
+        }
+
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        /* Order Items */
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .item-variant {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-quantity {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            align-self: center;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-option {
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--gold);
+            background: var(--gray-100);
+        }
+
+        .payment-option.active {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--gold-light), #fff);
+        }
+
+        .payment-option.active::before {
+            transform: scaleY(1);
+        }
+
+        .payment-option-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .payment-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .payment-option.active .payment-radio {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .payment-radio i {
+            color: white;
+            font-size: 0.7rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .payment-option.active .payment-radio i {
+            opacity: 1;
+        }
+
+        .payment-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .opay-icon {
+            background: #00b875;
+            color: white;
+        }
+
+        .access-icon {
+            background: #003366;
+            color: white;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-desc {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Bank Details */
+        .bank-details {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: 12px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .bank-details.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--gray-300);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: var(--gold);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Order Summary */
+        .summary-card {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-row.total {
+            border-top: 2px solid var(--gold);
+            border-bottom: none;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+        }
+
+        .summary-label {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .summary-value {
+            font-weight: 600;
+        }
+
+        .summary-value.total {
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--gold), #c9a227);
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-section:hover {
+            border-color: var(--gold);
+            background: var(--gray-100);
+        }
+
+        .upload-section.has-file {
+            border-color: var(--success);
+            background: rgba(40, 167, 69, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--gray-300);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .upload-text strong {
+            color: var(--primary);
+        }
+
+        .file-preview {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .file-preview.show {
+            display: flex;
+        }
+
+        .file-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .file-size {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .remove-file {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .remove-file:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.4s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success), #20c997);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            animation: checkPop 0.5s ease 0.3s both;
+        }
+
+        @keyframes checkPop {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-order-id {
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: var(--gold);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--gold);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Timer */
+        .timer {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timer i {
+            color: #856404;
+            font-size: 1.5rem;
+        }
+
+        .timer-text {
+            color: #856404;
+            font-size: 0.9rem;
+        }
+
+        .timer-count {
+            font-weight: 700;
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+
+            .header-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Loading */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .spinner.show {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-crown"></i>
+                Goldenice International
+            </a>
+            <nav class="header-nav">
+                <a href="./index.html">Home</a>
+               
+                <a href="./newarrivals.html">New Arrivals</a>
+                <a href="./Best Sellers.html">Best Sellers</a>
+            </nav>
+            <div class="cart-icon">
+                <a href="./bag.html">
+                   <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge">3</span>
+                </a>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Order & Payment</h1>
+        <p class="page-subtitle">Complete your purchase securely</p>
+
+        <div class="checkout-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Order Items -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-box-open"></i>
+                        <h2>Order Items (3)</h2>
+                    </div>
+                    
+                    <div class="order-item">
+                        <div class="item-image">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Premium Linen Blazer</div>
+                            <div class="item-variant">Navy Blue • Size M</div>
+                            <div class="item-quantity">
+                                <i class="fas fa-minus-circle"></i>
+                                <span>1</span>
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                        </div>
+                        <div class="item-price">₦45,000</div>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="item-image">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Silk Evening Dress</div>
+                            <div class="item-variant">Emerald Green • Size S</div>
+                            <div class="item-quantity">
+                                <i class="fas fa-minus-circle"></i>
+                                <span>1</span>
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                        </div>
+                        <div class="item-price">₦78,500</div>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="item-image">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Leather Oxford Shoes</div>
+                            <div class="item-variant">Black • Size 42</div>
+                            <div class="item-quantity">
+                                <i class="fas fa-minus-circle"></i>
+                                <span>1</span>
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                        </div>
+                        <div class="item-price">₦35,000</div>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-credit-card"></i>
+                        <h2>Payment Method</h2>
+                    </div>
+
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <div class="timer-text">Please complete payment within:</div>
+                            <div class="timer-count" id="countdown">30:00</div>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <!-- Opay -->
+                        <div class="payment-option active" data-method="opay">
+                            <div class="payment-option-header">
+                                <div class="payment-radio">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="payment-icon opay-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <div class="payment-name">Opay</div>
+                                    <div class="payment-desc">Mobile wallet transfer</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bank-details show" id="opay-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Number</span>
+                                    <div class="detail-value">
+                                        <span id="opay-number">7065151245</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('7065151245', this)">
+                                            <i class="fas fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Name</span>
+                                    <div class="detail-value">Goldenice International</div>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Bank</span>
+                                    <div class="detail-value">Opay Digital Services</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Access Bank -->
+                        <div class="payment-option" data-method="access">
+                            <div class="payment-option-header">
+                                <div class="payment-radio">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="payment-icon access-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <div class="payment-name">Access Bank</div>
+                                    <div class="payment-desc">Bank transfer / Deposit</div>
+                                </div>
+                            </div>
+
+                            <div class="bank-details" id="access-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Number</span>
+                                    <div class="detail-value">
+                                        <span id="access-number">1218687669</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('1218687669', this)">
+                                            <i class="fas fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Account Name</span>
+                                    <div class="detail-value">Goldenice International</div>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Bank</span>
+                                    <div class="detail-value">Access Bank Plc</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Receipt -->
+                    <div style="margin-top: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">
+                            <i class="fas fa-upload" style="color: var(--gold); margin-right: 0.5rem;"></i>
+                            Upload Payment Receipt
+                        </label>
+                        <div class="upload-section" id="uploadSection" onclick="document.getElementById('receiptInput').click()">
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">
+                                    <strong>Click to upload</strong> or drag and drop<br>
+                                    <small>PNG, JPG, PDF up to 5MB</small>
+                                </div>
+                            </div>
+                            <div class="file-preview" id="filePreview">
+                                <i class="fas fa-file-image" style="font-size: 2rem; color: var(--success);"></i>
+                                <div class="file-info">
+                                    <div class="file-name" id="fileName">receipt.jpg</div>
+                                    <div class="file-size" id="fileSize">2.4 MB</div>
+                                </div>
+                                <button class="remove-file" onclick="removeFile(event)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <input type="file" id="receiptInput" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Summary -->
+            <div class="right-column">
+                <div class="summary-card">
+                    <h2 class="summary-title">Order Summary</h2>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal</span>
+                        <span class="summary-value">₦158,500</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Shipping</span>
+                        <span class="summary-value">₦3,500</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Tax (7.5%)</span>
+                        <span class="summary-value">₦11,888</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Discount</span>
+                        <span class="summary-value" style="color: var(--success);">-₦5,000</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span class="summary-label">Total</span>
+                        <span class="summary-value total">₦168,888</span>
+                    </div>
+
+                    <button class="checkout-btn" id="checkoutBtn" onclick="completeOrder()">
+                        <span>Complete Order</span>
+                        <div class="spinner" id="btnSpinner"></div>
+                    </button>
+
+                    <div class="secure-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>256-bit SSL Secure Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase. Your order has been received and is being processed.</p>
+            <div class="modal-order-id" id="orderId">ORD-2026-8842</div>
+            <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+                A confirmation email has been sent to your inbox with the bank details and next steps.
+            </p>
+            <button class="modal-btn" onclick="closeModal()">
+                <i class="fas fa-shopping-bag" style="margin-right: 0.5rem;"></i>
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Payment Method Selection
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                paymentOptions.forEach(opt => {
+                    opt.classList.remove('active');
+                    opt.querySelector('.bank-details').classList.remove('show');
+                });
+                this.classList.add('active');
+                this.querySelector('.bank-details').classList.add('show');
+            });
+        });
+
+        // Copy to Clipboard
+        function copyToClipboard(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalContent = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                btn.classList.add('copied');
+                
+                showToast('Account number copied to clipboard!');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // File Upload
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const uploadSection = document.getElementById('uploadSection');
+                const filePreview = document.getElementById('filePreview');
+                const fileName = document.getElementById('fileName');
+                const fileSize = document.getElementById('fileSize');
+                
+                uploadSection.classList.add('has-file');
+                filePreview.classList.add('show');
+                fileName.textContent = file.name;
+                
+                // Format file size
+                let size = file.size;
+                let unit = 'B';
+                if (size > 1024) { size /= 1024; unit = 'KB'; }
+                if (size > 1024) { size /= 1024; unit = 'MB'; }
+                fileSize.textContent = size.toFixed(1) + ' ' + unit;
+                
+                showToast('Receipt uploaded successfully!');
+            }
+        }
+
+        function removeFile(event) {
+            event.stopPropagation();
+            const uploadSection = document.getElementById('uploadSection');
+            const filePreview = document.getElementById('filePreview');
+            const input = document.getElementById('receiptInput');
+            
+            uploadSection.classList.remove('has-file');
+            filePreview.classList.remove('show');
+            input.value = '';
+        }
+
+        // Drag and Drop
+        const uploadSection = document.getElementById('uploadSection');
+        
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.style.borderColor = 'var(--gold)';
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.style.borderColor = '';
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.style.borderColor = '';
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('receiptInput').files = files;
+                handleFileSelect({ target: { files: files } });
+            }
+        });
+
+        // Countdown Timer
+        let timeLeft = 30 * 60; // 30 minutes
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('countdown').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                clearInterval(timerInterval);
+                document.getElementById('checkoutBtn').disabled = true;
+                document.getElementById('checkoutBtn').innerHTML = 'Session Expired';
+                showToast('Payment session has expired. Please refresh the page.');
+            }
+        }
+        
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Complete Order
+        function completeOrder() {
+            const btn = document.getElementById('checkoutBtn');
+            const spinner = document.getElementById('btnSpinner');
+            
+            btn.disabled = true;
+            spinner.classList.add('show');
+            
+            // Simulate processing
+            setTimeout(() => {
+                spinner.classList.remove('show');
+                btn.disabled = false;
+                
+                // Generate random order ID
+                const orderId = 'ORD-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('orderId').textContent = orderId;
+                
+                // Show success modal
+                document.getElementById('successModal').classList.add('show');
+            }, 2000);
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+            // Reset form
+            document.getElementById('receiptInput').value = '';
+            document.getElementById('filePreview').classList.remove('show');
+            document.getElementById('uploadSection').classList.remove('has-file');
+            timeLeft = 30 * 60;
+        }
+
+        // Close modal on overlay click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Quantity controls (visual only)
+        document.querySelectorAll('.fa-minus-circle, .fa-plus-circle').forEach(btn => {
+            btn.style.cursor = 'pointer';
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const quantitySpan = this.parentElement.querySelector('span');
+                let quantity = parseInt(quantitySpan.textContent);
+                
+                if (this.classList.contains('fa-minus-circle') && quantity > 1) {
+                    quantity--;
+                } else if (this.classList.contains('fa-plus-circle')) {
+                    quantity++;
+                }
+                
+                quantitySpan.textContent = quantity;
+            });
+        });
+    </script>
+</body>
+</html>

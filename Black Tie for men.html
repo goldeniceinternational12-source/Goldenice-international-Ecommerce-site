@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Tie Collection — Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A68620;
+            --black: #0A0A0A;
+            --charcoal: #141414;
+            --graphite: #1E1E1E;
+            --pearl: #F8F6F1;
+            --ivory: #FAF8F3;
+            --silver: #C0C0C0;
+            --white: #FFFFFF;
+            --accent-red: #C41E3A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--pearl);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--pearl);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* Announcement */
+        .announcement {
+            background: var(--black);
+            color: var(--gold-light);
+            text-align: center;
+            padding: 14px;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .announcement::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 85px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 45px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            color: var(--black);
+            font-size: 19px;
+            position: relative;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 95vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.35;
+            transform: scale(1.1);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            to { transform: scale(1.2); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.7) 60%, var(--black) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: 0 5%;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+            display: block;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            max-width: 550px;
+            margin: 0 auto 50px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.7s;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 18px 45px;
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.9s;
+            border: 2px solid var(--gold);
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: var(--gold);
+            gap: 25px;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 24px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .section-title h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .section-title p {
+            color: #777;
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+
+        /* Lookbook Strip */
+        .lookbook-strip {
+            display: flex;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .lookbook-item {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: flex 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .lookbook-item:hover {
+            flex: 2;
+        }
+
+        .lookbook-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .lookbook-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .lookbook-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            color: var(--white);
+        }
+
+        .lookbook-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .lookbook-overlay p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: var(--white);
+            padding: 25px 5%;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 85px;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        }
+
+        .filter-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 10px 24px;
+            border: 1.5px solid #e5e5e5;
+            background: var(--white);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            border-radius: 0;
+            transition: all 0.35s;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .filter-chip.active {
+            background: var(--black);
+            color: var(--gold);
+            border-color: var(--black);
+        }
+
+        .results-count {
+            font-size: 13px;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+
+        .results-count strong {
+            color: var(--black);
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.5s, box-shadow 0.5s;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .product-image-wrap {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            background: var(--ivory);
+        }
+
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .product-image-wrap img {
+            transform: scale(1.08);
+        }
+
+        .product-image-wrap .alt-img {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .product-card:hover .alt-img {
+            opacity: 1;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--black);
+            color: var(--gold);
+            padding: 8px 18px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        .product-tag.limited {
+            background: var(--accent-red);
+            color: var(--white);
+        }
+
+        .product-tag.bespoke {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .product-actions {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            transform: translateX(15px);
+            transition: all 0.4s 0.1s;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--white);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            font-size: 16px;
+            color: var(--black);
+        }
+
+        .action-icon:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: scale(1.1);
+        }
+
+        .quick-add-btn {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--black);
+            color: var(--gold);
+            padding: 18px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 12px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product-card:hover .quick-add-btn {
+            transform: translateY(0);
+        }
+
+        .quick-add-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .product-info {
+            padding: 28px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .product-collection {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .product-rating .stars {
+            color: var(--gold);
+        }
+
+        .product-rating span {
+            color: #999;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            color: var(--black);
+        }
+
+        .product-details {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .current-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .original-price {
+            font-size: 15px;
+            color: #bbb;
+            text-decoration: line-through;
+        }
+
+        .availability {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .availability.low {
+            color: var(--accent-red);
+        }
+
+        /* Bespoke Section */
+        .bespoke-section {
+            background: var(--black);
+            color: var(--white);
+            padding: 120px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bespoke-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,162,39,0.08) 0%, transparent 70%);
+        }
+
+        .bespoke-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .bespoke-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+
+        .bespoke-content h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .bespoke-content p {
+            color: rgba(255,255,255,0.6);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .bespoke-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .bespoke-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .bespoke-feature i {
+            color: var(--gold);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .bespoke-feature h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .bespoke-feature p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .bespoke-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 18px 40px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.4s;
+            border: 2px solid var(--gold);
+        }
+
+        .bespoke-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            gap: 25px;
+        }
+
+        .bespoke-image {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .bespoke-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bespoke-image::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border: 1px solid var(--gold);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Size Guide */
+        .size-guide {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .size-guide-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .size-table th {
+            background: var(--black);
+            color: var(--gold);
+            padding: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .size-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .size-table tr:hover td {
+            background: var(--ivory);
+        }
+
+        /* Care Section */
+        .care-section {
+            padding: 100px 5%;
+            background: var(--ivory);
+        }
+
+        .care-grid {
+            max-width: 1400px;
+            margin: 50px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .care-card {
+            background: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.4s;
+        }
+
+        .care-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--gold);
+        }
+
+        .care-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--pearl);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 26px;
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .care-card:hover .care-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .care-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .care-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .reviews-grid {
+            max-width: 1400px;
+            margin: 50px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--pearl);
+            padding: 40px;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 100px;
+            color: var(--gold);
+            opacity: 0.15;
+            position: absolute;
+            top: 5px;
+            left: 25px;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-product {
+            font-size: 13px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--black);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .reviewer-info h4 {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .reviewer-info p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .newsletter > p {
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 45px;
+            font-size: 16px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 28px;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            background: transparent;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--gold);
+        }
+
+        .newsletter-btn {
+            padding: 18px 35px;
+            background: var(--gold);
+            color: var(--black);
+            border: 1.5px solid var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 5% 30px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: var(--graphite);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: var(--gold);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid var(--graphite);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 18px;
+            font-size: 26px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: var(--black);
+            color: var(--white);
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transform: translateX(450px);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10000;
+            border-left: 3px solid var(--gold);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 18px;
+        }
+
+        .toast-text h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .toast-text p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            width: 90%;
+            max-width: 500px;
+            padding: 45px;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--black);
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .modal > p {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .size-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .size-option {
+            padding: 16px;
+            border: 1.5px solid #e5e5e5;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .size-option:hover:not(.disabled) {
+            border-color: var(--gold);
+        }
+
+        .size-option.selected {
+            background: var(--black);
+            color: var(--gold);
+            border-color: var(--black);
+        }
+
+        .size-option.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .modal-add {
+            width: 100%;
+            padding: 18px;
+            background: var(--black);
+            color: var(--gold);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-add:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Scroll Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(201,162,39,0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            background: var(--black);
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 56px; }
+            .bespoke-inner { grid-template-columns: 1fr; }
+            .bespoke-image { height: 400px; }
+            .care-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .lookbook-strip { height: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { height: 80vh; min-height: 600px; }
+            .hero h1 { font-size: 40px; }
+            .products-grid { grid-template-columns: 1fr; }
+            .care-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .lookbook-strip { flex-direction: column; height: auto; }
+            .lookbook-item { height: 300px; }
+            .lookbook-item:hover { flex: 1; }
+            .bespoke-features { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .filter-inner { flex-direction: column; align-items: stretch; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement">
+        Complimentary Black Tie Pocket Square with Every Tuxedo Purchase
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <i class="fas fa-gem"></i>
+                Goldenice <span>International</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./mens.html">Men</a></li>
+                <li><a href="#" class="active">Black Tie</a></li>
+                <li><a href="./suits.html">Suits</a></li>
+                
+            </ul>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="./sign in.html"><i class="fas fa-user"></i></a>
+                <a href="./wishlist.html"><i class="fas fa-heart"></i></a>
+                <a href="./bag.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-label">The Pinnacle of Evening Elegance</span>
+            <h1>Black <em>Tie</em><br>Collection</h1>
+            <p class="hero-subtitle">Where tradition meets contemporary refinement. Each piece is meticulously crafted for the man who commands presence in every room he enters.</p>
+            <a href="#collection" class="hero-cta">
+                Explore the Collection
+                <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+        <div class="hero-scroll" onclick="document.getElementById('lookbook').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Lookbook Strip -->
+    <section class="lookbook-strip" id="lookbook">
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&h=1000&fit=crop" alt="Peak Lapel Tuxedo">
+            <div class="lookbook-overlay">
+                <h3>Peak Lapel</h3>
+                <p>The Classic Choice</p>
+            </div>
+        </div>
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop" alt="Shawl Collar">
+            <div class="lookbook-overlay">
+                <h3>Shawl Collar</h3>
+                <p>Timeless Sophistication</p>
+            </div>
+        </div>
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&h=1000&fit=crop" alt="Double Breasted">
+            <div class="lookbook-overlay">
+                <h3>Double Breasted</h3>
+                <p>Commanding Presence</p>
+            </div>
+        </div>
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=800&h=1000&fit=crop" alt="White Dinner Jacket">
+            <div class="lookbook-overlay">
+                <h3>White Dinner</h3>
+                <p>Summer Elegance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="collection">
+        <div class="filter-inner">
+            <div class="filter-group">
+                <button class="filter-chip active" data-filter="all">All Pieces</button>
+                <button class="filter-chip" data-filter="tuxedo">Tuxedos</button>
+                <button class="filter-chip" data-filter="jacket">Dinner Jackets</button>
+                <button class="filter-chip" data-filter="trouser">Trousers</button>
+                <button class="filter-chip" data-filter="shirt">Dress Shirts</button>
+                <button class="filter-chip" data-filter="accessory">Accessories</button>
+            </div>
+            <div class="results-count">Showing <strong id="resultNum">8</strong> pieces</div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <section class="products-section">
+        <div class="section-title">
+            <h2>The <em>Collection</em></h2>
+            <p>Each garment is cut from the world's finest fabrics and finished by master craftsmen</p>
+            <div class="gold-line"></div>
+        </div>
+        <div class="products-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Bespoke -->
+    <section class="bespoke-section">
+        <div class="bespoke-inner">
+            <div class="bespoke-content">
+                <h2>Bespoke <em>Black Tie</em></h2>
+                <p>For the gentleman who refuses to compromise. Our bespoke service offers an unparalleled level of personalization, from fabric selection to the final stitch. Your vision, our craftsmanship.</p>
+                <div class="bespoke-features">
+                    <div class="bespoke-feature">
+                        <i class="fas fa-ruler-combined"></i>
+                        <div>
+                            <h4>50+ Measurements</h4>
+                            <p>Precision tailoring for your unique silhouette</p>
+                        </div>
+                    </div>
+                    <div class="bespoke-feature">
+                        <i class="fas fa-gem"></i>
+                        <div>
+                            <h4>Premium Fabrics</h4>
+                            <p>Vitale Barberis Canonico, Holland & Sherry</p>
+                        </div>
+                    </div>
+                    <div class="bespoke-feature">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <div>
+                            <h4>Hand-Stitched</h4>
+                            <p>Over 80 hours of artisan craftsmanship</p>
+                        </div>
+                    </div>
+                    <div class="bespoke-feature">
+                        <i class="fas fa-infinity"></i>
+                        <div>
+                            <h4>Lifetime Care</h4>
+                            <p>Complimentary alterations and maintenance</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="bespoke-btn">
+                    Book a Consultation
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="bespoke-image">
+                <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop" alt="Bespoke Tailoring">
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="size-guide">
+        <div class="size-guide-inner">
+            <div class="section-title">
+                <h2>Size <em>Guide</em></h2>
+                <p>Find your perfect fit with our comprehensive measurement chart</p>
+                <div class="gold-line"></div>
+            </div>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>Size</th>
+                        <th>Chest (in)</th>
+                        <th>Waist (in)</th>
+                        <th>Hip (in)</th>
+                        <th>Sleeve (in)</th>
+                        <th>Jacket Length</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>36S</td><td>36</td><td>30</td><td>36</td><td>32</td><td>Short</td></tr>
+                    <tr><td>36R</td><td>36</td><td>30</td><td>36</td><td>33</td><td>Regular</td></tr>
+                    <tr><td>38R</td><td>38</td><td>32</td><td>38</td><td>33.5</td><td>Regular</td></tr>
+                    <tr><td>40R</td><td>40</td><td>34</td><td>40</td><td>34</td><td>Regular</td></tr>
+                    <tr><td>42R</td><td>42</td><td>36</td><td>42</td><td>34.5</td><td>Regular</td></tr>
+                    <tr><td>44R</td><td>44</td><td>38</td><td>44</td><td>35</td><td>Regular</td></tr>
+                    <tr><td>46L</td><td>46</td><td>40</td><td>46</td><td>36</td><td>Long</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Care -->
+    <section class="care-section">
+        <div class="section-title">
+            <h2>Care & <em>Preservation</em></h2>
+            <p>Maintain the integrity of your investment for generations</p>
+            <div class="gold-line"></div>
+        </div>
+        <div class="care-grid">
+            <div class="care-card">
+                <div class="care-icon"><i class="fas fa-wind"></i></div>
+                <h3>Air Dry</h3>
+                <p>Always hang your tuxedo on a cedar hanger and allow it to breathe for 24 hours after wear.</p>
+            </div>
+            <div class="care-card">
+                <div class="care-icon"><i class="fas fa-brush"></i></div>
+                <h3>Brush Regularly</h3>
+                <p>Use a natural bristle brush to remove dust and maintain the fabric's natural sheen.</p>
+            </div>
+            <div class="care-card">
+                <div class="care-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Minimal Cleaning</h3>
+                <p>Dry clean only when necessary. Spot clean with a damp cloth for minor stains.</p>
+            </div>
+            <div class="care-card">
+                <div class="care-icon"><i class="fas fa-box"></i></div>
+                <h3>Proper Storage</h3>
+                <p>Store in a breathable garment bag with cedar blocks to repel moths naturally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section">
+        <div class="section-title">
+            <h2>Client <em>Testimonials</em></h2>
+            <p>The mark of true luxury is the satisfaction of those who wear it</p>
+            <div class="gold-line"></div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">The midnight blue peak lapel tuxedo I purchased for my wedding was nothing short of extraordinary. The fabric drapes beautifully and the construction is impeccable. I've received compliments at every black tie event since.</p>
+                <div class="review-product">Midnight Peak Lapel Tuxedo</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">AR</div>
+                    <div class="reviewer-info">
+                        <h4>Alexander Reynolds</h4>
+                        <p>London, United Kingdom</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">I commissioned a bespoke white dinner jacket for a gala in Monaco. The attention to detail was remarkable — from the hand-rolled lapels to the mother-of-pearl buttons. Goldenice understands that black tie is an art form.</p>
+                <div class="review-product">Bespoke White Dinner Jacket</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">MK</div>
+                    <div class="reviewer-info">
+                        <h4>Marcus Klein</h4>
+                        <p>Zurich, Switzerland</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">The double-breasted shawl collar tuxedo is my go-to for formal occasions. The cut is modern yet timeless, and the fabric has a subtle luster that photographs beautifully. Worth every penny.</p>
+                <div class="review-product">Double-Breasted Shawl Collar</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">JT</div>
+                    <div class="reviewer-info">
+                        <h4>James Thornton</h4>
+                        <p>New York, USA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Join the <em>Inner Circle</em></h2>
+        <p>Receive early access to new collections, exclusive events, and styling guidance from our master tailors.</p>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="newsletter-btn">
+            <a href="https://wa.me/7040856276">Subscribe</a>    </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-gem"></i>
+                    Goldenice <span>International</span>
+                </a>
+                <p>Defining elegance since 2026. We craft garments that transcend seasons and occasions, creating heirlooms for the modern gentleman.</p>
+               
+            </div>
+            <div class="footer-col">
+               
+            </div>
+            <div class="footer-col">
+                
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="./Shipping Info.html">Shipping & Returns</a></li>
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                    
+                    <li><a href="./FAQs.html">FAQ</a></li>
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                   
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 Goldenice International. All rights reserved.</p>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-apple-pay"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check"></i></div>
+        <div class="toast-text">
+            <h4 id="toastTitle">Added to Cart</h4>
+            <p id="toastMsg">Product added successfully</p>
+        </div>
+    </div>
+
+    <!-- Size Modal -->
+    <div class="modal-overlay" id="sizeModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalProductName">Select Size</h3>
+            <p>Choose your size for the perfect fit</p>
+            <div class="size-options" id="sizeOptions"></div>
+            <button class="modal-add" onclick="confirmAdd()">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Scroll Top -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Product Data
+        const blackTieProducts = [
+            {
+                id: 1,
+                name: "Midnight Peak Lapel Tuxedo",
+                category: "tuxedo",
+                collection: "Signature Collection",
+                price: 1895,
+                originalPrice: 2200,
+                rating: 4.9,
+                reviews: 127,
+                details: "Italian wool barathea, satin peak lapels, hand-finished details",
+                tag: "bestseller",
+                availability: "In Stock",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=600&h=800&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Ivory Shawl Collar Dinner Jacket",
+                category: "jacket",
+                collection: "Summer Gala",
+                price: 1295,
+                originalPrice: 1500,
+                rating: 4.8,
+                reviews: 89,
+                details: "Linen-silk blend, shawl collar in grosgrain, half-lined construction",
+                tag: "bespoke",
+                availability: "Made to Order",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600&h=800&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Double-Breasted Shawl Collar Tuxedo",
+                category: "tuxedo",
+                collection: "Heritage Line",
+                price: 2195,
+                originalPrice: null,
+                rating: 5.0,
+                reviews: 64,
+                details: "Super 150s wool, double-breasted 6x2, silk-covered buttons",
+                tag: "limited",
+                availability: "3 Left",
+                lowStock: true,
+                image: "https://images.unsplash.com/photo-1551028719-00167f5e8d7e?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=600&h=800&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Pleated Silk Dress Shirt",
+                category: "shirt",
+                collection: "Essentials",
+                price: 395,
+                originalPrice: 450,
+                rating: 4.7,
+                reviews: 234,
+                details: "Egyptian cotton, French cuffs, mother-of-pearl studs",
+                tag: "bestseller",
+                availability: "In Stock",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=600&h=800&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Satin Stripe Tuxedo Trousers",
+                category: "trouser",
+                collection: "Signature Collection",
+                price: 595,
+                originalPrice: 700,
+                rating: 4.8,
+                reviews: 156,
+                details: "Side satin stripe, adjustable waistband, unfinished hem",
+                tag: "bestseller",
+                availability: "In Stock",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Black Silk Bow Tie & Cummerbund Set",
+                category: "accessory",
+                collection: "Accessories",
+                price: 245,
+                originalPrice: 295,
+                rating: 4.9,
+                reviews: 312,
+                details: "Hand-tied silk, pre-tied option included, matching cummerbund",
+                tag: "bestseller",
+                availability: "In Stock",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=600&h=800&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Velvet Smoking Jacket",
+                category: "jacket",
+                collection: "Heritage Line",
+                price: 1595,
+                originalPrice: 1850,
+                rating: 4.8,
+                reviews: 47,
+                details: "Cotton velvet, quilted shawl collar, frogging closure",
+                tag: "limited",
+                availability: "5 Left",
+                lowStock: true,
+                image: "https://images.unsplash.com/photo-1551028719-00167f5e8d7e?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=600&h=800&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Patent Leather Oxford Shoes",
+                category: "accessory",
+                collection: "Footwear",
+                price: 695,
+                originalPrice: 850,
+                rating: 4.9,
+                reviews: 178,
+                details: "Full-grain patent leather, leather sole, hand-polished finish",
+                tag: "bestseller",
+                availability: "In Stock",
+                lowStock: false,
+                image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&h=800&fit=crop",
+                altImage: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&h=800&fit=crop"
+            }
+        ];
+
+        let cartCount = 0;
+        let wishlistItems = new Set();
+        let currentProduct = null;
+        let selectedSize = null;
+
+        const sizes = ['36S', '38R', '40R', '42R', '44R', '46L'];
+        const outOfStockSizes = ['36S', '46L'];
+
+        function generateStars(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) html += '<i class="fas fa-star"></i>';
+                else if (i === Math.ceil(rating) && !Number.isInteger(rating)) html += '<i class="fas fa-star-half-alt"></i>';
+                else html += '<i class="far fa-star"></i>';
+            }
+            return html;
+        }
+
+        function getTagHTML(tag) {
+            const classes = {
+                bestseller: '',
+                limited: 'limited',
+                bespoke: 'bespoke'
+            };
+            const labels = {
+                bestseller: 'Best Seller',
+                limited: 'Limited Edition',
+                bespoke: 'Bespoke'
+            };
+            return `<span class="product-tag ${classes[tag] || ''}">${labels[tag] || tag}</span>`;
+        }
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productGrid');
+            const filtered = filter === 'all' 
+                ? blackTieProducts 
+                : blackTieProducts.filter(p => p.category === filter);
+            
+            document.getElementById('resultNum').textContent = filtered.length;
+            
+            grid.innerHTML = filtered.map(p => {
+                const isWishlisted = wishlistItems.has(p.id);
+                const priceHTML = p.originalPrice 
+                    ? `<span class="current-price">$${p.price.toLocaleString()}</span><span class="original-price">$${p.originalPrice.toLocaleString()}</span>`
+                    : `<span class="current-price">$${p.price.toLocaleString()}</span>`;
+                
+                return `
+                    <div class="product-card" data-id="${p.id}">
+                        <div class="product-image-wrap">
+                            <img src="${p.image}" alt="${p.name}">
+                            <img src="${p.altImage}" alt="${p.name}" class="alt-img">
+                            ${getTagHTML(p.tag)}
+                            <div class="product-actions">
+                                <button class="action-icon ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${p.id}, this)" style="${isWishlisted ? 'color: var(--accent-red);' : ''}">
+                                    <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                                </button>
+                                <button class="action-icon" onclick="quickView(${p.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <button class="quick-add-btn" onclick="openSizeModal(${p.id})">Select Size</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">
+                                <span class="product-collection">${p.collection}</span>
+                                <div class="product-rating">
+                                    <span class="stars">${generateStars(p.rating)}</span>
+                                    <span>(${p.reviews})</span>
+                                </div>
+                            </div>
+                            <h3 class="product-name">${p.name}</h3>
+                            <p class="product-details">${p.details}</p>
+                            <div class="product-footer">
+                                <div class="product-price">${priceHTML}</div>
+                                <span class="availability ${p.lowStock ? 'low' : ''}">${p.availability}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter chips
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                renderProducts(this.dataset.filter);
+            });
+        });
+
+        // Wishlist
+        function toggleWishlist(id, btn) {
+            const icon = btn.querySelector('i');
+            if (wishlistItems.has(id)) {
+                wishlistItems.delete(id);
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                btn.style.color = '';
+                showToast('Removed from Wishlist', 'Item removed from your saved items.');
+            } else {
+                wishlistItems.add(id);
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                btn.style.color = 'var(--accent-red)';
+                showToast('Saved to Wishlist', 'Item added to your wishlist.');
+            }
+        }
+
+        // Quick view
+        function quickView(id) {
+            const product = blackTieProducts.find(p => p.id === id);
+            showToast('Quick View', `${product.name} — Click to see full details.`);
+        }
+
+        // Size modal
+        function openSizeModal(id) {
+            currentProduct = blackTieProducts.find(p => p.id === id);
+            selectedSize = null;
+            
+            document.getElementById('modalProductName').textContent = currentProduct.name;
+            
+            const options = document.getElementById('sizeOptions');
+            options.innerHTML = sizes.map(size => {
+                const isOut = outOfStockSizes.includes(size);
+                return `<button class="size-option ${isOut ? 'disabled' : ''}" 
+                    onclick="selectSize('${size}', this)" ${isOut ? 'disabled' : ''}>${size}</button>`;
+            }).join('');
+            
+            document.getElementById('sizeModal').classList.add('active');
+        }
+
+        function selectSize(size, btn) {
+            if (btn.classList.contains('disabled')) return;
+            selectedSize = size;
+            document.querySelectorAll('.size-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function closeModal() {
+            document.getElementById('sizeModal').classList.remove('active');
+        }
+
+        function confirmAdd() {
+            if (!selectedSize) {
+                showToast('Select a Size', 'Please choose your size to continue.');
+                return;
+            }
+            closeModal();
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            showToast('Added to Cart', `${currentProduct.name} (Size ${selectedSize}) added to your bag.`);
+        }
+
+        // Toast
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Newsletter
+        function handleSubscribe(e) {
+            e.preventDefault();
+            showToast('Welcome to the Inner Circle', 'You have successfully subscribed.');
+            e.target.reset();
+        }
+
+        // Scroll top visibility
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTop');
+            btn.classList.toggle('visible', window.scrollY > 600);
+        });
+
+        // Close modal on overlay click
+        document.getElementById('sizeModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenice International | Casual Jackets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#b08d1e',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        
+        .slide-out-right { animation: slideOutRight 0.3s ease-in forwards; }
+        @keyframes slideOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.02); }
+        
+        .image-hover-zoom { overflow: hidden; }
+        .image-hover-zoom img { transition: transform 0.6s ease; }
+        .image-hover-zoom:hover img { transform: scale(1.1); }
+
+        /* Loader */
+        .loader { border-top-color: #d4af37; -webkit-animation: spinner 1.5s linear infinite; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 font-sans antialiased selection:bg-gold-400 selection:text-dark-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark-900/90 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.location.reload()">
+                    <div class="w-10 h-10 border-2 border-gold-400 flex items-center justify-center rounded-full">
+                        <span class="text-gold-400 font-serif font-bold text-xl">G</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl text-white tracking-wide">Goldenice</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold-400">International</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="./newarrivals.html" class="text-gray-300 hover:text-gold-400 transition text-sm uppercase tracking-wider">New Arrivals</a>
+                    <a href="./casual.html" class="text-gold-400 transition text-sm uppercase tracking-wider border-b border-gold-400 pb-1">Casual</a>
+                    <a href="./Formal Wear for boys.html" class="text-gray-300 hover:text-gold-400 transition text-sm uppercase tracking-wider">Formal</a>
+                    
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <button class="text-gray-300 hover:text-white transition relative group">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="text-gray-300 hover:text-white transition relative group" onclick="toggleWishlist()">
+                        <a href="./wishlist.html">
+                         <i class="far fa-heart text-lg"></i>
+                        <span id="wishlist-count" class="absolute -top-2 -right-2 bg-gold-400 text-dark-900 text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                        </a>
+                        
+                    </button>
+                    <button class="text-gray-300 hover:text-white transition relative group" onclick="toggleCart()">
+                        <a href="./bag.html">
+                           <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-gold-400 text-dark-900 text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transition-opacity">0</span>
+                        </a>
+                       
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Jacket Background" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-900/50 via-dark-900/50 to-dark-900"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 fade-in">
+            <p class="text-gold-400 uppercase tracking-[0.3em] text-sm mb-4">Men's Collection</p>
+            <h1 class="font-serif text-5xl md:text-7xl text-white mb-6">Casual Jackets</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg font-light">Elevate your everyday style with our curated selection of premium casual outerwear. Designed for comfort, tailored for distinction.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Filters & Sort -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 border-b border-white/10 pb-8">
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-3" id="filter-container">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full border border-gold-400 bg-gold-400 text-dark-900 font-medium text-sm transition hover:bg-gold-500">All</button>
+                <button onclick="filterProducts('bomber')" class="filter-btn px-6 py-2 rounded-full border border-white/20 text-gray-300 font-medium text-sm transition hover:border-gold-400 hover:text-gold-400">Bombers</button>
+                <button onclick="filterProducts('leather')" class="filter-btn px-6 py-2 rounded-full border border-white/20 text-gray-300 font-medium text-sm transition hover:border-gold-400 hover:text-gold-400">Leather</button>
+                <button onclick="filterProducts('denim')" class="filter-btn px-6 py-2 rounded-full border border-white/20 text-gray-300 font-medium text-sm transition hover:border-gold-400 hover:text-gold-400">Denim</button>
+                <button onclick="filterProducts('puffer')" class="filter-btn px-6 py-2 rounded-full border border-white/20 text-gray-300 font-medium text-sm transition hover:border-gold-400 hover:text-gold-400">Puffers</button>
+            </div>
+
+            <!-- Sort -->
+            <div class="relative">
+                <select id="sort-select" onchange="sortProducts()" class="appearance-none bg-dark-800 border border-white/20 text-gray-300 py-2 pl-4 pr-10 rounded-lg focus:outline-none focus:border-gold-400 cursor-pointer">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                    <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Products injected via JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-state" class="hidden text-center py-20">
+            <i class="fas fa-search text-4xl text-gray-600 mb-4"></i>
+            <p class="text-gray-400 text-lg">No products found in this category.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 border-t border-white/10 pt-16 pb-8 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="font-serif text-xl text-white">Goldenice</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Redefining modern menswear with timeless elegance and contemporary edge.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Shop</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="./newarrivals.html" class="hover:text-gold-400 transition">New Arrivals</a></li>
+                        <li><a href="./casual.html" class="hover:text-gold-400 transition">Casual Wear</a></li>
+                        <li><a href="./Formal Wear for boys.html" class="hover:text-gold-400 transition">Formal Wear</a></li>
+                       
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-6">Support</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="./Shipping Info.html" class="hover:text-gold-400 transition">Shipping & Returns</a></li>
+                        <li><a href="./Size Guide.html" class="hover:text-gold-400 transition">Size Guide</a></li>
+                        <li><a href="./FAQs.html" class="hover:text-gold-400 transition">FAQ</a></li>
+                        <li><a href="./Contact Us.html" class="hover:text-gold-400 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                   
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm"> Goldenice International. All rights reserved.</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/80 z-[60] hidden opacity-0 transition-opacity duration-300" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[450px] bg-dark-800 z-[70] transform translate-x-full transition-transform duration-300 shadow-2xl border-l border-white/10 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <h2 class="font-serif text-2xl text-white">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white transition"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Cart items injected here -->
+            <div class="text-center py-20 text-gray-500">
+                <i class="fas fa-shopping-bag text-4xl mb-4 opacity-50"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-white/10 bg-dark-900">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-400">Subtotal</span>
+                <span id="cart-subtotal" class="text-xl font-serif text-white">$0.00</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-6">Shipping and taxes calculated at checkout.</p>
+            <button onclick="checkout()" class="w-full bg-gold-400 text-dark-900 py-4 rounded-md font-bold uppercase tracking-wider hover:bg-gold-500 transition transform active:scale-95">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-dark-800 w-full max-w-4xl rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 text-white hover:text-gold-400 transition bg-black/50 rounded-full w-10 h-10 flex items-center justify-center"><i class="fas fa-times"></i></button>
+            
+            <div class="w-full md:w-1/2 h-64 md:h-auto relative image-hover-zoom">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col">
+                <div class="mb-auto">
+                    <span id="modal-category" class="text-gold-400 text-xs uppercase tracking-widest mb-2 block">Category</span>
+                    <h2 id="modal-title" class="font-serif text-3xl text-white mb-4">Product Name</h2>
+                    <p id="modal-price" class="text-2xl text-white font-light mb-6">$0.00</p>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Crafted with premium materials for the modern gentleman. This piece offers both comfort and durability, ensuring you look sharp whether you're navigating the city streets or enjoying a weekend getaway.
+                    </p>
+                    
+                    <!-- Size Selection -->
+                    <div class="mb-8">
+                        <span class="text-sm text-gray-300 uppercase tracking-wider block mb-3">Select Size</span>
+                        <div class="flex gap-3" id="modal-sizes">
+                            <!-- Sizes injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-6">
+                    <button id="modal-add-btn" class="flex-1 bg-gold-400 text-dark-900 py-3 rounded font-bold uppercase tracking-wider hover:bg-gold-500 transition">Add to Cart</button>
+                    <button class="w-12 h-12 border border-white/20 rounded flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-500 transition" onclick="toggleWishlistFromModal()">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-white text-dark-900 px-6 py-3 rounded shadow-2xl flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 z-[90]">
+        <i class="fas fa-check-circle text-green-600"></i>
+        <span id="toast-message" class="font-medium text-sm">Item added to cart</span>
+    </div>
+
+    <script>
+        // --- Data ---
+        const products = [
+            {
+                id: 1,
+                name: "Midnight Bomber",
+                category: "bomber",
+                price: 189.00,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L", "XL"],
+                badge: "Best Seller"
+            },
+            {
+                id: 2,
+                name: "Urban Denim Trucker",
+                category: "denim",
+                price: 145.00,
+                image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                sizes: ["M", "L", "XL"],
+                badge: null
+            },
+            {
+                id: 3,
+                name: "Classic Leather Moto",
+                category: "leather",
+                price: 450.00,
+                image: "https://images.unsplash.com/photo-1551028919-ac66c5f801c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                badge: "Premium"
+            },
+            {
+                id: 4,
+                name: "Arctic Puffer",
+                category: "puffer",
+                price: 210.00,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Reusing bomber visual for puffer style context
+                sizes: ["M", "L", "XL"],
+                badge: "New"
+            },
+            {
+                id: 5,
+                name: "Suede Harrington",
+                category: "bomber",
+                price: 220.00,
+                image: "https://images.unsplash.com/photo-1559582798-678dfc71ccd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L"],
+                badge: null
+            },
+            {
+                id: 6,
+                name: "Vintage Wash Denim",
+                category: "denim",
+                price: 125.00,
+                image: "https://images.unsplash.com/photo-1520975661595-6453be3f7070?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                sizes: ["M", "L", "XL"],
+                badge: "Sale"
+            }
+        ];
+
+        // --- State ---
+        let cart = [];
+        let wishlist = [];
+        let currentFilter = 'all';
+        let currentSort = 'featured';
+        let selectedSize = null;
+        let currentModalProduct = null;
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartCount();
+            updateWishlistCount();
+        });
+
+        // --- Core Logic ---
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            // Filter
+            let filtered = products.filter(p => currentFilter === 'all' || p.category === currentFilter);
+            
+            // Sort
+            if (currentSort === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            if (currentSort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(product => {
+                    const isWishlisted = wishlist.includes(product.id);
+                    const card = document.createElement('div');
+                    card.className = 'group bg-dark-800 rounded-lg overflow-hidden border border-white/5 hover:border-gold-400/30 transition duration-300 fade-in';
+                    card.innerHTML = `
+                        <div class="relative h-80 image-hover-zoom cursor-pointer" onclick="openModal(${product.id})">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                            ${product.badge ? `<span class="absolute top-4 left-4 bg-gold-400 text-dark-900 text-xs font-bold px-3 py-1 rounded uppercase tracking-wider">${product.badge}</span>` : ''}
+                            
+                            <!-- Overlay Actions -->
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                                <button onclick="event.stopPropagation(); openModal(${product.id})" class="bg-white text-dark-900 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 transition transform hover:scale-110">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="event.stopPropagation(); toggleWishlistItem(${product.id})" class="bg-white text-dark-900 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gold-400 transition transform hover:scale-110">
+                                    <i class="${isWishlisted ? 'fas text-red-500' : 'far'} fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <p class="text-gold-400 text-xs uppercase tracking-widest mb-1">${product.category}</p>
+                                    <h3 class="text-white font-serif text-lg leading-tight cursor-pointer hover:text-gold-400 transition" onclick="openModal(${product.id})">${product.name}</h3>
+                                </div>
+                                <span class="text-white font-medium">$${product.price.toFixed(2)}</span>
+                            </div>
+                            <div class="flex gap-2 mt-4">
+                                ${product.sizes.map(size => `
+                                    <button onclick="quickAddToCart(${product.id}, '${size}')" class="w-8 h-8 rounded border border-white/20 text-xs text-gray-400 hover:border-gold-400 hover:text-gold-400 transition flex items-center justify-center" title="Add size ${size} to cart">
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if ((category === 'all' && btn.innerText === 'All') || btn.innerText.toLowerCase().includes(category)) {
+                    btn.classList.add('bg-gold-400', 'text-dark-900', 'border-gold-400');
+                    btn.classList.remove('text-gray-300', 'border-white/20');
+                } else {
+                    btn.classList.remove('bg-gold-400', 'text-dark-900', 'border-gold-400');
+                    btn.classList.add('text-gray-300', 'border-white/20');
+                }
+            });
+
+            renderProducts();
+        }
+
+        function sortProducts() {
+            currentSort = document.getElementById('sort-select').value;
+            renderProducts();
+        }
+
+        // --- Modal Logic ---
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            currentModalProduct = product;
+            selectedSize = product.sizes[0]; // Default size
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-category').innerText = product.category;
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-price').innerText = `$${product.price.toFixed(2)}`;
+            
+            const sizeContainer = document.getElementById('modal-sizes');
+            sizeContainer.innerHTML = product.sizes.map((size, index) => `
+                <button onclick="selectSize('${size}')" class="size-btn w-12 h-12 rounded border ${index === 0 ? 'border-gold-400 text-gold-400' : 'border-white/20 text-gray-400'} hover:border-gold-400 hover:text-gold-400 transition flex items-center justify-center font-medium">
+                    ${size}
+                </button>
+            `).join('');
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(product.id, selectedSize);
+                closeModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.querySelector('.relative').classList.add('fade-in');
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (btn.innerText === size) {
+                    btn.classList.add('border-gold-400', 'text-gold-400');
+                    btn.classList.remove('border-white/20', 'text-gray-400');
+                } else {
+                    btn.classList.remove('border-gold-400', 'text-gold-400');
+                    btn.classList.add('border-white/20', 'text-gray-400');
+                }
+            });
+        }
+
+        function toggleWishlistFromModal() {
+            if(currentModalProduct) {
+                toggleWishlistItem(currentModalProduct.id);
+                // Update heart icon in modal immediately
+                const btn = event.currentTarget;
+                const icon = btn.querySelector('i');
+                if(wishlist.includes(currentModalProduct.id)) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas', 'text-red-500');
+                } else {
+                    icon.classList.add('far');
+                    icon.classList.remove('fas', 'text-red-500');
+                }
+            }
+        }
+
+        // --- Cart Logic ---
+
+        function quickAddToCart(id, size) {
+            addToCart(id, size);
+        }
+
+        function addToCart(id, size) {
+            const product = products.find(p => p.id === id);
+            const existingItem = cart.find(item => item.id === id && item.size === size);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, size, quantity: 1 });
+            }
+
+            updateCartCount();
+            renderCartItems();
+            showToast(`Added ${product.name} (Size ${size}) to cart`);
+        }
+
+        function removeFromCart(id, size) {
+            cart = cart.filter(item => !(item.id === id && item.size === size));
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateQuantity(id, size, change) {
+            const item = cart.find(item => item.id === id && item.size === size);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id, size);
+                } else {
+                    renderCartItems();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            badge.innerText = count;
+            badge.classList.toggle('opacity-0', count === 0);
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-20 text-gray-500">
+                        <i class="fas fa-shopping-bag text-4xl mb-4 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>`;
+                subtotalEl.innerText = '$0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `
+                    <div class="flex gap-4 fade-in">
+                        <div class="w-20 h-24 flex-shrink-0 rounded overflow-hidden bg-dark-900">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-white font-serif text-sm">${item.name}</h4>
+                                    <button onclick="removeFromCart(${item.id}, '${item.size}')" class="text-gray-500 hover:text-red-500 transition"><i class="fas fa-trash-alt text-xs"></i></button>
+                                </div>
+                                <p class="text-gray-500 text-xs mt-1">Size: ${item.size}</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center border border-white/20 rounded">
+                                    <button onclick="updateQuantity(${item.id}, '${item.size}', -1)" class="px-2 py-1 text-gray-400 hover:text-white transition">-</button>
+                                    <span class="px-2 text-sm text-white">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, '${item.size}', 1)" class="px-2 py-1 text-gray-400 hover:text-white transition">+</button>
+                                </div>
+                                <span class="text-gold-400 font-medium">$${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            } else {
+                overlay.classList.remove('hidden');
+                // Force reflow
+                void overlay.offsetWidth;
+                overlay.classList.add('opacity-100');
+                sidebar.classList.remove('translate-x-full');
+                renderCartItems();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert('Proceeding to secure checkout...');
+        }
+
+        // --- Wishlist Logic ---
+
+        function toggleWishlistItem(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(wId => wId !== id);
+                showToast('Removed from Wishlist');
+            } else {
+                wishlist.push(id);
+                showToast('Added to Wishlist');
+            }
+            updateWishlistCount();
+            renderProducts(); // Re-render to update heart icons
+        }
+
+        function updateWishlistCount() {
+            const badge = document.getElementById('wishlist-count');
+            badge.innerText = wishlist.length;
+            badge.classList.toggle('opacity-0', wishlist.length === 0);
+        }
+
+        function toggleWishlist() {
+            // For this demo, clicking the heart in header just alerts, 
+            // but in a full app it would open a wishlist drawer similar to cart.
+            if(wishlist.length === 0) {
+                showToast('Your wishlist is empty');
+            } else {
+                showToast(`${wishlist.length} items in your wishlist`);
+            }
+        }
+
+        // --- Utilities ---
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-dark-900/95', 'shadow-lg');
+                nav.classList.remove('bg-dark-900/90');
+            } else {
+                nav.classList.remove('bg-dark-900/95', 'shadow-lg');
+                nav.classList.add('bg-dark-900/90');
+            }
+        });
+
+    </script>
+</body>
+</html>

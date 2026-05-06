@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenice International | Affiliate Partners</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A68B3C;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --gray: #2A2A2A;
+            --light-gray: #888;
+            --white: #F5F5F5;
+            --cream: #FAF8F3;
+            --success: #2D5A3D;
+            --success-light: #E8F0E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            background: var(--charcoal);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 50%, #1a1a2e 100%);
+            color: var(--white);
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,98,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,169,98,0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold-light);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 16px 40px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,169,98,0.3);
+        }
+
+        .btn-secondary {
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--white);
+            padding: 3rem 5%;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* How It Works */
+        .how-section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold));
+            opacity: 0.3;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin: 0 auto 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(201,169,98,0.2);
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--black);
+        }
+
+        .step-card p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Commission Tiers */
+        .tiers-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+            color: var(--white);
+        }
+
+        .tiers-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .tiers-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .tiers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tier-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tier-tab {
+            padding: 14px 32px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .tier-tab:hover, .tier-tab.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .tier-display {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .tier-info h3 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .tier-info > p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .tier-rate {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-rate-label {
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .tier-features {
+            list-style: none;
+        }
+
+        .tier-features li {
+            padding: 0.8rem 0;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tier-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .tier-visual {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .tier-badge {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: rgba(201,169,98,0.1);
+            border: 2px solid var(--gold);
+        }
+
+        /* Calculator */
+        .calculator-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--cream);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .calc-inputs h3 {
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201,169,98,0.1);
+        }
+
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--light-gray);
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-header {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        .result-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        .result-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        .result-value.highlight {
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+        .calc-note {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            font-style: italic;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-section {
+            padding: 6rem 5%;
+            background: var(--cream);
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-mockup {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.12);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dashboard-header {
+            background: var(--black);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-title {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .dashboard-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .dashboard-body {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .dash-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dash-nav-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-nav-item:hover, .dash-nav-item.active {
+            background: var(--cream);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .dash-nav-item.active {
+            border-left: 3px solid var(--gold);
+        }
+
+        .dash-main h4 {
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            font-size: 1.2rem;
+        }
+
+        .dash-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dash-card {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .dash-card-label {
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .dash-card-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--black);
+            margin-bottom: 0.3rem;
+        }
+
+        .dash-card-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: #c44; }
+
+        .chart-placeholder {
+            background: var(--cream);
+            border-radius: 12px;
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 2rem;
+            gap: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--gold), var(--gold-light));
+            border-radius: 6px 6px 0 0;
+            transition: height 1s ease-out;
+            position: relative;
+            min-height: 20px;
+        }
+
+        .chart-bar::after {
+            content: attr(data-month);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--light-gray);
+            white-space: nowrap;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--black);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+        }
+
+        .testimonial-earnings {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .earnings-label {
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .earnings-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 6rem 5%;
+            background: var(--cream);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .faq-question:hover {
+            background: rgba(201,169,98,0.05);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s;
+            font-weight: 300;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 2rem 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--light-gray);
+            line-height: 1.8;
+        }
+
+        /* Application Form */
+        .apply-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--black) 0%, var(--charcoal) 100%);
+            color: var(--white);
+        }
+
+        .apply-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .apply-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .apply-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .apply-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,169,98,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: 1fr; }
+            .steps-grid::before { display: none; }
+            .tier-display { grid-template-columns: 1fr; }
+            .calculator-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .dashboard-body { grid-template-columns: 1fr; }
+            .dash-cards { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">Earn up to 20% commission on every sale — Join 2,400+ partners worldwide</div>
+        <nav>
+            <a href="#" class="brand">Goldenice <span>International</span></a>
+            <ul class="nav-links">
+                <li><a href="./newarrivals.html">Collections</a></li>
+               
+                <li><a href="#" class="active">Partners</a></li>
+                <li><a href="./sign in as a partner.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">The Goldenice Partner Program</div>
+            <h1>Turn Your Influence Into Income</h1>
+            <p>Partner with a luxury evening wear brand trusted by discerning gentlemen worldwide. Earn industry-leading commissions while introducing your audience to impeccable tailoring and timeless sophistication.</p>
+            <div class="hero-cta">
+                <a href="./Become an Affiliate.html" class="btn-primary">Become an Affiliate</a>
+                <a href="#calculator" class="btn-secondary">Estimate Earnings</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 id="statPartners">0</h3>
+                <p>Active Partners</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statCommission">0%</h3>
+                <p>Max Commission</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statCookie">0</h3>
+                <p>Day Cookie</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statPayout">$0</h3>
+                <p>Min Payout</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section">
+        <div class="section-header">
+            <h2>How Partnering Works</h2>
+            <p>From application to first paycheck in four simple steps. No complex setup, no hidden fees.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Apply</h3>
+                <p>Complete our partner application. We review every submission personally to ensure brand alignment and audience quality.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Receive Assets</h3>
+                <p>Get instant access to your dashboard, unique tracking links, high-resolution imagery, and curated content calendars.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Promote</h3>
+                <p>Share Goldenice with your audience through blogs, social media, email, or video. Our 60-day cookie ensures you get credited.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Earn</h3>
+                <p>Receive commissions via PayPal or wire transfer every month. Real-time tracking shows exactly what you've earned.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Tiers -->
+    <section class="tiers-section">
+        <div class="section-header">
+            <h2>Commission Tiers</h2>
+            <p>The more you drive, the more you earn. Our tiered structure rewards performance and loyalty.</p>
+        </div>
+        <div class="tiers-container">
+            <div class="tier-tabs">
+                <button class="tier-tab active" onclick="showTier('bronze')">Bronze Partner</button>
+                <button class="tier-tab" onclick="showTier('silver')">Silver Partner</button>
+                <button class="tier-tab" onclick="showTier('gold')">Gold Partner</button>
+                <button class="tier-tab" onclick="showTier('platinum')">Platinum Partner</button>
+            </div>
+            <div class="tier-display" id="tierDisplay">
+                <div class="tier-info">
+                    <h3>Bronze Partner</h3>
+                    <p>Perfect for emerging content creators and niche style bloggers who are just beginning their partnership journey with Goldenice.</p>
+                    <div class="tier-rate">8%</div>
+                    <div class="tier-rate-label">Base Commission on all sales</div>
+                    <ul class="tier-features">
+                        <li>60-day cookie duration</li>
+                        <li>Standard creative assets library</li>
+                        <li>Monthly performance newsletter</li>
+                        <li>PayPal payouts (Monthly)</li>
+                        <li>Dedicated affiliate support email</li>
+                    </ul>
+                </div>
+                <div class="tier-visual">
+                    <div class="tier-badge">🥉</div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7;">
+                        Entry tier for all approved partners. No minimum sales requirements. Start earning from your very first referral.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earnings Calculator -->
+    <section class="calculator-section" id="calculator">
+        <div class="section-header">
+            <h2>Earnings Calculator</h2>
+            <p>See how much you could earn based on your audience size and engagement rate.</p>
+        </div>
+        <div class="calculator-container">
+            <div class="calculator-grid">
+                <div class="calc-inputs">
+                    <h3>Your Audience Profile</h3>
+                    <div class="input-group">
+                        <label>Monthly Website Visitors / Followers</label>
+                        <input type="range" id="audienceSize" min="1000" max="500000" value="25000" step="1000" oninput="updateCalculator()">
+                        <div class="range-value">
+                            <span>1K</span>
+                            <span id="audienceValue">25,000</span>
+                            <span>500K</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Click-Through Rate (%)</label>
+                        <input type="range" id="ctrRate" min="0.5" max="10" value="2.5" step="0.1" oninput="updateCalculator()">
+                        <div class="range-value">
+                            <span>0.5%</span>
+                            <span id="ctrValue">2.5%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Conversion Rate (%)</label>
+                        <input type="range" id="convRate" min="0.1" max="5" value="1.2" step="0.1" oninput="updateCalculator()">
+                        <div class="range-value">
+                            <span>0.1%</span>
+                            <span id="convValue">1.2%</span>
+                            <span>5%</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Average Order Value</label>
+                        <select id="aovSelect" onchange="updateCalculator()">
+                            <option value="450">$450 (Accessories & Shirts)</option>
+                            <option value="850" selected>$850 (Evening Suits)</option>
+                            <option value="1200">$1,200 (Full Tuxedo Sets)</option>
+                            <option value="1800">$1,800 (Bespoke Orders)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Your Tier</label>
+                        <select id="tierSelect" onchange="updateCalculator()">
+                            <option value="0.08">Bronze — 8%</option>
+                            <option value="0.12">Silver — 12%</option>
+                            <option value="0.16" selected>Gold — 16%</option>
+                            <option value="0.20">Platinum — 20%</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <div class="result-header">Monthly Projection</div>
+                    <div class="result-row">
+                        <span class="result-label">Estimated Clicks</span>
+                        <span class="result-value" id="resClicks">625</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Estimated Orders</span>
+                        <span class="result-value" id="resOrders">8</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Gross Merchandise Value</span>
+                        <span class="result-value" id="resGmv">$6,800</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Your Commission</span>
+                        <span class="result-value highlight" id="resCommission">$1,088</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Annual Potential</span>
+                        <span class="result-value highlight" id="resAnnual">$13,056</span>
+                    </div>
+                    <div class="calc-note">*Estimates are illustrative. Actual earnings depend on audience quality, seasonality, and promotional effort.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-section">
+        <div class="section-header">
+            <h2>Your Partner Dashboard</h2>
+            <p>Real-time analytics, instant asset downloads, and transparent earnings tracking — all in one elegant interface.</p>
+        </div>
+        <div class="dashboard-container">
+            <div class="dashboard-mockup">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">◆ Partner Portal</div>
+                    <div class="dashboard-user">
+                        <span>Alexander M.</span>
+                        <div class="user-avatar">AM</div>
+                    </div>
+                </div>
+                <div class="dashboard-body">
+                    <div class="dash-sidebar">
+                        <div class="dash-nav-item active">📊 Overview</div>
+                        <div class="dash-nav-item">🔗 Links</div>
+                        <div class="dash-nav-item">🖼️ Creative Assets</div>
+                        <div class="dash-nav-item">💰 Earnings</div>
+                        <div class="dash-nav-item">📈 Reports</div>
+                        <div class="dash-nav-item">⚙️ Settings</div>
+                    </div>
+                    <div class="dash-main">
+                        <h4>Performance Overview — April 2026</h4>
+                        <div class="dash-cards">
+                            <div class="dash-card">
+                                <div class="dash-card-label">Total Clicks</div>
+                                <div class="dash-card-value">3,842</div>
+                                <div class="dash-card-change positive">↑ 12.4% vs last month</div>
+                            </div>
+                            <div class="dash-card">
+                                <div class="dash-card-label">Conversions</div>
+                                <div class="dash-card-value">47</div>
+                                <div class="dash-card-change positive">↑ 8.1% vs last month</div>
+                            </div>
+                            <div class="dash-card">
+                                <div class="dash-card-label">Commission</div>
+                                <div class="dash-card-value">$6,395</div>
+                                <div class="dash-card-change positive">↑ 15.3% vs last month</div>
+                            </div>
+                        </div>
+                        <h4 style="margin-top: 2rem;">Earnings Trend</h4>
+                        <div class="chart-placeholder">
+                            <div class="chart-bar" style="height: 30%" data-month="Nov"></div>
+                            <div class="chart-bar" style="height: 45%" data-month="Dec"></div>
+                            <div class="chart-bar" style="height: 35%" data-month="Jan"></div>
+                            <div class="chart-bar" style="height: 50%" data-month="Feb"></div>
+                            <div class="chart-bar" style="height: 60%" data-month="Mar"></div>
+                            <div class="chart-bar" style="height: 85%" data-month="Apr"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2>Partner Success Stories</h2>
+            <p>Hear from affiliates who have built substantial income streams with Goldenice.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The conversion rate on Goldenice is unlike anything I've seen in menswear. My audience trusts the brand implicitly, and the 60-day cookie means I get credited even when they take time to decide."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <h4>James Donovan</h4>
+                        <p>The Modern Gentleman Blog</p>
+                    </div>
+                </div>
+                <div class="testimonial-earnings">
+                    <span class="earnings-label">Monthly Earnings</span>
+                    <span class="earnings-value">$8,400</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I started as a Bronze partner six months ago. The asset library is phenomenal — I never have to create my own banners. Just upgraded to Gold tier and my commission jumped significantly."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SC</div>
+                    <div class="author-info">
+                        <h4>Sarah Chen</h4>
+                        <p>Style & Substance YouTube</p>
+                    </div>
+                </div>
+                <div class="testimonial-earnings">
+                    <span class="earnings-label">Monthly Earnings</span>
+                    <span class="earnings-value">$12,200</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"As a wedding planner, I recommend Goldenice to all my grooms. The affiliate program is seamless — my dedicated manager even provides custom discount codes for my clients."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <h4>Marcus Reid</h4>
+                        <p>Luxury Wedding Co.</p>
+                    </div>
+                </div>
+                <div class="testimonial-earnings">
+                    <span class="earnings-label">Monthly Earnings</span>
+                    <span class="earnings-value">$4,850</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about partnering with Goldenice.</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How and when do I get paid?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We process payments on the 15th of every month for the previous month's confirmed commissions. You can choose between PayPal (no minimum), wire transfer ($100 minimum), or store credit (earn an extra 5%). All payments are in USD.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the cookie duration?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Our cookie lasts 60 days. If a customer clicks your link and purchases anytime within 60 days, you receive full commission credit. This is significantly longer than the industry standard of 30 days.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I promote Goldenice on any platform?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes — blogs, Instagram, TikTok, YouTube, Pinterest, email newsletters, and podcasts are all welcome. We only restrict paid search bidding on our branded keywords and coupon sites that do not add original value.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I move up to higher commission tiers?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tier upgrades are reviewed quarterly. Silver requires $5,000 in monthly sales, Gold requires $15,000, and Platinum requires $40,000 plus brand alignment approval. We automatically notify you when you qualify.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Do you provide marketing materials?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely. All partners receive access to our Creative Suite with seasonal lookbooks, high-res imagery, pre-written copy, banner ads in all standard sizes, and exclusive early access to sale previews. Gold and Platinum partners receive custom co-branded assets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="apply-section" id="apply">
+        <div class="section-header">
+            <h2>Apply to Partner</h2>
+            <p>We review every application personally. Tell us about your platform and audience.</p>
+        </div>
+        <div class="apply-container">
+            <form class="apply-form" onsubmit="handleApply(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="Alexander" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Montgomery" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="alex@yourdomain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Website / Primary Channel</label>
+                        <input type="url" placeholder="https://yourblog.com" required>
+                    </div>
+                </div>
+                <div class="form-row">t
+                    <div class="form-group">
+                        <label>Platform Type</label>
+                        <select required>
+                            <option value="">Select your primary platform</option>
+                            <option value="blog">Fashion Blog / Website</option>
+                            <option value="youtube">YouTube Channel</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="pinterest">Pinterest</option>
+                            <option value="newsletter">Email Newsletter</option>
+                            <option value="podcast">Podcast</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Audience Size (Approximate)</label>
+                        <select required>
+                            <option value="">Select range</option>
+                            <option value="1-5k">1,000 – 5,000</option>
+                            <option value="5-25k">5,000 – 25,000</option>
+                            <option value="25-100k">25,000 – 100,000</option>
+                            <option value="100-500k">100,000 – 500,000</option>
+                            <option value="500k+">500,000+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tell us about your audience and why Goldenice is a fit</label>
+                    <textarea placeholder="I write about men's formal fashion for young professionals preparing for their first black-tie events..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>How do you plan to promote Goldenice?</label>
+                    <textarea placeholder="Product reviews, style guides, gift recommendations, etc." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Goldenice International</h4>
+                <p>Crafting exceptional evening wear for the modern gentleman since 1998. Our affiliate program extends this commitment to partners worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Partner Resources</h4>
+                <p><a href="./Creative Asset Library.html">Creative Asset Library</a></p>
+                <p><a href="./Brand Guidelines.html">Brand Guidelines</a></p>
+                <p><a href="./Product Feed.html">Product Feed</a></p>
+                <p><a href="./Deep Link Generator.html">Deep Link Generator</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <p><a href="./Partner FAQ.html">Partner FAQ</a></p>
+                <p><a href="./Contact Manager.html">Contact Manager</a></p>
+                <p><a href="./Terms of Service.html">Terms of Service</a></p>
+                <p><a href="./Privacy Policy.html">Privacy Policy</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>goldeniceinternational12@gmail.com</p>
+                <p>07040856276</p>
+                <p>Mon–Fri, 9am–6pm EST</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved. | Affiliate Program Terms | Cookie Policy</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <span id="toastMessage">Application submitted successfully!</span>
+    </div>
+
+    <script>
+        // Tier Data
+        const tiers = {
+            bronze: {
+                title: 'Bronze Partner',
+                rate: '8%',
+                desc: 'Perfect for emerging content creators and niche style bloggers who are just beginning their partnership journey with Goldenice.',
+                features: [
+                    '60-day cookie duration',
+                    'Standard creative assets library',
+                    'Monthly performance newsletter',
+                    'PayPal payouts (Monthly)',
+                    'Dedicated affiliate support email'
+                ],
+                badge: '🥉',
+                badgeDesc: 'Entry tier for all approved partners. No minimum sales requirements. Start earning from your very first referral.'
+            },
+            silver: {
+                title: 'Silver Partner',
+                rate: '12%',
+                desc: 'For established publishers and mid-tier influencers with consistent traffic and a demonstrated ability to drive quality conversions.',
+                features: [
+                    'Everything in Bronze, plus:',
+                    'Priority support (24hr response)',
+                    'Exclusive seasonal lookbooks',
+                    'Early access to sales & launches',
+                    'Custom discount codes for audience',
+                    'Wire transfer payout option'
+                ],
+                badge: '🥈',
+                badgeDesc: 'Unlocks at $5,000/month in referred sales. Most partners reach Silver within their first 90 days.'
+            },
+            gold: {
+                title: 'Gold Partner',
+                rate: '16%',
+                desc: 'Our most popular tier. For top-performing partners who consistently drive significant volume and embody the Goldenice brand ethos.',
+                features: [
+                    'Everything in Silver, plus:',
+                    'Dedicated partner success manager',
+                    'Co-branded creative assets',
+                    'Invitations to exclusive events',
+                    'Product seeding & gifting program',
+                    'Bi-weekly payout eligibility',
+                    'Performance bonuses'
+                ],
+                badge: '🥇',
+                badgeDesc: 'Unlocks at $15,000/month in referred sales. Includes quarterly strategy calls with our team.'
+            },
+            platinum: {
+                title: 'Platinum Partner',
+                rate: '20%',
+                desc: 'By invitation only. Reserved for elite publishers, celebrity stylists, and luxury lifestyle platforms with exceptional reach.',
+                features: [
+                    'Everything in Gold, plus:',
+                    'White-glove onboarding & strategy',
+                    'Bespoke commission structures',
+                    'First access to limited collections',
+                    'Annual partner retreat invitation',
+                    'Net-15 payment terms',
+                    'Revenue share on repeat customers (lifetime)'
+                ],
+                badge: '💎',
+                badgeDesc: 'Invitation-only tier for partners driving $40,000+/month. Lifetime commission on all referred customers.'
+            }
+        };
+
+        // Animate stats on load
+        function animateValue(id, start, end, duration, suffix = '') {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value.toLocaleString() + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            animateValue('statPartners', 0, 2400, 2000, '+');
+            setTimeout(() => animateValue('statCommission', 0, 20, 1500, '%'), 200);
+            setTimeout(() => animateValue('statCookie', 0, 60, 1500), 400);
+            setTimeout(() => animateValue('statPayout', 0, 50, 1500, ''), 600);
+        });
+
+        // Tier Switcher
+        function showTier(key) {
+            const data = tiers[key];
+            if (!data) return;
+
+            document.querySelectorAll('.tier-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const display = document.getElementById('tierDisplay');
+            display.style.opacity = '0';
+            
+            setTimeout(() => {
+                display.innerHTML = `
+                    <div class="tier-info">
+                        <h3>${data.title}</h3>
+                        <p>${data.desc}</p>
+                        <div class="tier-rate">${data.rate}</div>
+                        <div class="tier-rate-label">Base Commission on all sales</div>
+                        <ul class="tier-features">
+                            ${data.features.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="tier-visual">
+                        <div class="tier-badge">${data.badge}</div>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.7;">
+                            ${data.badgeDesc}
+                        </p>
+                    </div>
+                `;
+                display.style.opacity = '1';
+            }, 200);
+        }
+
+        // Calculator
+        function updateCalculator() {
+            const audience = parseInt(document.getElementById('audienceSize').value);
+            const ctr = parseFloat(document.getElementById('ctrRate').value);
+            const conv = parseFloat(document.getElementById('convRate').value);
+            const aov = parseInt(document.getElementById('aovSelect').value);
+            const commissionRate = parseFloat(document.getElementById('tierSelect').value);
+
+            document.getElementById('audienceValue').textContent = audience.toLocaleString();
+            document.getElementById('ctrValue').textContent = ctr + '%';
+            document.getElementById('convValue').textContent = conv + '%';
+
+            const clicks = Math.round(audience * (ctr / 100));
+            const orders = Math.round(clicks * (conv / 100));
+            const gmv = orders * aov;
+            const commission = gmv * commissionRate;
+            const annual = commission * 12;
+
+            document.getElementById('resClicks').textContent = clicks.toLocaleString();
+            document.getElementById('resOrders').textContent = orders.toLocaleString();
+            document.getElementById('resGmv').textContent = '$' + gmv.toLocaleString();
+            document.getElementById('resCommission').textContent = '$' + commission.toLocaleString();
+            document.getElementById('resAnnual').textContent = '$' + annual.toLocaleString();
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+            
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Application Handler
+        function handleApply(e) {
+            e.preventDefault();
+            showToast('Application submitted! We will review and respond within 48 hours.');
+            e.target.reset();
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // Initialize calculator
+        updateCalculator();
+
+        // Animate chart bars on scroll
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.chart-bar').forEach((bar, i) => {
+                        const finalHeight = bar.style.height;
+                        bar.style.height = '0%';
+                        setTimeout(() => {
+                            bar.style.height = finalHeight;
+                        }, i * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.chart-placeholder').forEach(chart => {
+            chartObserver.observe(chart);
+        });
+    </script>
+</body>
+</html>

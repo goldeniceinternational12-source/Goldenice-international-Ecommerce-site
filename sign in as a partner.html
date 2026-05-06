@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Portal | Sign In | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #A68A4F;
+            --gold-light: #f5efe3;
+            --gold-glow: rgba(201, 169, 110, 0.15);
+            --black: #0f0f0f;
+            --dark: #1a1a1a;
+            --dark-card: #161616;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --shadow: 0 4px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Split Layout */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        /* Left Panel - Visual */
+        .left-panel {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark) 50%, #1a1510 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -30%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.12) 0%, transparent 70%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .partner-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .partner-logo span {
+            color: var(--gold);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .left-headline {
+            margin-bottom: 48px;
+        }
+
+        .left-headline h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .left-headline h1 span {
+            background: linear-gradient(135deg, var(--gold), #f0d99c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .left-headline p {
+            color: #aaa;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 440px;
+        }
+
+        /* Stats */
+        .partner-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .p-stat {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .p-stat:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .p-stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .p-stat-label {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Testimonial */
+        .testimonial {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            left: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--black);
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .author-info p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .left-footer {
+            position: relative;
+            z-index: 1;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Right Panel - Form */
+        .right-panel {
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px;
+            position: relative;
+        }
+
+        .form-container {
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--medium-gray);
+            font-size: 1rem;
+        }
+
+        .partner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        /* Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            background: var(--light-gray);
+            padding: 6px;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--medium-gray);
+        }
+
+        .auth-tab.active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .auth-tab:hover:not(.active) {
+            color: var(--black);
+        }
+
+        /* Form */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: var(--error);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px var(--gold-glow);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            color: var(--gold);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: var(--gold-dark);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 169, 110, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 32px 0;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Social Login */
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .social-btn {
+            padding: 12px;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        /* Register Link */
+        .register-prompt {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .register-prompt p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+
+        .register-prompt a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .register-prompt a:hover {
+            color: var(--gold-dark);
+        }
+
+        /* Partner Benefits */
+        .benefits-list {
+            margin-top: 32px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gold-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .benefit-text p {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            line-height: 1.5;
+        }
+
+        /* Application Form */
+        .application-form .form-group input {
+            padding-left: 16px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--light-gray);
+        }
+
+        .file-upload:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .preview-item {
+            background: var(--gold-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 32px;
+            padding: 16px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        .security-badge span {
+            font-size: 1.2rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            min-width: 320px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .toast.success {
+            border-left-color: var(--success);
+        }
+
+        .toast.error {
+            border-left-color: var(--error);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .split-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-container">
+
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="left-content">
+                <a href="#" class="partner-logo">
+                    <div class="logo-icon">G</div>
+                    Golden<span>ice</span>
+                </a>
+
+                <div class="left-headline">
+                    <h1>Partner with <span>Goldenice</span></h1>
+                    <p>Join our exclusive network of fashion retailers and distributors. Access wholesale pricing, dedicated support, and premium collections.</p>
+                </div>
+
+                <div class="partner-stats">
+                    <div class="p-stat">
+                        <span class="p-stat-number">850+</span>
+                        <span class="p-stat-label">Active Partners</span>
+                    </div>
+                    <div class="p-stat">
+                        <span class="p-stat-number">35%</span>
+                        <span class="p-stat-label">Wholesale Margin</span>
+                    </div>
+                    <div class="p-stat">
+                        <span class="p-stat-number">48h</span>
+                        <span class="p-stat-label">Order Processing</span>
+                    </div>
+                    <div class="p-stat">
+                        <span class="p-stat-number">150+</span>
+                        <span class="p-stat-label">Countries Served</span>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-text">Partnering with Goldenice transformed my boutique. The wholesale pricing and exclusive collections keep my customers coming back. Their dedicated partner support is unmatched in the industry.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amara Okafor</h4>
+                            <p>Luxe Fashion Boutique, Lagos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="left-footer">
+                &copy; 2026 Goldenice International. All rights reserved.
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="form-container">
+
+                <div class="form-header">
+                    <div class="partner-badge">
+                        <span>🤝</span>
+                        Partner Portal
+                    </div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your partner dashboard</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('signin')">Sign In</button>
+                    <button class="auth-tab" onclick="switchTab('apply')">Apply</button>
+                </div>
+
+                <!-- Sign In Form -->
+                <form class="auth-form active" id="signinForm" onsubmit="handleSignIn(event)">
+                    <div class="form-group">
+                        <label>Partner Email <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" required placeholder="partner@yourstore.com" id="signinEmail">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" required placeholder="Enter your password" id="signinPassword">
+                            <button type="button" class="password-toggle" onclick="togglePassword('signinPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link" onclick="showForgotPassword()">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <a href="./Users dashboard.html">
+                            Sign In to Dashboard
+                        <span>→</span>
+                        </a>
+                       
+                    </button>
+
+                    <div class="divider">or continue with</div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn" onclick="socialLogin('google')">
+                            <span>🔍</span> Google
+                        </button>
+                        <button type="button" class="social-btn" onclick="socialLogin('apple')">
+                            <span>🍎</span> Apple
+                        </button>
+                    </div>
+
+                    <div class="register-prompt">
+                        <p>Not a partner yet? <a href="#" onclick="switchTab('apply')">Apply to become one</a></p>
+                    </div>
+                </form>
+
+                <!-- Application Form -->
+                <form class="auth-form" id="applyForm" onsubmit="handleApply(event)">
+                    <div class="form-group">
+                        <label>Business Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🏢</span>
+                            <input type="text" required placeholder="Your Fashion Store Ltd." id="businessName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Person <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" required placeholder="Full Name" id="contactName">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Email <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" required placeholder="business@example.com" id="applyEmail">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📞</span>
+                            <input type="tel" required placeholder="+234 800 000 0000" id="applyPhone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Type <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🏷️</span>
+                            <input type="text" required placeholder="Boutique / Online Store / Distributor" id="businessType">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Registration Document</label>
+                        <div class="file-upload" onclick="document.getElementById('regDoc').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                            <input type="file" id="regDoc" accept=".pdf,.jpg,.png" onchange="handleFileSelect(event)">
+                            <div class="upload-icon">📤</div>
+                            <p><strong>Click to upload</strong> or drag and drop</p>
+                            <p style="font-size: 0.85rem; color: var(--medium-gray); margin-top: 8px;">PDF, JPG, PNG (Max 5MB)</p>
+                        </div>
+                        <div class="file-preview" id="filePreview"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Application
+                        <span>→</span>
+                    </button>
+
+                    <div class="register-prompt">
+                        <p>Already a partner? <a href="#" onclick="switchTab('signin')">Sign in here</a></p>
+                    </div>
+                </form>
+
+                <!-- Partner Benefits -->
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">
+                            <h4>Wholesale Pricing</h4>
+                            <p>Up to 35% margin on all collections with volume discounts</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📦</div>
+                        <div class="benefit-text">
+                            <h4>Priority Fulfillment</h4>
+                            <p>48-hour order processing with dedicated logistics support</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🎨</div>
+                        <div class="benefit-text">
+                            <h4>Exclusive Collections</h4>
+                            <p>Early access to new arrivals and partner-only designs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-badge">
+                    <span>🔒</span>
+                    <span>256-bit SSL encryption. Your data is secure.</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Authenticating...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Tab Switching
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+
+            if (tab === 'signin') {
+                tabs[0].classList.add('active');
+                document.getElementById('signinForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('applyForm').classList.add('active');
+            }
+        }
+
+        // Password Toggle
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+        }
+
+        // Sign In Handler
+        function handleSignIn(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+
+            // Show loading
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.remove('active');
+
+                if (email.includes('@') && password.length >= 6) {
+                    showToast('Welcome back, Partner! Redirecting to dashboard...', 'success');
+
+                    // Simulate redirect
+                    setTimeout(() => {
+                        showToast('Dashboard loaded successfully');
+                    }, 1500);
+                } else {
+                    showToast('Invalid credentials. Please try again.', 'error');
+                }
+            }, 2000);
+        }
+
+        // Application Handler
+        function handleApply(event) {
+            event.preventDefault();
+
+            const businessName = document.getElementById('businessName').value;
+            const contactName = document.getElementById('contactName').value;
+            const email = document.getElementById('applyEmail').value;
+
+            if (!businessName || !contactName || !email) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            document.getElementById('loadingOverlay').classList.add('active');
+            document.querySelector('.loading-text').textContent = 'Submitting application...';
+
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.remove('active');
+                showToast('Application submitted! We will review within 48 hours.', 'success');
+
+                // Reset form
+                event.target.reset();
+                document.getElementById('filePreview').innerHTML = '';
+            }, 2500);
+        }
+
+        // Social Login
+        function socialLogin(provider) {
+            showToast(`Redirecting to ${provider} authentication...`);
+        }
+
+        // Forgot Password
+        function showForgotPassword() {
+            const email = document.getElementById('signinEmail').value;
+            if (!email) {
+                showToast('Please enter your email address first', 'error');
+                document.getElementById('signinEmail').focus();
+                return;
+            }
+            showToast(`Password reset link sent to ${email}`, 'success');
+        }
+
+        // File Upload
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('filePreview');
+
+            Array.from(files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`${file.name} exceeds 5MB limit`, 'error');
+                    return;
+                }
+
+                const item = document.createElement('div');
+                item.className = 'preview-item';
+                item.innerHTML = `📄 ${file.name} <span style="cursor:pointer;" onclick="this.parentElement.remove()">×</span>`;
+                preview.appendChild(item);
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = 'var(--gold)';
+            e.currentTarget.style.background = 'var(--gold-light)';
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.background = 'var(--light-gray)';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.background = 'var(--light-gray)';
+
+            const files = e.dataTransfer.files;
+            const input = document.getElementById('regDoc');
+            input.files = files;
+            handleFileSelect({ target: input });
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ';
+
+            toast.innerHTML = `
+                <div style="width: 32px; height: 32px; background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--error)' : 'var(--gold)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">${icon}</div>
+                <div>${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const activeForm = document.querySelector('.auth-form.active');
+                if (activeForm.id === 'signinForm') {
+                    handleSignIn(new Event('submit'));
+                } else {
+                    handleApply(new Event('submit'));
+                }
+            }
+        });
+    </script>
+</body>
+</html>

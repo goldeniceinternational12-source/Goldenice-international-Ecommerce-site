@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #B8941F;
+            --gold-pale: rgba(212, 175, 55, 0.1);
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --text-gray: #555;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --cream: #faf8f5;
+            --border: #e0e0e0;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icons i {
+            color: var(--black);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-icons i:hover {
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--black);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .faq-hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--dark-gray), var(--black));
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .faq-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .breadcrumb a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            opacity: 0.8;
+        }
+
+        .breadcrumb i {
+            font-size: 0.7rem;
+        }
+
+        .faq-hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .faq-hero h1 span {
+            color: var(--gold);
+        }
+
+        .faq-hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1.2rem 3.5rem 1.2rem 1.5rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            background: rgba(255,255,255,0.05);
+            color: var(--white);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            border-radius: 50px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gold);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--black);
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            font-size: 1rem;
+            display: none;
+            transition: var(--transition);
+        }
+
+        .search-clear:hover {
+            color: var(--gold);
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        /* Main Content */
+        .faq-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+        }
+
+        /* Sidebar Categories */
+        .faq-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sidebar-title i {
+            color: var(--gold);
+        }
+
+        .category-list {
+            list-style: none;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .category-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gold);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            color: var(--black);
+            background: var(--gold-pale);
+            font-weight: 500;
+        }
+
+        .category-btn.active::before {
+            transform: scaleY(1);
+        }
+
+        .category-btn i {
+            font-size: 0.8rem;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .category-btn.active i,
+        .category-btn:hover i {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .category-count {
+            font-size: 0.75rem;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .category-btn.active .category-count {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, var(--dark-gray), var(--black));
+            padding: 2rem;
+            border-radius: 12px;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+        }
+
+        .contact-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* FAQ Content */
+        .faq-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .content-title {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .content-title i {
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .results-count {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            background: var(--light-gray);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        .results-count span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Accordion */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .faq-item.active {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--black);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--gold-dark);
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--gold-dark);
+            background: var(--gold-pale);
+        }
+
+        .question-text {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .question-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .question-icon {
+            background: var(--gold);
+            color: var(--black);
+            transform: rotate(180deg);
+        }
+
+        .toggle-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .toggle-icon {
+            background: var(--gold);
+            transform: rotate(45deg);
+        }
+
+        .toggle-icon i {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .toggle-icon i {
+            color: var(--black);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), padding 0.4s ease;
+            background: var(--white);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+        }
+
+        .answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .answer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .answer-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .answer-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-content strong {
+            color: var(--black);
+        }
+
+        .helpful {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .helpful-btn {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .helpful-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-pale);
+        }
+
+        .helpful-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        .no-results.visible {
+            display: block;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .no-results p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .no-results .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            border: 2px solid var(--gold);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .no-results .btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Related Topics */
+        .related-topics {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .related-topics h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .related-topics h3 i {
+            color: var(--gold);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .topic-card {
+            padding: 1.5rem;
+            background: var(--cream);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--black);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .topic-card i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .topic-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .topic-card p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+            .faq-sidebar {
+                position: relative;
+                top: 0;
+            }
+            .category-list {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            .category-item {
+                border-bottom: none;
+                flex-shrink: 0;
+            }
+            .category-btn {
+                white-space: nowrap;
+                border-radius: 50px;
+                border: 1px solid var(--border);
+            }
+            .category-btn::before {
+                display: none;
+            }
+            .contact-card {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .faq-hero h1 {
+                font-size: 2.5rem;
+            }
+            .faq-content {
+                padding: 1.5rem;
+            }
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-crown"></i>
+            GOLDENICE INTENATIONAL 
+        </a>
+        <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+            
+            <li><a href="./womenwears.html">Women</a></li>
+            <li><a href="./mens.html">Men</a></li>
+            
+            <li><a href="#" class="active">Help</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <a href="./sign in.html">
+              <i class="fas fa-user"></i>
+            </a>
+            <a href="./wishlist.html">
+              <i class="fas fa-heart"></i>
+            </a>
+            <a href="./bag.html">
+                <i class="fas fa-shopping-bag">
+                <span class="cart-count">2</span>
+            </i>
+            </a>
+           
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="faq-hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="#">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="#">Help Center</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>FAQs</span>
+            </div>
+            <h1>How Can We <span>Help You?</span></h1>
+            <p>Find answers to commonly asked questions about orders, shipping, returns, and more.</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search for answers...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="search-clear" id="clearSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="faq-container">
+        <!-- Sidebar -->
+        <aside class="faq-sidebar">
+            <h3 class="sidebar-title">
+                <i class="fas fa-th-large"></i>
+                Categories
+            </h3>
+            <ul class="category-list" id="categoryList">
+                <li class="category-item">
+                    <button class="category-btn active" data-category="all">
+                        <span>All Questions</span>
+                        <span class="category-count">12</span>
+                    </button>
+                </li>
+                <li class="category-item">
+                    <button class="category-btn" data-category="orders">
+                        <a href="./Orders & Payment.html">
+                          <span>Orders & Payment</span>
+                        <span class="category-count">3</span>
+                        <i class="fas fa-chevron-right"></i>
+                        </a>
+                        
+                    </button>
+                </li>
+                <li class="category-item">
+                    <button class="category-btn" data-category="shipping">
+                        <a href="./Shipping Info.html">
+                          <span>Shipping & Delivery</span>
+                        <span class="category-count">3</span>
+                        <i class="fas fa-chevron-right"></i>
+                        </a>
+                        
+                    </button>
+                </li>
+                <li class="category-item">
+                    <button class="category-btn" data-category="returns">
+                        <a href="./Returns.html">
+                         <span>Returns & Refunds</span>
+                        <span class="category-count">3</span>
+                        <i class="fas fa-chevron-right"></i>
+                        </a>
+                        
+                    </button>
+                </li>
+                <li class="category-item">
+                    <button class="category-btn" data-category="products">
+                        <span>Products & Sizing</span>
+                        <span class="category-count">3</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="contact-card">
+                <i class="fas fa-headset"></i>
+                <h3>Still Need Help?</h3>
+                <p>Our luxury concierge team is available 24/7 to assist you with any inquiries.</p>
+                <a href="https://wa.me/07040856276" class="contact-btn">Contact Us</a>
+            </div>
+        </aside>
+
+        <!-- FAQ Content -->
+        <div class="faq-content">
+            <div class="content-header">
+                <h2 class="content-title">
+                    <i class="fas fa-question-circle"></i>
+                    <span id="currentCategory">All Questions</span>
+                </h2>
+                <span class="results-count">Showing <span id="resultCount">12</span> results</span>
+            </div>
+
+            <div class="faq-list" id="faqList">
+                <!-- FAQ items injected by JavaScript -->
+            </div>
+
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No results found</h3>
+                <p>We couldn't find any answers matching your search. Try different keywords or browse categories.</p>
+                <button class="btn" onclick="resetSearch()">View All Questions</button>
+            </div>
+
+            <div class="related-topics">
+                <h3><i class="fas fa-lightbulb"></i> Related Topics</h3>
+                <div class="topic-grid">
+                    <div class="topic-card" onclick="filterByCategory('orders')">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Payment Methods</h4>
+                        <p>Learn about accepted payment options</p>
+                    </div>
+                    <div class="topic-card" onclick="filterByCategory('shipping')">
+                        <i class="fas fa-truck"></i>
+                        <h4>Track Your Order</h4>
+                        <p>Follow your package in real-time</p>
+                    </div>
+                    <div class="topic-card" onclick="filterByCategory('returns')">
+                        <i class="fas fa-undo"></i>
+                        <h4>Return Policy</h4>
+                        <p>30-day hassle-free returns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown"></i>
+                    GOLDENICE
+                </a>
+                <p>Redefining luxury fashion since 2025. We bring you curated collections from the world's finest designers, delivered with unparalleled service.</p>
+                
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./womenwears.html">Women</a></li>
+                    <li><a href="./mens.html">Men</a></li>
+                    
+                    <li><a href="./top sales.html">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="./Shipping Info.html">Shipping Info</a></li>
+                    <li><a href="./Returns.html">Returns</a></li>
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                    
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./press.html">Press</a></li>
+                    <li><a href="./Sustainability.html">Sustainability</a></li>
+                    <li><a href="./Affiliates.html">Affiliates</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Goldenice International. All rights reserved.</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Data
+        const faqData = [
+            {
+                id: 1,
+                category: 'orders',
+                question: 'How do I place an order on Goldenice International?',
+                answer: '<p>Placing an order is simple and secure. Browse our collections, select your desired items, choose your size and color, then click "Add to Cart." When ready, proceed to checkout where you can review your order, enter shipping details, and select your preferred payment method.</p><p>You will receive an order confirmation email within minutes. If you need assistance, our concierge team is available via live chat or email.</p>'
+            },
+            {
+                id: 2,
+                category: 'orders',
+                question: 'What payment methods do you accept?',
+                answer: '<p>We accept all major credit cards including Visa, MasterCard, American Express, and Discover. We also support PayPal, Apple Pay, Google Pay, and Shop Pay for express checkout.</p><p>For orders over $2,000, we offer installment payments through Klarna and Afterpay. All transactions are secured with 256-bit SSL encryption.</p>'
+            },
+            {
+                id: 3,
+                category: 'orders',
+                question: 'Can I modify or cancel my order after placing it?',
+                answer: '<p>Orders can be modified or cancelled within <strong>1 hour</strong> of placement. After this window, orders enter our fulfillment process and cannot be changed.</p><p>To request a modification, contact our customer service immediately at <strong>support@goldenice.com</strong> with your order number. Once shipped, you may return items under our return policy.</p>'
+            },
+            {
+                id: 4,
+                category: 'shipping',
+                question: 'What are your shipping options and delivery times?',
+                answer: '<p>We offer several shipping tiers:</p><ul><li><strong>Standard Shipping:</strong> 5-7 business days (Free on orders over $200)</li><li><strong>Express Shipping:</strong> 2-3 business days ($15)</li><li><strong>Next Day Delivery:</strong> 1 business day ($35)</li><li><strong>White Glove Service:</strong> Same-day in select cities ($50)</li></ul><p>All orders include tracking and insurance. International shipping is available to 50+ countries with delivery in 7-14 business days.</p>'
+            },
+            {
+                id: 5,
+                category: 'shipping',
+                question: 'How can I track my order?',
+                answer: '<p>Once your order ships, you will receive a confirmation email with a tracking number and link. You can also track your order by:</p><ul><li>Logging into your account and visiting "Order History"</li><li>Using our <strong>Track Order</strong> page with your order number</li><li>Contacting our concierge team for real-time updates</li></ul><p>Signature is required upon delivery for orders over $500 to ensure security.</p>'
+            },
+            {
+                id: 6,
+                category: 'shipping',
+                question: 'Do you ship internationally?',
+                answer: '<p>Yes, we ship to over 50 countries worldwide. International orders may be subject to customs duties and import taxes, which are the responsibility of the recipient.</p><p>We offer DDP (Delivered Duty Paid) shipping to the EU, UK, Canada, and Australia, meaning all duties and taxes are prepaid at checkout for a seamless delivery experience.</p>'
+            },
+            {
+                id: 7,
+                category: 'returns',
+                question: 'What is your return policy?',
+                answer: '<p>We offer a <strong>30-day hassle-free return policy</strong> on all unworn items with original tags attached. Items must be in their original packaging with all accessories included.</p><p>Final sale items, personalized products, and intimate apparel cannot be returned. Refunds are processed within 5-7 business days after we receive your return.</p>'
+            },
+            {
+                id: 8,
+                category: 'returns',
+                question: 'How do I initiate a return or exchange?',
+                answer: '<p>To initiate a return:</p><ol style="margin-left: 1.5rem; margin-bottom: 1rem;"><li>Log into your account and select "Return Item"</li><li>Print your prepaid return label (free for US orders)</li><li>Package items securely in original packaging</li><li>Drop off at any authorized carrier location</li></ol><p>For exchanges, we recommend returning the original item and placing a new order to ensure availability. Our team can assist with size exchanges via concierge service.</p>'
+            },
+            {
+                id: 9,
+                category: 'returns',
+                question: 'When will I receive my refund?',
+                answer: '<p>Refunds are processed within <strong>5-7 business days</strong> of receiving your returned items. The refund will be issued to your original payment method.</p><p>Depending on your bank, it may take an additional 2-5 business days for the funds to appear in your account. You will receive an email confirmation once your refund has been processed.</p>'
+            },
+            {
+                id: 10,
+                category: 'products',
+                question: 'How do I find my correct size?',
+                answer: '<p>Each product page includes a detailed size guide with measurements. We recommend measuring your favorite garment and comparing it to our size chart.</p><p>For personalized sizing assistance, our virtual stylist service is available. You can also visit our <strong>Size Guide</strong> page for comprehensive measurement instructions and international size conversions.</p>'
+            },
+            {
+                id: 11,
+                category: 'products',
+                question: 'Are your products authentic?',
+                answer: '<p>Absolutely. Goldenice International guarantees 100% authenticity on all products. We work directly with designers, authorized distributors, and verified suppliers.</p><p>Every item undergoes rigorous quality control and comes with an authenticity certificate. We never sell counterfeit or replica items. Your trust is our highest priority.</p>'
+            },
+            {
+                id: 12,
+                category: 'products',
+                question: 'How do I care for my Goldenice garments?',
+                answer: '<p>Each garment includes specific care instructions on the label. As a general guide:</p><ul><li><strong>Silk & Delicates:</strong> Dry clean only or hand wash cold</li><li><strong>Wool & Cashmere:</strong> Dry clean or hand wash with wool detergent</li><li><strong>Leather:</strong> Professional leather cleaning recommended</li><li><strong>Cotton & Linen:</strong> Machine wash cold, hang dry</li></ul><p>We offer a complimentary care guide with every purchase. For specific questions, contact our product specialists.</p>'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFAQs();
+            setupEventListeners();
+            setupScrollAnimations();
+        });
+
+        // Render FAQs
+        function renderFAQs() {
+            const faqList = document.getElementById('faqList');
+            const noResults = document.getElementById('noResults');
+            const resultCount = document.getElementById('resultCount');
+
+            let filtered = faqData;
+
+            // Filter by category
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(item => item.category === currentCategory);
+            }
+
+            // Filter by search
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(item => 
+                    item.question.toLowerCase().includes(query) || 
+                    item.answer.toLowerCase().includes(query)
+                );
+            }
+
+            // Update count
+            resultCount.textContent = filtered.length;
+
+            // Show/hide no results
+            if (filtered.length === 0) {
+                faqList.style.display = 'none';
+                noResults.classList.add('visible');
+            } else {
+                faqList.style.display = 'flex';
+                noResults.classList.remove('visible');
+                
+                faqList.innerHTML = filtered.map((item, index) => `
+                    <div class="faq-item animate-in" style="animation-delay: ${index * 0.05}s" data-id="${item.id}">
+                        <button class="faq-question" onclick="toggleFAQ(${item.id})">
+                            <span class="question-text">
+                                <span class="question-icon"><i class="fas fa-plus"></i></span>
+                                ${highlightText(item.question, searchQuery)}
+                            </span>
+                            <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="answer-content">
+                                ${highlightText(item.answer, searchQuery)}
+                                <div class="helpful">
+                                    <span>Was this helpful?</span>
+                                    <button class="helpful-btn" onclick="markHelpful(this)">
+                                        <i class="fas fa-thumbs-up"></i> Yes
+                                    </button>
+                                    <button class="helpful-btn" onclick="markHelpful(this)">
+                                        <i class="fas fa-thumbs-down"></i> No
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Toggle FAQ
+        function toggleFAQ(id) {
+            const item = document.querySelector(`[data-id="${id}"]`);
+            const isActive = item.classList.contains('active');
+            
+            // Close all others (optional - remove this block for multiple open)
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('active');
+                const icon = el.querySelector('.question-icon i');
+                const toggle = el.querySelector('.toggle-icon i');
+                icon.className = 'fas fa-plus';
+                toggle.className = 'fas fa-plus';
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                const icon = item.querySelector('.question-icon i');
+                const toggle = item.querySelector('.toggle-icon i');
+                icon.className = 'fas fa-minus';
+                toggle.className = 'fas fa-minus';
+                
+                // Smooth scroll to item if needed
+                setTimeout(() => {
+                    item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            currentCategory = category;
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.remove('visible');
+
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update title
+            const titles = {
+                'all': 'All Questions',
+                'orders': 'Orders & Payment',
+                'shipping': 'Shipping & Delivery',
+                'returns': 'Returns & Refunds',
+                'products': 'Products & Sizing'
+            };
+            document.getElementById('currentCategory').textContent = titles[category];
+
+            renderFAQs();
+        }
+
+        // Search functionality
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearch');
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                clearBtn.classList.toggle('visible', searchQuery.length > 0);
+                renderFAQs();
+            });
+
+            clearBtn.addEventListener('click', resetSearch);
+
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterByCategory(btn.dataset.category);
+                });
+            });
+        }
+
+        function resetSearch() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.remove('visible');
+            renderFAQs();
+        }
+
+        // Highlight search terms
+        function highlightText(text, query) {
+            if (!query) return text;
+            const regex = new RegExp(`(${query})`, 'gi');
+            return text.replace(regex, '<mark style="background: var(--gold-pale); color: var(--gold-dark); padding: 0 2px; border-radius: 2px;">$1</mark>');
+        }
+
+        // Mark helpful
+        function markHelpful(btn) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.helpful-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Show subtle feedback
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Thanks!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        }
+
+        // Scroll animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+        }
+
+        // Close FAQ on outside click (optional)
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.faq-item') && !e.target.closest('.faq-question')) {
+                // Uncomment below to close all when clicking outside
+                // document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Locator - Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --dark: #1a1a1a;
+            --dark-secondary: #2d2d2d;
+            --light: #f8f6f3;
+            --white: #ffffff;
+            --gray: #666;
+            --border: #e5e5e5;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--dark);
+            color: var(--gold-light);
+            padding: 10px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-bar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .top-bar a {
+            color: var(--gold-light);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+
+        .top-bar a:hover {
+            color: var(--gold);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .logo .brand span {
+            color: var(--gold);
+        }
+
+        .logo .tagline {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .signin-btn {
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .signin-btn:hover {
+            background: var(--gold);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-secondary) 100%);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.15) 0%, transparent 70%);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Locator Controls */
+        .locator-controls {
+            background: var(--white);
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .controls-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .filter-select {
+            padding: 14px 40px 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            cursor: pointer;
+            background: var(--white);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            transition: var(--transition);
+            min-width: 180px;
+        }
+
+        .filter-select:focus {
+            border-color: var(--gold);
+        }
+
+        .locate-btn {
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .locate-btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .locate-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .results-count {
+            margin-left: auto;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .results-count strong {
+            color: var(--dark);
+        }
+
+        /* Main Layout */
+        .locator-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            height: calc(100vh - 280px);
+            min-height: 600px;
+        }
+
+        /* Store List */
+        .store-list {
+            background: var(--white);
+            overflow-y: auto;
+            border-right: 1px solid var(--border);
+        }
+
+        .store-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .store-list::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        .store-list::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        .store-card {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border-left: 4px solid transparent;
+        }
+
+        .store-card:hover {
+            background: var(--light);
+            border-left-color: var(--gold);
+        }
+
+        .store-card.active {
+            background: #fffbeb;
+            border-left-color: var(--gold);
+        }
+
+        .store-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .store-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .store-type {
+            display: inline-block;
+            background: rgba(201, 162, 39, 0.1);
+            color: var(--gold);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .store-distance {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .store-address {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .store-address i {
+            color: var(--gold);
+            margin-top: 3px;
+            font-size: 0.9rem;
+        }
+
+        .store-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .store-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .store-meta-item i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .store-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .status-open {
+            color: #059669;
+        }
+
+        .status-closed {
+            color: #dc2626;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .store-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .store-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--dark);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .store-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .store-btn.primary {
+            background: var(--dark);
+            color: var(--white);
+            border-color: var(--dark);
+        }
+
+        .store-btn.primary:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .no-results {
+            padding: 60px 30px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* Map */
+        .map-container {
+            position: relative;
+            background: #e5e5e5;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Custom Popup */
+        .custom-popup .leaflet-popup-content-wrapper {
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .custom-popup .leaflet-popup-content {
+            margin: 0;
+            width: 280px !important;
+        }
+
+        .popup-content {
+            padding: 20px;
+        }
+
+        .popup-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .popup-address {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .popup-hours {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .popup-hours i {
+            color: var(--gold);
+        }
+
+        .popup-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--gold);
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .popup-btn:hover {
+            background: var(--dark);
+        }
+
+        /* Custom Marker */
+        .custom-marker {
+            background: var(--gold);
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .custom-marker.active {
+            background: var(--dark);
+            transform: scale(1.2);
+            z-index: 1000 !important;
+        }
+
+        /* Mobile Toggle */
+        .view-toggle {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-secondary);
+            color: var(--white);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand .brand {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+        }
+
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 16px 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+            border-left: 4px solid var(--gold);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .locator-main {
+                grid-template-columns: 360px 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-container {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            
+            .header-container {
+                padding: 0 20px;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .page-header {
+                padding: 50px 20px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .locator-controls {
+                padding: 20px;
+                top: 80px;
+            }
+
+            .controls-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .results-count {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .locator-main {
+                display: block;
+                height: auto;
+            }
+
+            .store-list {
+                max-height: 60vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .map-container {
+                height: 60vh;
+                display: none;
+            }
+
+            .map-container.active {
+                display: block;
+            }
+
+            .store-list.hidden-mobile {
+                display: none;
+            }
+
+            .view-toggle {
+                display: flex;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="phone-number">
+                <i class="fas fa-phone-alt"></i>
+                <span>07040856276</span>
+            </div>
+            <div>
+                <a href="#">Store Locator</a>
+                <a href="./Track Order.html">Track Order</a>
+                <a href="./Help Center.html">Help Center</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="brand">Goldenice <span>International</span></div>
+                <div class="tagline">Luxury Fashion Redefined</div>
+            </div>
+
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="./womenwears.html">Women's Wear</a></li>
+                    <li><a href="./mens.html">Men's Wear</a></li>
+                    <li><a href="./kids.html">Kidswear</a></li>
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./top sales.html">Sale</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn"><i class="fas fa-search"></i></button>
+                <button class="icon-btn"><a href="./wishlist.html"><i class="far fa-heart"></i></a></button>
+                <button class="icon-btn"><a href="./bag.html"></a><i class="fas fa-shopping-bag"></i></button>
+                <button class="signin-btn"><a href="./sign in.html"> Sign In</a></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Find a Store</h1>
+        <p>Visit any of our premium retail locations across Nigeria. Experience Goldenice International in person.</p>
+    </section>
+
+    <!-- Controls -->
+    <div class="locator-controls">
+        <div class="controls-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by city, area, or store name...">
+            </div>
+            
+            <select class="filter-select" id="cityFilter">
+                <option value="all">All Cities</option>
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja</option>
+                <option value="Port Harcourt">Port Harcourt</option>
+                <option value="Ibadan">Ibadan</option>
+                <option value="Kano">Kano</option>
+            </select>
+
+            <select class="filter-select" id="typeFilter">
+                <option value="all">All Store Types</option>
+                <option value="flagship">Flagship Store</option>
+                <option value="mall">Mall Outlet</option>
+                <option value="boutique">Boutique</option>
+            </select>
+
+            <button class="locate-btn" id="locateBtn" onclick="locateUser()">
+                <i class="fas fa-location-arrow"></i>
+                <span>Find Nearest</span>
+            </button>
+
+            <div class="results-count">
+                Showing <strong id="resultsCount">8</strong> stores
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="locator-main">
+        <div class="store-list" id="storeList">
+            <!-- Stores rendered by JS -->
+        </div>
+        
+        <div class="map-container" id="mapContainer">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Mobile View Toggle -->
+    <button class="view-toggle" id="viewToggle" onclick="toggleView()">
+        <i class="fas fa-map"></i>
+        <span>Show Map</span>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand">Goldenice <span>International</span></div>
+                <p>Your premier destination for luxury fashion across Nigeria.</p>
+               
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Contact Us.html">Contact</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="./womenwears.html">Women's Wear</a></li>
+                    <li><a href="./mens.html">Men's Wear</a></li>
+                    <li><a href="./kids.html">Kidswear</a></li>
+                </ul>
+            </div>
+            <div class="footer-links footer-contact">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> 07040856276</p>
+                <p><i class="fas fa-envelope"></i> goldeniceinternational12@gmail.com</p>
+                <p><i class="fas fa-map-marker"></i> Rivers State, Nigeria</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Store Data
+        const stores = [
+            {
+                id: 1,
+                name: "Goldenice Ikeja City Mall",
+                type: "mall",
+                typeLabel: "Mall Outlet",
+                address: "Ikeja City Mall, 176/194 Obafemi Awolowo Way, Ikeja, Lagos",
+                city: "Lagos",
+                phone: "07040856276",
+                hours: "Mon - Sat: 9AM - 9PM | Sun: 12PM - 8PM",
+                lat: 6.6144,
+                lng: 3.3570,
+                features: ["Parking", "Alterations", "Gift Wrap"]
+            },
+            {
+                id: 2,
+                name: "Goldenice Lekki Flagship",
+                type: "flagship",
+                typeLabel: "Flagship Store",
+                address: "Admiralty Way, Lekki Phase 1, Lagos",
+                city: "Lagos",
+                phone: "07040856276",
+                hours: "Mon - Sat: 9AM - 10PM | Sun: 11AM - 9PM",
+                lat: 6.4474,
+                lng: 3.4723,
+                features: ["VIP Lounge", "Personal Stylist", "Café", "Parking"]
+            },
+            {
+                id: 3,
+                name: "Goldenice Victoria Island",
+                type: "boutique",
+                typeLabel: "Boutique",
+                address: "14 Idowu Martins Street, Victoria Island, Lagos",
+                city: "Lagos",
+                phone: "07040856276",
+                hours: "Mon - Fri: 9AM - 7PM | Sat: 10AM - 6PM",
+                lat: 6.4281,
+                lng: 3.4219,
+                features: ["Personal Stylist", "Parking"]
+            },
+            {
+                id: 4,
+                name: "Goldenice Abuja Wuse II",
+                type: "flagship",
+                typeLabel: "Flagship Store",
+                address: "Aminu Kano Crescent, Wuse II, Abuja",
+                city: "Abuja",
+                phone: "07040856276",
+                hours: "Mon - Sat: 9AM - 9PM | Sun: 12PM - 7PM",
+                lat: 9.0765,
+                lng: 7.3986,
+                features: ["VIP Lounge", "Alterations", "Parking", "Gift Wrap"]
+            },
+            {
+                id: 5,
+                name: "Goldenice Abuja Jabi Lake",
+                type: "mall",
+                typeLabel: "Mall Outlet",
+                address: "Jabi Lake Mall, Bala Sokoto Way, Jabi, Abuja",
+                city: "Abuja",
+                phone: "07040856276",
+                hours: "Mon - Sun: 10AM - 9PM",
+                lat: 9.0669,
+                lng: 7.4231,
+                features: ["Parking", "Kids Play Area"]
+            },
+            {
+                id: 6,
+                name: "Goldenice Port Harcourt",
+                type: "boutique",
+                typeLabel: "Boutique",
+                address: "Sanusi Fafunwa Street, Old GRA, Port Harcourt",
+                city: "Port Harcourt",
+                phone: "07040856276",
+                hours: "Mon - Sat: 9AM - 7PM",
+                lat: 4.8156,
+                lng: 7.0498,
+                features: ["Personal Stylist", "Parking"]
+            },
+            {
+                id: 7,
+                name: "Goldenice Ibadan",
+                type: "mall",
+                typeLabel: "Mall Outlet",
+                address: "Palms Mall, Ring Road, Ibadan, Oyo State",
+                city: "Ibadan",
+                phone: "07040856276",
+                hours: "Mon - Sun: 9AM - 9PM",
+                lat: 7.3775,
+                lng: 3.9470,
+                features: ["Parking", "Alterations"]
+            },
+            {
+                id: 8,
+                name: "Goldenice Kano",
+                type: "flagship",
+                typeLabel: "Flagship Store",
+                address: "Ado Bayero Mall, Zoo Road, Kano",
+                city: "Kano",
+                phone: "07040856276",
+                hours: "Mon - Sat: 9AM - 9PM | Sun: 2PM - 8PM",
+                lat: 12.0022,
+                lng: 8.5920,
+                features: ["VIP Lounge", "Parking", "Gift Wrap"]
+            }
+        ];
+
+        let map;
+        let markers = {};
+        let activeStoreId = null;
+        let userMarker = null;
+
+        // Initialize Map
+        function initMap() {
+            map = L.map('map', {
+                zoomControl: false
+            }).setView([9.0820, 8.6753], 6);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            L.control.zoom({
+                position: 'bottomright'
+            }).addTo(map);
+
+            renderMarkers();
+        }
+
+        // Render Markers
+        function renderMarkers(filteredStores = stores) {
+            // Clear existing markers
+            Object.values(markers).forEach(marker => map.removeLayer(marker));
+            markers = {};
+
+            filteredStores.forEach((store, index) => {
+                const icon = L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div class="custom-marker" id="marker-${store.id}">${index + 1}</div>`,
+                    iconSize: [36, 36],
+                    iconAnchor: [18, 18]
+                });
+
+                const marker = L.marker([store.lat, store.lng], { icon: icon })
+                    .addTo(map)
+                    .bindPopup(createPopupContent(store), {
+                        className: 'custom-popup',
+                        closeButton: false
+                    });
+
+                marker.on('click', () => selectStore(store.id));
+                markers[store.id] = marker;
+            });
+
+            // Fit bounds if we have stores
+            if (filteredStores.length > 0) {
+                const group = new L.featureGroup(Object.values(markers));
+                map.fitBounds(group.getBounds().pad(0.1));
+            }
+        }
+
+        // Create Popup Content
+        function createPopupContent(store) {
+            return `
+                <div class="popup-content">
+                    <div class="popup-title">${store.name}</div>
+                    <div class="popup-address">${store.address}</div>
+                    <div class="popup-hours"><i class="far fa-clock"></i> ${store.hours}</div>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}" 
+                       target="_blank" class="popup-btn">Get Directions</a>
+                </div>
+            `;
+        }
+
+        // Render Store List
+        function renderStoreList(storeData = stores) {
+            const list = document.getElementById('storeList');
+            const count = document.getElementById('resultsCount');
+            
+            count.textContent = storeData.length;
+
+            if (storeData.length === 0) {
+                list.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-store-slash"></i>
+                        <h3>No stores found</h3>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = storeData.map(store => `
+                <div class="store-card ${store.id === activeStoreId ? 'active' : ''}" 
+                     onclick="selectStore(${store.id})" 
+                     id="store-${store.id}">
+                    <div class="store-card-header">
+                        <div>
+                            <div class="store-name">${store.name}</div>
+                            <span class="store-type">${store.typeLabel}</span>
+                        </div>
+                        <div class="store-distance" id="distance-${store.id}"></div>
+                    </div>
+                    <div class="store-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${store.address}</span>
+                    </div>
+                    <div class="store-meta">
+                        <div class="store-meta-item">
+                            <i class="fas fa-phone"></i>
+                            <span>${store.phone}</span>
+                        </div>
+                        <div class="store-meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>${store.hours.split('|')[0]}</span>
+                        </div>
+                    </div>
+                    <div class="store-status" id="status-${store.id}">
+                        <!-- Status injected by JS -->
+                    </div>
+                    <div class="store-actions">
+                        <a href="tel:${store.phone}" class="store-btn">
+                            <i class="fas fa-phone"></i> Call
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}" 
+                           target="_blank" class="store-btn primary">
+                            <i class="fas fa-directions"></i> Directions
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update status for each store
+            storeData.forEach(store => updateStoreStatus(store.id));
+        }
+
+        // Update open/closed status
+        function updateStoreStatus(storeId) {
+            const statusEl = document.getElementById(`status-${storeId}`);
+            if (!statusEl) return;
+
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay(); // 0 = Sunday
+
+            // Simplified logic: assume open 9AM-9PM, reduced Sunday
+            let isOpen = false;
+            if (day === 0) {
+                isOpen = hour >= 12 && hour < 20;
+            } else {
+                isOpen = hour >= 9 && hour < 21;
+            }
+
+            if (isOpen) {
+                statusEl.innerHTML = '<span class="status-dot status-open"></span><span class="status-open">Open Now</span>';
+            } else {
+                statusEl.innerHTML = '<span class="status-dot status-closed"></span><span class="status-closed">Closed</span>';
+            }
+        }
+
+        // Select Store
+        function selectStore(storeId) {
+            activeStoreId = storeId;
+            const store = stores.find(s => s.id === storeId);
+            
+            // Update active card
+            document.querySelectorAll('.store-card').forEach(card => card.classList.remove('active'));
+            const card = document.getElementById(`store-${storeId}`);
+            if (card) {
+                card.classList.add('active');
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Update marker
+            document.querySelectorAll('.custom-marker').forEach(m => m.classList.remove('active'));
+            const markerEl = document.getElementById(`marker-${storeId}`);
+            if (markerEl) markerEl.classList.add('active');
+
+            // Center map and open popup
+            if (markers[storeId]) {
+                map.setView([store.lat, store.lng], 15, { animate: true, duration: 1 });
+                markers[storeId].openPopup();
+            }
+        }
+
+        // Filter Stores
+        function filterStores() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const city = document.getElementById('cityFilter').value;
+            const type = document.getElementById('typeFilter').value;
+
+            const filtered = stores.filter(store => {
+                const matchSearch = !search || 
+                    store.name.toLowerCase().includes(search) ||
+                    store.address.toLowerCase().includes(search) ||
+                    store.city.toLowerCase().includes(search);
+                
+                const matchCity = city === 'all' || store.city === city;
+                const matchType = type === 'all' || store.type === type;
+
+                return matchSearch && matchCity && matchType;
+            });
+
+            renderStoreList(filtered);
+            renderMarkers(filtered);
+        }
+
+        // Calculate Distance (Haversine formula)
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Earth's radius in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Locate User
+        function locateUser() {
+            const btn = document.getElementById('locateBtn');
+            btn.classList.add('loading');
+            btn.innerHTML = '<i class="fas fa-spinner"></i><span>Locating...</span>';
+
+            if (!navigator.geolocation) {
+                showToast('Geolocation is not supported by your browser');
+                resetLocateBtn();
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+
+                    // Add user marker
+                    if (userMarker) map.removeLayer(userMarker);
+                    
+                    const userIcon = L.divIcon({
+                        className: 'user-location',
+                        html: '<div style="background:#C9A227;width:16px;height:16px;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>',
+                        iconSize: [16, 16],
+                        iconAnchor: [8, 8]
+                    });
+
+                    userMarker = L.marker([userLat, userLng], { icon: userIcon })
+                        .addTo(map)
+                        .bindPopup('Your Location');
+
+                    // Calculate distances and sort
+                    const storesWithDist = stores.map(store => ({
+                        ...store,
+                        distance: calculateDistance(userLat, userLng, store.lat, store.lng)
+                    })).sort((a, b) => a.distance - b.distance);
+
+                    // Update UI
+                    renderStoreList(storesWithDist);
+                    renderMarkers(storesWithDist);
+
+                    // Show distances
+                    storesWithDist.forEach(store => {
+                        const distEl = document.getElementById(`distance-${store.id}`);
+                        if (distEl) {
+                            distEl.textContent = `${store.distance.toFixed(1)} km`;
+                        }
+                    });
+
+                    // Select nearest
+                    selectStore(storesWithDist[0].id);
+                    map.setView([userLat, userLng], 10);
+
+                    showToast(`Found ${storesWithDist.length} stores near you`);
+                    resetLocateBtn();
+                },
+                (error) => {
+                    showToast('Unable to retrieve your location. Please enable location services.');
+                    resetLocateBtn();
+                }
+            );
+        }
+
+        function resetLocateBtn() {
+            const btn = document.getElementById('locateBtn');
+            btn.classList.remove('loading');
+            btn.innerHTML = '<i class="fas fa-location-arrow"></i><span>Find Nearest</span>';
+        }
+
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            document.getElementById('mainNav').classList.toggle('active');
+        }
+
+        // Toggle Mobile View (Map/List)
+        function toggleView() {
+            const mapContainer = document.getElementById('mapContainer');
+            const storeList = document.getElementById('storeList');
+            const toggle = document.getElementById('viewToggle');
+            const isMapVisible = mapContainer.classList.contains('active');
+
+            if (isMapVisible) {
+                mapContainer.classList.remove('active');
+                storeList.classList.remove('hidden-mobile');
+                toggle.innerHTML = '<i class="fas fa-map"></i><span>Show Map</span>';
+            } else {
+                mapContainer.classList.add('active');
+                storeList.classList.add('hidden-mobile');
+                toggle.innerHTML = '<i class="fas fa-list"></i><span>Show List</span>';
+                setTimeout(() => map.invalidateSize(), 100);
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Event Listeners
+        document.getElementById('searchInput').addEventListener('input', filterStores);
+        document.getElementById('cityFilter').addEventListener('change', filterStores);
+        document.getElementById('typeFilter').addEventListener('change', filterStores);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            renderStoreList();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Information | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #A68A4F;
+            --gold-light: #f5efe3;
+            --black: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #27ae60;
+            --success-light: #d4edda;
+            --warning: #f39c12;
+            --info: #3498db;
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 40px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: var(--gold);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            position: relative;
+            color: var(--black);
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        /* Hero Section */
+        .shipping-hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 80px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shipping-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--gold);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2.5rem;
+        }
+
+        .shipping-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .shipping-hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* Track Order Section */
+        .track-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 48px;
+        }
+
+        .track-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .track-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .track-header p {
+            color: var(--medium-gray);
+        }
+
+        .track-form {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .track-input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .track-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .track-btn {
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .track-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        /* Tracking Result */
+        .tracking-result {
+            display: none;
+            margin-top: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tracking-result.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .order-summary {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .summary-item h4 {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .summary-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .summary-item .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--success-light);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Timeline */
+        .shipment-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .shipment-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        .timeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .step-dot {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .timeline-step.completed .step-dot {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .timeline-step.active .step-dot {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(201, 169, 110, 0); }
+        }
+
+        .step-content {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .step-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .step-time {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Shipping Methods */
+        .methods-section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--medium-gray);
+            font-size: 1.05rem;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .method-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .method-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-light);
+        }
+
+        .method-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(180deg, var(--white) 0%, var(--gold-light) 100%);
+        }
+
+        .featured-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .method-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gold-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .method-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .method-card .duration {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .method-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .method-card .price span {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            font-weight: 400;
+        }
+
+        .method-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .method-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .method-features li:last-child {
+            border-bottom: none;
+        }
+
+        .method-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Delivery Zones */
+        .zones-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+        }
+
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .zone-card {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .zone-card:hover {
+            background: var(--gold-light);
+        }
+
+        .zone-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .zone-flag {
+            font-size: 2rem;
+        }
+
+        .zone-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .zone-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .zone-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .zone-detail-label {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .zone-detail-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 48px;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--gold);
+            color: var(--white);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 32px 24px;
+        }
+
+        .faq-answer p {
+            color: var(--medium-gray);
+            line-height: 1.7;
+        }
+
+        /* Contact Banner */
+        .contact-banner {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 20px;
+            padding: 48px;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .contact-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .contact-option:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-option span:first-child {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 24px 24px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            min-width: 300px;
+        }
+
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .zones-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .shipping-hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .methods-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .track-form {
+                flex-direction: column;
+            }
+
+            .order-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .zones-section,
+            .track-section {
+                padding: 32px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Free Express Shipping on Orders Over <span>$200</span> | Track Your Order in Real-Time
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <button class="mobile-menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="#" class="logo">Goldenice<span>International</span></a>
+
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                
+                
+                <li><a href="./newarrivals.html">New Arrivals</a></li>
+                <li><a href="./top sales.html">Sale</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <a href="./sign in.html">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    </a>
+                    
+                </button>
+
+                <button class="icon-btn">
+                    <a href="./bag.html">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">2</span>
+                    </a>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <a href="./Partner FAQ.html">Support</a> <span>/</span> Shipping Information
+    </div>
+
+    <!-- Hero Section -->
+    <section class="shipping-hero">
+        <div class="hero-content">
+            <div class="hero-icon">🚚</div>
+            <h1>Shipping Information</h1>
+            <p>Fast, reliable, and secure delivery worldwide. Track your order every step of the way from our warehouse to your doorstep.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">48h</span>
+                    <span class="stat-label">Express Delivery</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Countries Served</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.2%</span>
+                    <span class="stat-label">On-Time Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- Track Order -->
+        <section class="track-section">
+            <div class="track-header">
+                <h2>Track Your Order</h2>
+                <p>Enter your tracking number to see real-time delivery status</p>
+            </div>
+            <div class="track-form">
+                <input type="text" class="track-input" id="trackingInput" placeholder="Enter tracking number (e.g., GIC-2026-001234)">
+                <button class="track-btn" onclick="trackOrder()">Track Order</button>
+            </div>
+
+            <div class="tracking-result" id="trackingResult">
+                <div class="order-summary">
+                    <div class="summary-item">
+                        <h4>Order Number</h4>
+                        <p>GIC-2026-884721</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Carrier</h4>
+                        <p>DHL Express</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Estimated Delivery</h4>
+                        <p>May 8, 2026</p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>Status</h4>
+                        <p><span class="status"><span class="status-dot"></span> In Transit</span></p>
+                    </div>
+                </div>
+
+                <div class="shipment-timeline">
+                    <div class="timeline-step completed">
+                        <div class="step-dot">✓</div>
+                        <div class="step-content">
+                            <h4>Order Placed</h4>
+                            <p>Your order has been confirmed and payment received.</p>
+                            <div class="step-time">May 5, 2026 at 10:30 AM</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="step-dot">✓</div>
+                        <div class="step-content">
+                            <h4>Processing</h4>
+                            <p>Items picked, quality checked, and packed securely.</p>
+                            <div class="step-time">May 5, 2026 at 2:15 PM</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="step-dot">✓</div>
+                        <div class="step-content">
+                            <h4>Shipped</h4>
+                            <p>Package handed to DHL Express. Tracking active.</p>
+                            <div class="step-time">May 5, 2026 at 6:00 PM</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step active">
+                        <div class="step-dot">●</div>
+                        <div class="step-content">
+                            <h4>In Transit</h4>
+                            <p>Package is en route to Lagos Distribution Center.</p>
+                            <div class="step-time">Current Status — Updated 2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot">○</div>
+                        <div class="step-content">
+                            <h4>Out for Delivery</h4>
+                            <p>Package will be delivered to your address.</p>
+                            <div class="step-time">Expected: May 8, 2026</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot">○</div>
+                        <div class="step-content">
+                            <h4>Delivered</h4>
+                            <p>Package delivered. Signature required.</p>
+                            <div class="step-time">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shipping Methods -->
+        <section class="methods-section">
+            <div class="section-header">
+                <span style="display: inline-block; padding: 6px 16px; background: var(--gold-light); color: var(--gold-dark); border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">Delivery Options</span>
+                <h2>Choose Your Shipping Method</h2>
+                <p>Select the delivery speed that works best for you</p>
+            </div>
+
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-icon">🚚</div>
+                    <h3>Standard Shipping</h3>
+                    <div class="duration">5–7 Business Days</div>
+                    <div class="price">$12.99 <span>or FREE over $100</span></div>
+                    <ul class="method-features">
+                        <li>Reliable ground delivery</li>
+                        <li>Tracking included</li>
+                        <li>Delivery to your door</li>
+                        <li>Available nationwide</li>
+                        <li>Package insurance up to $100</li>
+                    </ul>
+                </div>
+
+                <div class="method-card featured">
+                    <div class="featured-badge">Recommended</div>
+                    <div class="method-icon">✈️</div>
+                    <h3>Express Shipping</h3>
+                    <div class="duration">2–3 Business Days</div>
+                    <div class="price">$24.99 <span>or FREE over $200</span></div>
+                    <ul class="method-features">
+                        <li>Priority air freight</li>
+                        <li>Real-time tracking</li>
+                        <li>Saturday delivery available</li>
+                        <li>Signature confirmation</li>
+                        <li>Package insurance up to $500</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon">🚀</div>
+                    <h3>Next Day Delivery</h3>
+                    <div class="duration">Next Business Day</div>
+                    <div class="price">$49.99 <span>flat rate</span></div>
+                    <ul class="method-features">
+                        <li>Overnight air express</li>
+                        <li>Guaranteed by 10:30 AM</li>
+                        <li>Live GPS tracking</li>
+                        <li>Adult signature required</li>
+                        <li>Full package insurance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Delivery Zones -->
+        <section class="zones-section">
+            <div class="section-header">
+                <h2>Delivery Zones & Timeframes</h2>
+                <p>Estimated delivery times based on your location</p>
+            </div>
+
+            <div class="zones-grid">
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-flag">🇳🇬</span>
+                        <h3>Nigeria (Domestic)</h3>
+                    </div>
+                    <div class="zone-details">
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Lagos & Abuja</span>
+                            <span class="zone-detail-value">1–2 Days Express</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Major Cities</span>
+                            <span class="zone-detail-value">2–4 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Standard Shipping</span>
+                            <span class="zone-detail-value">3–7 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Shipping Cost</span>
+                            <span class="zone-detail-value">From ₦2,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-flag">🌍</span>
+                        <h3>West Africa (ECOWAS)</h3>
+                    </div>
+                    <div class="zone-details">
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Ghana, Benin, Togo</span>
+                            <span class="zone-detail-value">3–5 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Côte d'Ivoire, Senegal</span>
+                            <span class="zone-detail-value">4–6 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Other ECOWAS</span>
+                            <span class="zone-detail-value">5–10 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Shipping Cost</span>
+                            <span class="zone-detail-value">From $35</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-flag">🇪🇺</span>
+                        <h3>Europe & UK</h3>
+                    </div>
+                    <div class="zone-details">
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Express Delivery</span>
+                            <span class="zone-detail-value">3–5 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Standard Delivery</span>
+                            <span class="zone-detail-value">7–12 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Customs Duties</span>
+                            <span class="zone-detail-value">Paid by Customer</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Shipping Cost</span>
+                            <span class="zone-detail-value">From $45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-card">
+                    <div class="zone-header">
+                        <span class="zone-flag">🇺🇸</span>
+                        <h3>North America</h3>
+                    </div>
+                    <div class="zone-details">
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">USA Express</span>
+                            <span class="zone-detail-value">4–6 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Canada Express</span>
+                            <span class="zone-detail-value">5–7 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Standard Delivery</span>
+                            <span class="zone-detail-value">10–15 Days</span>
+                        </div>
+                        <div class="zone-detail">
+                            <span class="zone-detail-label">Shipping Cost</span>
+                            <span class="zone-detail-value">From $55</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2>Shipping FAQs</h2>
+                <p>Common questions about delivery and shipping</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long does shipping take within Nigeria?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Standard shipping within Nigeria takes 3–7 business days. Express delivery to Lagos and Abuja is 1–2 days, while other major cities receive packages in 2–4 days. Next-day delivery is available for Lagos at a flat rate of ₦5,000.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you offer free shipping?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer free standard shipping on all domestic orders over ₦50,000 (approximately $100). Free express shipping is available on orders over ₦100,000 (approximately $200). International free shipping thresholds vary by region.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How do I track my order?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Once your order ships, you will receive an email and SMS with your tracking number. Enter it in the tracker above or use the carrier's website directly. You can also track via WhatsApp by sending your order number to our support line.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What if my package is damaged or lost?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All shipments include insurance coverage based on your selected shipping method. If your package arrives damaged, refuse delivery and contact us immediately. For lost packages, we initiate a carrier investigation and offer replacement or full refund once confirmed.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can I change my delivery address after ordering?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Address changes are possible only before the package is shipped. Contact our support team within 2 hours of placing your order. Once shipped, address changes may incur additional fees and are subject to carrier policies.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you ship to PO Boxes?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We do not ship to PO Boxes for security and signature confirmation purposes. Please provide a physical address where an adult can sign for the package. For business deliveries, ensure the address includes a contact person and phone number.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Banner -->
+        <section class="contact-banner">
+            <h2>Need Help with Your Delivery?</h2>
+            <p>Our logistics team is available to assist you with any shipping inquiries or concerns.</p>
+            <div class="contact-options">
+                <div class="contact-option">
+                    <span>📧</span>
+                    <div>
+                        <div style="font-weight: 600;">Email Us</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">goldeniceinternational12@gmail.com</div>
+                    </div>
+                </div>
+                <div class="contact-option">
+                    <span>📞</span>
+                    <div>
+                        <div style="font-weight: 600;">Call Us</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">07040856276</div>
+                    </div>
+                </div>
+                <div class="contact-option">
+                    <span>💬</span>
+                    <div>
+                        <div style="font-weight: 600;">Live Chat</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Mon-Sat, 8AM-8PM WAT</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Golden<span>ice</span></a>
+                <p>Redefining elegance through timeless fashion. Goldenice International brings you curated collections for every occasion, delivered with care worldwide.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./Best Sellers.html">Best Sellers</a></li>
+                    <li><a href="./mens.html">Men's Collection</a></li>
+                    <li><a href="./womenwears.html">Women's Collection</a></li>
+                    <li><a href="./kids.html">Kids & Babies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                    <li><a href="./FAQs.html">FAQs</a></li>
+                    <li><a href="./Shipping Info.html">Shipping Info</a></li>
+                    <li><a href="./Returns.html">Returns</a></li>
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./Privacy Policy.html">Privacy Policy</a></li>
+                    <li><a href="./Terms of Service.html">Terms of Service</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Track Order
+        function trackOrder() {
+            const input = document.getElementById('trackingInput');
+            const result = document.getElementById('trackingResult');
+
+            if (!input.value.trim()) {
+                showToast('Please enter a tracking number', 'error');
+                input.focus();
+                return;
+            }
+
+            // Simulate loading
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Tracking...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                result.classList.add('active');
+                showToast('Tracking information found!');
+                
+                // Scroll to result
+                result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1500);
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon">${type === 'success' ? '✓' : '✗'}</div>
+                <div>${message}</div>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // Enter key on tracking input
+        document.getElementById('trackingInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') trackOrder();
+        });
+    </script>
+</body>
+</html>

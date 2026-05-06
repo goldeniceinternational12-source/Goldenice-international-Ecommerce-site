@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner FAQ | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #E8D5A3;
+            --gold-dark: #8B6914;
+            --black: #0A0A0A;
+            --charcoal: #1C1C1C;
+            --gray: #888888;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+            --cream: #FAF8F5;
+            --success: #2E7D32;
+            --border: #EAEAEA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            color: var(--black);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: var(--gold);
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--black);
+            color: var(--white);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1920') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Bar */
+        .search-section {
+            max-width: 700px;
+            margin: -2rem auto 0;
+            position: relative;
+            z-index: 10;
+            padding: 0 2rem;
+        }
+
+        .search-box {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            gap: 1rem;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--gold);
+        }
+
+        .search-box i {
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--charcoal);
+        }
+
+        .search-box input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-clear {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+        }
+
+        /* Category Sidebar */
+        .category-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .category-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: var(--black);
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .category-item:hover {
+            background: var(--cream);
+            color: var(--gold);
+        }
+
+        .category-item.active {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .category-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .category-count {
+            margin-left: auto;
+            background: var(--light-gray);
+            color: var(--gray);
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .category-item.active .category-count {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        /* FAQ Content */
+        .faq-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .faq-header h2 {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+
+        .results-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .expand-all {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--charcoal);
+            transition: all 0.3s;
+        }
+
+        .expand-all:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Accordion */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-question-text {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-right: 1rem;
+        }
+
+        .faq-number {
+            width: 32px;
+            height: 32px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray);
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active .faq-number {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            background: var(--gold);
+            color: var(--white);
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-answer-content {
+            padding-left: 3rem;
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .faq-answer-content p {
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer-content a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .faq-answer-content a:hover {
+            text-decoration: underline;
+        }
+
+        .faq-tag {
+            display: inline-block;
+            background: var(--cream);
+            color: var(--gold-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            display: none;
+        }
+
+        .no-results.visible {
+            display: block;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .contact-info > p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--gold);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+
+        .contact-method h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--black);
+        }
+
+        .contact-method p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .contact-form-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .contact-form-card > p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+        }
+
+        .submit-btn.success {
+            background: var(--success);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .quick-link-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .quick-link-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .quick-link-card:hover .quick-link-icon {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .quick-link-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .quick-link-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 500;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .category-sidebar {
+                position: relative;
+                top: 0;
+            }
+            .category-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .category-item {
+                margin-bottom: 0;
+            }
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+            .quick-links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .faq-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .quick-links-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-logo">G</div>
+                <div>
+                    <div class="brand-name">Goldenice</div>
+                    <div class="brand-tagline">International</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./newarrivals.html">New Arrivals</a></li>
+                <li><a href="./mens.html">Men</a></li>
+                <li><a href="./womenwears.html">Women</a></li>
+                <li><a href="./kids.html">Kids</a></li>
+               
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-icon"><i class="fas fa-search"></i></button>
+                <button class="nav-icon">
+                <a href="./sign in.html"><i class="fas fa-user"></i></a>    </button>
+                <button class="nav-icon">
+                <a href="./bag.html"><i class="fas fa-shopping-bag"></i></a></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="breadcrumb">
+                <a href="./index.html">Home</a> <span>/</span>
+                
+                <span>FAQ</span>
+            </div>
+            <h1>Partner <span>FAQ</span></h1>
+            <p>Everything you need to know about partnering with Goldenice International. Can't find your answer? Reach out to our partner support team.</p>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search for answers... (e.g., 'wholesale', 'shipping', 'returns')" oninput="searchFAQs()">
+            <button class="search-clear" id="searchClear" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Category Sidebar -->
+        <aside class="category-sidebar">
+            <div class="category-card">
+                <h3>Categories</h3>
+                <ul class="category-list" id="categoryList">
+                    <li class="category-item active" onclick="filterCategory('all', this)">
+                        <i class="fas fa-th-large"></i>
+                        <span>All Questions</span>
+                        <span class="category-count">12</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('wholesale', this)">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <span>Wholesale</span>
+                        <span class="category-count">3</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('dropshipping', this)">
+                        <i class="fas fa-truck-fast"></i>
+                        <span>Dropshipping</span>
+                        <span class="category-count">2</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('affiliate', this)">
+                        <i class="fas fa-handshake"></i>
+                        <span>Affiliate</span>
+                        <span class="category-count">2</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('payments', this)">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Payments</span>
+                        <span class="category-count">2</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('shipping', this)">
+                        <i class="fas fa-ship"></i>
+                        <span>Shipping</span>
+                        <span class="category-count">2</span>
+                    </li>
+                    <li class="category-item" onclick="filterCategory('returns', this)">
+                        <i class="fas fa-rotate-left"></i>
+                        <span>Returns</span>
+                        <span class="category-count">1</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="faq-header">
+                <div>
+                    <h2 id="faqTitle">All Questions</h2>
+                    <p class="results-text" id="resultsText">Showing 12 frequently asked questions</p>
+                </div>
+                <button class="expand-all" onclick="toggleAll()">
+                    <i class="fas fa-expand-alt"></i> Expand All
+                </button>
+            </div>
+
+            <div id="faqContainer">
+                <!-- FAQs rendered by JS -->
+            </div>
+
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No results found</h3>
+                <p>Try adjusting your search terms or browse by category.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+   
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-info">
+            <h2>Still have questions?</h2>
+            <p>Our partner success team is here to help you grow your business with Goldenice International.</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email Support</h4>
+                        <p>goldeniceinternational12@gmail.com.com<br>Response within 24 hours</p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone Support</h4>
+                        <p>07065151245<br>Mon–Fri, 9AM – 6PM EST</p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <h4>WhatsApp Business</h4>
+                        <p>07040856276<br>Instant messaging support</p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <h4>Partner Office</h4>
+                        <p>Port-Harcourt, Rivers State<br>Nigeria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <h3>Send us a message</h3>
+            <p>Fill out the form below and we'll get back to you shortly.</p>
+            
+            <form id="partnerForm" onsubmit="submitForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Business Email</label>
+                    <input type="email" placeholder="john@yourcompany.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="Your Company Ltd">
+                    </div>
+                    <div class="form-group">
+                        <label>Partner Type</label>
+                        <select required>
+                            <option value="">Select type...</option>
+                            <option>Wholesale Buyer</option>
+                            <option>Dropshipper</option>
+                            <option>Affiliate Marketer</option>
+                            <option>Vendor / Supplier</option>
+                            <option>Influencer</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Question</label>
+                    <textarea placeholder="Describe your question or concern in detail..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                <a href="https://wa.me/7040856276">Send Message</a></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./Best Sellers.html">Best Sellers</a></li>
+                    <li><a href="./mens.html">Men's Collection</a></li>
+                    <li><a href="./womenwears.html">Women's Collection</a></li>
+                    <li><a href="./kids.html">Kids Collection</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./Sustainability.html">Sustainability</a></li>
+                    <li><a href="./press.html">Press</a></li>
+                    <li><a href="./blog.html">Blog</a></li>
+                </ul>
+            </div>
+           
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Goldenice International. All rights reserved. Partner Portal v2.4</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // FAQ Data
+        const faqs = [
+            {
+                id: 1,
+                category: 'wholesale',
+                question: "What are the minimum order quantities (MOQ) for wholesale partners?",
+                answer: "<p>Our wholesale program is designed to be flexible. The minimum order quantity varies by product category:</p><ul><li><strong>Apparel:</strong> 50 units per style (mixed sizes allowed)</li><li><strong>Accessories:</strong> 100 units per style</li><li><strong>Footwear:</strong> 36 units per style (full size runs)</li></ul><p>For your first order, we offer a reduced MOQ of 25 units per style to help you test the market. Contact our wholesale team for custom arrangements.</p>",
+                tag: "Wholesale"
+            },
+            {
+                id: 2,
+                category: 'wholesale',
+                question: "How do I apply to become a wholesale partner?",
+                answer: "<p>Applying is simple. Complete our <a href='#'>Wholesale Application Form</a> with your business details, tax ID, and intended market. Our partner team reviews applications within 3–5 business days.</p><p>Requirements include:</p><ul><li>Valid business license and tax ID</li><li>Physical retail location or established e-commerce store</li><li>Minimum 1 year in business</li></ul><p>Once approved, you'll receive access to our B2B portal with exclusive pricing.</p>",
+                tag: "Wholesale"
+            },
+            {
+                id: 3,
+                category: 'wholesale',
+                question: "Do wholesale partners receive exclusive territory rights?",
+                answer: "<p>Yes, we offer territorial exclusivity for qualifying partners. This is evaluated on a case-by-case basis depending on your market reach, sales volume, and brand alignment.</p><p>Exclusive territories are reviewed annually and require minimum purchase commitments. Speak with your dedicated account manager for details.</p>",
+                tag: "Wholesale"
+            },
+            {
+                id: 4,
+                category: 'dropshipping',
+                question: "How does the dropshipping program work?",
+                answer: "<p>Our dropshipping program allows you to sell Goldenice products without holding inventory. Here's how it works:</p><ul><li>Sync our real-time inventory with your store</li><li>Customer places an order on your site</li><li>You forward the order to us via API or manual upload</li><li>We ship directly to your customer with white-label packaging</li></ul><p>There are no upfront inventory costs. You only pay for products after you make a sale.</p>",
+                tag: "Dropshipping"
+            },
+            {
+                id: 5,
+                category: 'dropshipping',
+                question: "What is the profit margin for dropshippers?",
+                answer: "<p>Dropshipping partners typically earn between 25% and 40% margin depending on product category and sales volume. Higher volume tiers unlock better rates:</p><ul><li><strong>Tier 1 (0–100 orders/month):</strong> 25% margin</li><li><strong>Tier 2 (101–500 orders/month):</strong> 32% margin</li><li><strong>Tier 3 (500+ orders/month):</strong> 40% margin</li></ul><p>Margins are calculated on the retail price you set. We provide a recommended MSRP for all products.</p>",
+                tag: "Dropshipping"
+            },
+            {
+                id: 6,
+                category: 'affiliate',
+                question: "What is the commission structure for affiliates?",
+                answer: "<p>Our affiliate program offers competitive commissions:</p><ul><li><strong>Standard Rate:</strong> 10% per sale</li><li><strong>Premium Partners:</strong> Up to 15% for influencers with 100K+ followers</li><li><strong>Bonus:</strong> $500 bonus for every $10,000 in referred sales</li></ul><p>Commissions are paid monthly via PayPal or bank transfer once you reach the $50 threshold. Cookie duration is 30 days.</p>",
+                tag: "Affiliate"
+            },
+            {
+                id: 7,
+                category: 'affiliate',
+                question: "How do I track my affiliate performance?",
+                answer: "<p>All affiliates receive access to our Partner Dashboard where you can track:</p><ul><li>Real-time clicks, conversions, and revenue</li><li>Commission earnings and payout history</li><li>Top-performing products and content</li><li>Deep-link generator for any product page</li></ul><p>The dashboard updates every 15 minutes. We also provide monthly performance reports via email.</p>",
+                tag: "Affiliate"
+            },
+            {
+                id: 8,
+                category: 'payments',
+                question: "What payment methods do you accept from partners?",
+                answer: "<p>We support multiple payment methods for partner convenience:</p><ul><li><strong>Bank Transfer:</strong> Wire transfer to our business account (preferred for wholesale)</li><li><strong>Credit Card:</strong> Visa, Mastercard, Amex (3% processing fee)</li><li><strong>PayPal:</strong> For dropshippers and affiliates</li><li><strong>Net-30 Terms:</strong> Available for established wholesale partners after 3 successful orders</li></ul><p>Our bank details are available in the Partner Portal under Billing.</p>",
+                tag: "Payments"
+            },
+            {
+                id: 9,
+                category: 'payments',
+                question: "When do affiliates and dropshippers get paid?",
+                answer: "<p>Payment schedules vary by partner type:</p><ul><li><strong>Affiliates:</strong> Monthly payouts on the 15th for the previous month's earnings (minimum $50)</li><li><strong>Dropshippers:</strong> Charged per order at checkout; no holding period</li><li><strong>Wholesale:</strong> Net-30 terms available after credit approval; otherwise 50% deposit, 50% before shipment</li></ul><p>All payments are processed in USD. Currency conversion fees may apply.</p>",
+                tag: "Payments"
+            },
+            {
+                id: 10,
+                category: 'shipping',
+                question: "What are the shipping timelines for partner orders?",
+                answer: "<p>Shipping timelines depend on order type and destination:</p><ul><li><strong>Wholesale:</strong> 7–14 business days (production + shipping)</li><li><strong>Dropshipping:</strong> 3–7 business days to end customer</li><li><strong>Sample Orders:</strong> 2–3 business days</li></ul><p>We ship globally via DHL, FedEx, and UPS. Express shipping is available at an additional cost. Tracking numbers are provided for all shipments.</p>",
+                tag: "Shipping"
+            },
+            {
+                id: 11,
+                category: 'shipping',
+                question: "Do you offer white-label or custom packaging?",
+                answer: "<p>Yes! We offer branding options for qualifying partners:</p><ul><li><strong>White-Label:</strong> Neutral packaging with no Goldenice branding (free for dropshippers)</li><li><strong>Custom Hang Tags:</strong> Add your brand tags for $0.50/unit (MOQ 100)</li><li><strong>Branded Poly Mailers:</strong> Custom printed mailers (MOQ 500)</li><li><strong>Gift Packaging:</strong> Premium boxes available for luxury positioning</li></ul><p>Contact our operations team to discuss custom packaging solutions.</p>",
+                tag: "Shipping"
+            },
+            {
+                id: 12,
+                category: 'returns',
+                question: "What is the return policy for partner orders?",
+                answer: "<p>Our partner return policy is designed to protect both parties:</p><ul><li><strong>Defective/Damaged:</strong> Full refund or replacement within 30 days of delivery</li><li><strong>Wrong Item:</strong> We cover return shipping and send the correct item immediately</li><li><strong>Customer Returns (Dropshipping):</strong> Returns are sent to our facility; we handle refunds per your store policy</li><li><strong>Wholesale Returns:</strong> Accepted within 14 days for unworn items in original packaging. 15% restocking fee applies.</li></ul><p>All return requests must be submitted through the Partner Portal.</p>",
+                tag: "Returns"
+            }
+        ];
+
+        let currentCategory = 'all';
+        let expandedAll = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFAQs(faqs);
+        });
+
+        // Render FAQs
+        function renderFAQs(items) {
+            const container = document.getElementById('faqContainer');
+            const noResults = document.getElementById('noResults');
+            const resultsText = document.getElementById('resultsText');
+
+            if (items.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.add('visible');
+                resultsText.textContent = 'Showing 0 results';
+                return;
+            }
+
+            noResults.classList.remove('visible');
+            resultsText.textContent = `Showing ${items.length} frequently asked question${items.length !== 1 ? 's' : ''}`;
+
+            container.innerHTML = items.map((faq, index) => `
+                <div class="faq-item" data-category="${faq.category}">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="faq-question-text">
+                            <span class="faq-number">${String(index + 1).padStart(2, '0')}</span>
+                            ${faq.question}
+                        </span>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            ${faq.answer}
+                            <span class="faq-tag">${faq.tag}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Single FAQ
+        function toggleFAQ(btn) {
+            const item = btn.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            
+            // Close all others if you want accordion behavior (optional)
+            // document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            
+            if (isActive) {
+                item.classList.remove('active');
+            } else {
+                item.classList.add('active');
+            }
+        }
+
+        // Toggle All
+        function toggleAll() {
+            const items = document.querySelectorAll('.faq-item');
+            const btn = document.querySelector('.expand-all');
+            
+            expandedAll = !expandedAll;
+            
+            items.forEach(item => {
+                if (expandedAll) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            btn.innerHTML = expandedAll ? 
+                '<i class="fas fa-compress-alt"></i> Collapse All' : 
+                '<i class="fas fa-expand-alt"></i> Expand All';
+        }
+
+        // Filter by Category
+        function filterCategory(category, element) {
+            currentCategory = category;
+            
+            // Update active state
+            document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Update title
+            const titles = {
+                'all': 'All Questions',
+                'wholesale': 'Wholesale',
+                'dropshipping': 'Dropshipping',
+                'affiliate': 'Affiliate Program',
+                'payments': 'Payments & Billing',
+                'shipping': 'Shipping & Logistics',
+                'returns': 'Returns & Exchanges'
+            };
+            document.getElementById('faqTitle').textContent = titles[category] || 'Questions';
+            
+            // Filter
+            const filtered = category === 'all' ? faqs : faqs.filter(f => f.category === category);
+            renderFAQs(filtered);
+            
+            // Reset expand button
+            expandedAll = false;
+            document.querySelector('.expand-all').innerHTML = '<i class="fas fa-expand-alt"></i> Expand All';
+        }
+
+        // Search
+        function searchFAQs() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('searchClear');
+            
+            clearBtn.classList.toggle('visible', query.length > 0);
+            
+            let filtered = faqs;
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(f => f.category === currentCategory);
+            }
+            
+            if (query) {
+                filtered = filtered.filter(f => 
+                    f.question.toLowerCase().includes(query) || 
+                    f.answer.toLowerCase().includes(query) ||
+                    f.tag.toLowerCase().includes(query)
+                );
+            }
+            
+            renderFAQs(filtered);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').classList.remove('visible');
+            searchFAQs();
+        }
+
+        // Submit Form
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Message Sent!';
+                btn.classList.add('success');
+                showToast('Your message has been sent successfully!');
+                
+                setTimeout(() => {
+                    btn.textContent = 'Send Message';
+                    btn.classList.remove('success');
+                    btn.disabled = false;
+                    document.getElementById('partnerForm').reset();
+                }, 3000);
+            }, 1500);
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

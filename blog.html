@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A68B4B;
+            --dark: #1A1A1A;
+            --darker: #0D0D0D;
+            --gray: #2A2A2A;
+            --light-gray: #888;
+            --white: #FFFFFF;
+            --cream: #F9F7F2;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .blog-hero {
+            height: 70vh;
+            min-height: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(13,13,13,0.8) 100%),
+                        url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=1920&q=80') center/cover;
+            filter: brightness(0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            color: var(--gold);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-search {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 50px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .hero-search:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 169, 98, 0.2);
+        }
+
+        .hero-search input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .hero-search input::placeholder {
+            color: var(--light-gray);
+        }
+
+        .hero-search button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .hero-search button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Categories Bar */
+        .categories-bar {
+            background: var(--dark);
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+        }
+
+        .categories-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .categories-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            color: var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-pill:hover,
+        .category-pill.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(201, 169, 98, 0.3);
+        }
+
+        /* Main Content */
+        .blog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--gray);
+            padding: 0.3rem;
+            border-radius: 8px;
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--light-gray);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .view-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .blog-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .blog-card {
+            background: var(--dark);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(201, 169, 98, 0.1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 169, 98, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .blog-card-image {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-card-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.4rem 1rem;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .blog-card-bookmark {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-card-bookmark:hover,
+        .blog-card-bookmark.saved {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .blog-card-content {
+            padding: 1.8rem;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--light-gray);
+        }
+
+        .blog-card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .blog-card-meta i {
+            color: var(--gold);
+            font-size: 0.75rem;
+        }
+
+        .blog-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover .blog-card-title {
+            color: var(--gold);
+        }
+
+        .blog-card-excerpt {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .author-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .read-more {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            gap: 0.8rem;
+        }
+
+        /* Featured Post */
+        .featured-post {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            background: linear-gradient(135deg, var(--gray) 0%, var(--dark) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(201, 169, 98, 0.15);
+        }
+
+        .featured-image {
+            position: relative;
+            min-height: 450px;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(13,13,13,0.9), transparent);
+        }
+
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .featured-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .featured-excerpt {
+            color: var(--light-gray);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .featured-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        .stat i {
+            color: var(--gold);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            width: fit-content;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--gray) 0%, var(--dark) 100%);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            margin: 4rem 0;
+            border: 1px solid rgba(201, 169, 98, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.05) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 169, 98, 0.1);
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--light-gray);
+        }
+
+        /* Load More */
+        .load-more {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .btn-outline {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(201, 169, 98, 0.1);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(201, 169, 98, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--light-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--gray);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                min-height: 300px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .newsletter {
+                padding: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--gray) 25%, #3a3a3a 50%, var(--gray) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-gem"></i>
+            Goldenice
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+           
+            <li><a href="#" class="active">Blog</a></li>
+            
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./Contact Us.html">Contact</a></li>
+        </ul>
+        
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="./wishlist.html"><i class="far fa-heart"></i></a>
+            <a href="./bag.html">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">3</span>
+            </a>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Goldenice Journal</span>
+            <h1 class="hero-title">Style, Stories & <span>Inspiration</span></h1>
+            <p class="hero-desc">Discover the latest trends, styling tips, and behind-the-scenes stories from the world of Goldenice International.</p>
+            <div class="hero-search">
+                <input type="text" placeholder="Search articles..." id="searchInput">
+                <button onclick="searchPosts()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="categories-bar">
+        <div class="categories-wrapper">
+            <button class="category-pill active" onclick="filterCategory('all', this)">
+                <i class="fas fa-th-large"></i> All Posts
+            </button>
+            <button class="category-pill" onclick="filterCategory('fashion', this)">
+                <i class="fas fa-tshirt"></i> Fashion
+            </button>
+            <button class="category-pill" onclick="filterCategory('lifestyle', this)">
+                <i class="fas fa-coffee"></i> Lifestyle
+            </button>
+            <button class="category-pill" onclick="filterCategory('trends', this)">
+                <i class="fas fa-chart-line"></i> Trends
+            </button>
+            <button class="category-pill" onclick="filterCategory('sustainability', this)">
+                <i class="fas fa-leaf"></i> Sustainability
+            </button>
+            <button class="category-pill" onclick="filterCategory('events', this)">
+                <i class="fas fa-calendar"></i> Events
+            </button>
+            <button class="category-pill" onclick="filterCategory('interviews', this)">
+                <i class="fas fa-microphone"></i> Interviews
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="blog-container">
+        
+        <!-- Featured Post -->
+        <div class="featured-post fade-in" id="featuredPost">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=80" alt="Featured Post">
+                <div class="featured-overlay"></div>
+            </div>
+            <div class="featured-content">
+                <span class="featured-label">Featured Story</span>
+                <h2 class="featured-title">The Art of Timeless Elegance: Behind Our Spring 2026 Collection</h2>
+                <p class="featured-excerpt">Step into the atelier and discover the meticulous craftsmanship, sustainable materials, and visionary design philosophy that define our most ambitious collection yet. From concept to runway, every stitch tells a story.</p>
+                <div class="featured-stats">
+                    <span class="stat"><i class="far fa-clock"></i> 8 min read</span>
+                    <span class="stat"><i class="far fa-eye"></i> 12.4K views</span>
+                    <span class="stat"><i class="far fa-comment"></i> 89 comments</span>
+                </div>
+                <a href="#" class="btn-primary">
+                    Read Full Story <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Latest Posts Header -->
+        <div class="section-header fade-in">
+            <h2 class="section-title">Latest <span>Articles</span></h2>
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="toggleView('grid', this)"><i class="fas fa-th-large"></i></button>
+                <button class="view-btn" onclick="toggleView('list', this)"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid" id="blogGrid">
+            <!-- Posts will be injected by JavaScript -->
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter fade-in">
+            <div class="newsletter-content">
+                <h2>Stay in the Loop</h2>
+                <p>Subscribe to our newsletter for exclusive style guides, early access to collections, and insider stories from Goldenice International.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn-primary">
+                    <a href="https://wa.me/7040856276">Subscribe</a><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more">
+            <button class="btn-outline" onclick="loadMorePosts()">
+                Load More Articles <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Goldenice International</h3>
+                <p>Redefining luxury through sustainable craftsmanship and timeless design. Every piece tells a story of elegance, quality, and conscious fashion.</p>
+                
+            </div>
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./womenwears.html">Women</a></li>
+                    <li><a href="./mens.html">Men</a></li>
+                    <li><a href="./kids.html">Children</a></li>
+                   
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Sustainability.html">Sustainability</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./press.html">Press</a></li>
+                    <li><a href="./Contact Us.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="./FAQs.html">FAQ</a></li>
+                    <li><a href="./Shipping Info.html">Shipping</a></li>
+                    <li><a href="./Returns.html">Returns</a></li>
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                    <li><a href="./Track Order.html">Track Order</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved.</p>
+            <p>Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> for discerning individuals.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully</span>
+    </div>
+
+    <script>
+        // Blog Posts Data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "5 Essential Pieces Every Modern Wardrobe Needs",
+                excerpt: "Building a versatile wardrobe doesn't mean overflowing closets. Discover the five cornerstone pieces that will elevate your style and simplify your mornings.",
+                category: "fashion",
+                image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80",
+                author: "Elena Marchetti",
+                authorImg: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80",
+                date: "May 2, 2026",
+                readTime: "5 min",
+                views: "8.2K",
+                badge: "Style Guide"
+            },
+            {
+                id: 2,
+                title: "Sustainable Fashion: Our Journey to Zero Waste",
+                excerpt: "From sourcing organic cotton to implementing circular design principles, learn how Goldenice is leading the charge toward a more sustainable fashion industry.",
+                category: "sustainability",
+                image: "https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&q=80",
+                author: "James Chen",
+                authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+                date: "Apr 28, 2026",
+                readTime: "7 min",
+                views: "15.1K",
+                badge: "Sustainability"
+            },
+            {
+                id: 3,
+                title: "The Return of Vintage: Why 90s Fashion is Back",
+                excerpt: "Nostalgia meets modern sensibility as we explore the resurgence of 90s fashion trends and how to incorporate them into your contemporary wardrobe.",
+                category: "trends",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+                author: "Sophie Laurent",
+                authorImg: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
+                date: "Apr 25, 2026",
+                readTime: "4 min",
+                views: "11.3K",
+                badge: "Trend Report"
+            },
+            {
+                id: 4,
+                title: "A Day in the Life: Our Head Designer",
+                excerpt: "Follow Maria Santos through a typical day at Goldenice HQ, from morning sketching sessions to final fittings and everything in between.",
+                category: "interviews",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80",
+                author: "David Park",
+                authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80",
+                date: "Apr 20, 2026",
+                readTime: "6 min",
+                views: "9.7K",
+                badge: "Behind the Scenes"
+            },
+            {
+                id: 5,
+                title: "The Perfect Fit: A Guide to Tailoring",
+                excerpt: "Why off-the-rack is just the beginning. Learn how proper tailoring can transform any garment into a custom-fitted masterpiece that flatters your unique silhouette.",
+                category: "fashion",
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
+                author: "Elena Marchetti",
+                authorImg: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80",
+                date: "Apr 18, 2026",
+                readTime: "5 min",
+                views: "7.4K",
+                badge: "Style Guide"
+            },
+            {
+                id: 6,
+                title: "Goldenice Gala 2026: A Night to Remember",
+                excerpt: "Relive the magic of our annual charity gala, featuring celebrity appearances, stunning runway presentations, and over $2M raised for environmental causes.",
+                category: "events",
+                image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80",
+                author: "Amara Johnson",
+                authorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80",
+                date: "Apr 15, 2026",
+                readTime: "10 min",
+                views: "22.8K",
+                badge: "Event Coverage"
+            },
+            {
+                id: 7,
+                title: "Minimalist Living: Less Clothes, More Style",
+                excerpt: "Embrace the capsule wardrobe movement and discover how fewer, better pieces can actually expand your styling options while reducing decision fatigue.",
+                category: "lifestyle",
+                image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80",
+                author: "Sophie Laurent",
+                authorImg: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80",
+                date: "Apr 12, 2026",
+                readTime: "6 min",
+                views: "13.5K",
+                badge: "Lifestyle"
+            },
+            {
+                id: 8,
+                title: "Color Theory: Mastering Seasonal Palettes",
+                excerpt: "Understanding color is the secret weapon of every well-dressed individual. Learn how to build cohesive outfits using complementary and analogous color schemes.",
+                category: "fashion",
+                image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80",
+                author: "James Chen",
+                authorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+                date: "Apr 8, 2026",
+                readTime: "5 min",
+                views: "10.2K",
+                badge: "Style Guide"
+            },
+            {
+                id: 9,
+                title: "Meet the Artisans: Our Italian Workshop",
+                excerpt: "A photographic journey through our family-run workshop in Tuscany, where generations of craftsmen continue the tradition of exceptional leatherwork and tailoring.",
+                category: "interviews",
+                image: "https://images.unsplash.com/photo-1558618047-f4b511d0e435?w=600&q=80",
+                author: "David Park",
+                authorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80",
+                date: "Apr 5, 2026",
+                readTime: "8 min",
+                views: "16.9K",
+                badge: "Behind the Scenes"
+            }
+        ];
+
+        let currentCategory = 'all';
+        let savedPosts = JSON.parse(localStorage.getItem('savedPosts')) || [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPosts(blogPosts);
+            initScrollAnimations();
+            initNavbar();
+        });
+
+        // Render Posts
+        function renderPosts(posts) {
+            const grid = document.getElementById('blogGrid');
+            grid.innerHTML = posts.map(post => `
+                <article class="blog-card fade-in" data-category="${post.category}">
+                    <div class="blog-card-image">
+                        <img src="${post.image}" alt="${post.title}" loading="lazy">
+                        <span class="blog-card-badge">${post.badge}</span>
+                        <button class="blog-card-bookmark ${savedPosts.includes(post.id) ? 'saved' : ''}" 
+                                onclick="toggleSave(event, ${post.id})">
+                            <i class="${savedPosts.includes(post.id) ? 'fas' : 'far'} fa-bookmark"></i>
+                        </button>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span><i class="far fa-calendar"></i> ${post.date}</span>
+                            <span><i class="far fa-clock"></i> ${post.readTime}</span>
+                            <span><i class="far fa-eye"></i> ${post.views}</span>
+                        </div>
+                        <h3 class="blog-card-title">${post.title}</h3>
+                        <p class="blog-card-excerpt">${post.excerpt}</p>
+                        <div class="blog-card-footer">
+                            <div class="author-info">
+                                <img src="${post.authorImg}" alt="${post.author}" class="author-avatar">
+                                <span class="author-name">${post.author}</span>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            
+            // Re-init animations for new elements
+            setTimeout(initScrollAnimations, 100);
+        }
+
+        // Filter by Category
+        function filterCategory(category, btn) {
+            currentCategory = category;
+            
+            // Update active state
+            document.querySelectorAll('.category-pill').forEach(pill => pill.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Filter posts
+            const filtered = category === 'all' 
+                ? blogPosts 
+                : blogPosts.filter(post => post.category === category);
+            
+            renderPosts(filtered);
+            
+            // Show toast
+            showToast(`Showing ${filtered.length} article${filtered.length !== 1 ? 's' : ''}`);
+        }
+
+        // Toggle View
+        function toggleView(view, btn) {
+            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const grid = document.getElementById('blogGrid');
+            if (view === 'list') {
+                grid.classList.add('list-view');
+            } else {
+                grid.classList.remove('list-view');
+            }
+        }
+
+        // Search Posts
+        function searchPosts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = blogPosts.filter(post => 
+                post.title.toLowerCase().includes(query) || 
+                post.excerpt.toLowerCase().includes(query) ||
+                post.category.toLowerCase().includes(query)
+            );
+            renderPosts(filtered);
+            showToast(`Found ${filtered.length} result${filtered.length !== 1 ? 's' : ''}`);
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchPosts();
+        });
+
+        // Toggle Save/Bookmark
+        function toggleSave(event, postId) {
+            event.stopPropagation();
+            const btn = event.currentTarget;
+            const index = savedPosts.indexOf(postId);
+            
+            if (index > -1) {
+                savedPosts.splice(index, 1);
+                btn.classList.remove('saved');
+                btn.innerHTML = '<i class="far fa-bookmark"></i>';
+                showToast('Removed from saved articles');
+            } else {
+                savedPosts.push(postId);
+                btn.classList.add('saved');
+                btn.innerHTML = '<i class="fas fa-bookmark"></i>';
+                showToast('Saved to your reading list');
+            }
+            
+            localStorage.setItem('savedPosts', JSON.stringify(savedPosts));
+        }
+
+        // Load More Posts (simulation)
+        function loadMorePosts() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            
+            setTimeout(() => {
+                // In a real app, this would fetch from an API
+                showToast('All articles loaded');
+                btn.innerHTML = 'All Articles Loaded <i class="fas fa-check"></i>';
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btn.style.cursor = 'not-allowed';
+            }, 1500);
+        }
+
+        // Newsletter Subscribe
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const input = event.target.querySelector('input');
+            const email = input.value;
+            
+            if (email) {
+                input.value = '';
+                showToast('Welcome to the Goldenice family! Check your inbox.');
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Navbar Scroll Effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

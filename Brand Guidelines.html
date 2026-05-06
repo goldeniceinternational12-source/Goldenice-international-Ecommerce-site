@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Guidelines | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #C9A96E;
+            --gold-light: #E8D5A3;
+            --gold-dark: #9A7B3D;
+            --navy: #1A1A2E;
+            --navy-light: #2D2D44;
+            --charcoal: #2C2C2C;
+            --off-white: #FAF9F6;
+            --cream: #F5F0E8;
+            --white: #FFFFFF;
+            --black: #0F0F0F;
+            --error-red: #E74C3C;
+            --success-green: #27AE60;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-accent: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .nav-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--navy);
+            color: var(--white);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px 30px;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-sidebar.collapsed {
+            transform: translateX(-280px);
+        }
+
+        .nav-toggle {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            z-index: 1001;
+            background: var(--navy);
+            color: var(--gold-primary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle:hover {
+            background: var(--gold-primary);
+            color: var(--navy);
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+        }
+
+        .brand-logo h1 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .brand-logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-bottom: 5px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--gold-primary);
+            background: rgba(201, 169, 110, 0.1);
+        }
+
+        .nav-menu a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: var(--gold-primary);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .nav-section-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.4);
+            margin: 25px 0 10px 16px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 100px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(201, 169, 110, 0.2);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 span {
+            color: var(--gold-primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            max-width: 500px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-meta-item .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 5px;
+        }
+
+        .hero-meta-item .value {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--gold-primary);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px;
+            max-width: 1200px;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 17px;
+            color: #666;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* Brand Story */
+        .brand-story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .story-card h3 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .story-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .story-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .color-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .color-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .color-swatch {
+            height: 140px;
+            position: relative;
+        }
+
+        .color-swatch .copy-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .color-card:hover .copy-hint {
+            opacity: 1;
+        }
+
+        .color-info {
+            padding: 20px;
+        }
+
+        .color-name {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-hex .copy-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+
+        .color-hex .copy-btn:hover {
+            background: var(--gold-primary);
+            color: var(--white);
+            border-color: var(--gold-primary);
+        }
+
+        /* Typography */
+        .type-showcase {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+
+        .type-sample {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .type-sample:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .type-sample-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .type-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .type-weights {
+            display: flex;
+            gap: 10px;
+        }
+
+        .weight-tag {
+            padding: 4px 12px;
+            background: var(--cream);
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--charcoal);
+        }
+
+        .type-preview {
+            font-size: 48px;
+            line-height: 1.2;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .type-preview.body-preview {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        .type-meta {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Logo Guidelines */
+        .logo-guidelines {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .logo-box {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .logo-box.dark {
+            background: var(--navy);
+        }
+
+        .logo-box h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .logo-box.dark h4 {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .logo-display {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .logo-display.gold {
+            color: var(--gold-primary);
+        }
+
+        .logo-display.navy {
+            color: var(--navy);
+        }
+
+        .logo-display.white {
+            color: var(--white);
+        }
+
+        .logo-rules {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .rule-card {
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid;
+        }
+
+        .rule-card.do {
+            background: rgba(39, 174, 96, 0.05);
+            border-color: var(--success-green);
+        }
+
+        .rule-card.dont {
+            background: rgba(231, 76, 60, 0.05);
+            border-color: var(--error-red);
+        }
+
+        .rule-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .rule-card.do .rule-badge {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .rule-card.dont .rule-badge {
+            background: var(--error-red);
+            color: var(--white);
+        }
+
+        .rule-card h4 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .rule-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Voice & Tone */
+        .voice-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0;
+        }
+
+        .voice-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .voice-tab:hover {
+            color: var(--navy);
+        }
+
+        .voice-tab.active {
+            color: var(--gold-primary);
+        }
+
+        .voice-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .voice-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .voice-content.active {
+            display: block;
+        }
+
+        .voice-example {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--gold-primary);
+        }
+
+        .voice-example .context {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .voice-example .example-text {
+            font-family: var(--font-display);
+            font-size: 22px;
+            color: var(--navy);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .voice-example .explanation {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Photography */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--white);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .photo-card:hover .photo-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .photo-overlay h4 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .photo-overlay p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Application Examples */
+        .app-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .app-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .app-preview {
+            height: 200px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-preview::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 60%);
+            top: -50%;
+            left: -25%;
+        }
+
+        .mockup-text {
+            font-family: var(--font-display);
+            color: var(--gold-primary);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mockup-sub {
+            font-family: var(--font-body);
+            color: rgba(255,255,255,0.6);
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .app-info {
+            padding: 30px;
+        }
+
+        .app-info h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .app-info p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .app-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .app-tag {
+            padding: 6px 14px;
+            background: var(--cream);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .guidelines-footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 60px 80px;
+            margin-left: 280px;
+            text-align: center;
+        }
+
+        .guidelines-footer h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .guidelines-footer p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            color: var(--gold-primary);
+            font-size: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-sidebar {
+                transform: translateX(-280px);
+            }
+            .nav-sidebar.open {
+                transform: translateX(0);
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .main-content,
+            .guidelines-footer {
+                margin-left: 0;
+            }
+            .hero {
+                padding: 80px 30px;
+            }
+            .section {
+                padding: 60px 30px;
+            }
+            .brand-story-grid,
+            .logo-guidelines,
+            .logo-rules,
+            .app-showcase {
+                grid-template-columns: 1fr;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .color-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-sidebar,
+            .nav-toggle,
+            .toast {
+                display: none !important;
+            }
+            .main-content,
+            .guidelines-footer {
+                margin-left: 0;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Nav Toggle -->
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar" id="navSidebar">
+        <div class="brand-logo">
+            <h1>Goldenice</h1>
+            <span>Brand Guidelines</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#overview" class="active" onclick="setActive(this)">Overview</a></li>
+            
+            <li class="nav-section-label">Foundation</li>
+            <li><a href="#story" onclick="setActive(this)">Brand Story</a></li>
+            <li><a href="#colors" onclick="setActive(this)">Color Palette</a></li>
+            <li><a href="#typography" onclick="setActive(this)">Typography</a></li>
+            <li><a href="#logo" onclick="setActive(this)">Logo Usage</a></li>
+            
+            <li class="nav-section-label">Expression</li>
+            <li><a href="#voice" onclick="setActive(this)">Voice & Tone</a></li>
+            <li><a href="#photography" onclick="setActive(this)">Photography</a></li>
+            <li><a href="#application" onclick="setActive(this)">Applications</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero" id="overview">
+            <span class="hero-label">Brand Guidelines v2.0</span>
+            <h1>Crafting Elegance, <span>Defining Luxury</span></h1>
+            <p>The complete visual and verbal identity system for Goldenice International — where timeless sophistication meets modern retail excellence.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="label">Last Updated</span>
+                    <span class="value">May 2026</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="label">Version</span>
+                    <span class="value">2.0.1</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="label">Categories</span>
+                    <span class="value">4 Collections</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Story -->
+        <section class="section" id="story">
+            <div class="section-header reveal">
+                <span class="section-tag">Foundation</span>
+                <h2 class="section-title">Our Brand Story</h2>
+                <p class="section-desc">Goldenice International represents the pinnacle of refined fashion for every generation — from precious little ones to distinguished adults.</p>
+            </div>
+            <div class="brand-story-grid reveal">
+                <div class="story-card">
+                    <div class="story-icon">✦</div>
+                    <h3>Our Mission</h3>
+                    <p>To deliver exceptional quality and timeless elegance across all ages and styles. We believe luxury should be accessible, sustainable, and crafted with intention — creating heirlooms that transcend seasons and generations.</p>
+                </div>
+                <div class="story-card">
+                    <div class="story-icon">◈</div>
+                    <h3>Our Vision</h3>
+                    <p>To become the world's most trusted destination for family fashion — where every piece tells a story of craftsmanship, care, and conscious luxury. We envision a world where style knows no age limit.</p>
+                </div>
+                <div class="story-card">
+                    <div class="story-icon">◉</div>
+                    <h3>Core Values</h3>
+                    <p><strong>Excellence</strong> in every stitch. <strong>Integrity</strong> in every promise. <strong>Innovation</strong> in every design. <strong>Inclusivity</strong> across every collection. We dress dreams, not just bodies.</p>
+                </div>
+                <div class="story-card">
+                    <div class="story-icon">◇</div>
+                    <h3>Target Audience</h3>
+                    <p>Discerning families aged 25–65 who value quality over quantity. Parents seeking premium children's wear. Professionals requiring elegant formalwear. Fashion-forward individuals who appreciate timeless design.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="section" id="colors" style="background: var(--cream);">
+            <div class="section-header reveal">
+                <span class="section-tag">Foundation</span>
+                <h2 class="section-title">Color Palette</h2>
+                <p class="section-desc">Our colors evoke warmth, luxury, and trust. Each hue has been carefully selected to represent the Goldenice identity across all touchpoints.</p>
+            </div>
+            <div class="color-grid reveal">
+                <div class="color-card" onclick="copyColor('#C9A96E', 'Golden Gold')">
+                    <div class="color-swatch" style="background: #C9A96E;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Golden Gold</div>
+                        <div class="color-hex">
+                            #C9A96E
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#C9A96E', 'Golden Gold')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card" onclick="copyColor('#E8D5A3', 'Champagne')">
+                    <div class="color-swatch" style="background: #E8D5A3;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Champagne</div>
+                        <div class="color-hex">
+                            #E8D5A3
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#E8D5A3', 'Champagne')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card" onclick="copyColor('#9A7B3D', 'Antique Gold')">
+                    <div class="color-swatch" style="background: #9A7B3D;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Antique Gold</div>
+                        <div class="color-hex">
+                            #9A7B3D
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#9A7B3D', 'Antique Gold')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card" onclick="copyColor('#1A1A2E', 'Midnight Navy')">
+                    <div class="color-swatch" style="background: #1A1A2E;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Midnight Navy</div>
+                        <div class="color-hex">
+                            #1A1A2E
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#1A1A2E', 'Midnight Navy')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card" onclick="copyColor('#2C2C2C', 'Charcoal')">
+                    <div class="color-swatch" style="background: #2C2C2C;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Charcoal</div>
+                        <div class="color-hex">
+                            #2C2C2C
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#2C2C2C', 'Charcoal')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-card" onclick="copyColor('#FAF9F6', 'Ivory White')">
+                    <div class="color-swatch" style="background: #FAF9F6; border: 1px solid #eee;">
+                        <span class="copy-hint">Click to copy</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Ivory White</div>
+                        <div class="color-hex">
+                            #FAF9F6
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyColor('#FAF9F6', 'Ivory White')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="section" id="typography">
+            <div class="section-header reveal">
+                <span class="section-tag">Foundation</span>
+                <h2 class="section-title">Typography</h2>
+                <p class="section-desc">Our typographic system balances classic elegance with modern readability — ensuring every word carries the weight of our brand.</p>
+            </div>
+            <div class="type-showcase reveal">
+                <div class="type-sample">
+                    <div class="type-sample-header">
+                        <span class="type-name">Playfair Display</span>
+                        <div class="type-weights">
+                            <span class="weight-tag">Regular</span>
+                            <span class="weight-tag">Medium</span>
+                            <span class="weight-tag">Bold</span>
+                            <span class="weight-tag">Black</span>
+                        </div>
+                    </div>
+                    <div class="type-preview" style="font-family: 'Playfair Display', serif;">
+                        Elegance is the only beauty that never fades.
+                    </div>
+                    <div class="type-meta">Primary display font for headlines, logos, and editorial moments. Use for impact and sophistication.</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-sample-header">
+                        <span class="type-name">Inter</span>
+                        <div class="type-weights">
+                            <span class="weight-tag">Light</span>
+                            <span class="weight-tag">Regular</span>
+                            <span class="weight-tag">Medium</span>
+                            <span class="weight-tag">Bold</span>
+                        </div>
+                    </div>
+                    <div class="type-preview body-preview" style="font-family: 'Inter', sans-serif;">
+                        Crafted with precision and designed for the modern family. Every detail matters when creating something timeless. Our commitment to quality ensures that each piece becomes a cherished part of your wardrobe.
+                    </div>
+                    <div class="type-meta">Primary body font for all UI, paragraphs, and functional text. Optimized for screen readability.</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-sample-header">
+                        <span class="type-name">Cormorant Garamond</span>
+                        <div class="type-weights">
+                            <span class="weight-tag">Light</span>
+                            <span class="weight-tag">Regular</span>
+                            <span class="weight-tag">Italic</span>
+                        </div>
+                    </div>
+                    <div class="type-preview" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;">
+                        Where tradition meets tomorrow
+                    </div>
+                    <div class="type-meta">Accent font for quotes, pull-text, and special editorial treatments. Adds literary refinement.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Usage -->
+        <section class="section" id="logo" style="background: var(--cream);">
+            <div class="section-header reveal">
+                <span class="section-tag">Foundation</span>
+                <h2 class="section-title">Logo Usage</h2>
+                <p class="section-desc">Our logo is the cornerstone of brand recognition. Follow these guidelines to ensure consistent and correct usage across all applications.</p>
+            </div>
+            <div class="logo-guidelines reveal">
+                <div class="logo-box">
+                    <h4>Light Background</h4>
+                    <div class="logo-display gold">GOLDENICE</div>
+                    <div style="margin-top: 10px; font-size: 10px; letter-spacing: 4px; color: #999; text-transform: uppercase;">International</div>
+                </div>
+                <div class="logo-box dark">
+                    <h4>Dark Background</h4>
+                    <div class="logo-display gold">GOLDENICE</div>
+                    <div style="margin-top: 10px; font-size: 10px; letter-spacing: 4px; color: rgba(255,255,255,0.5); text-transform: uppercase;">International</div>
+                </div>
+            </div>
+            <div class="logo-rules reveal">
+                <div class="rule-card do">
+                    <span class="rule-badge">Do</span>
+                    <h4>Maintain Clear Space</h4>
+                    <p>Always preserve a minimum clear space around the logo equal to the height of the "G" in Goldenice. This ensures visibility and impact across all media.</p>
+                </div>
+                <div class="rule-card dont">
+                    <span class="rule-badge">Don't</span>
+                    <h4>Distort or Alter</h4>
+                    <p>Never stretch, rotate, recolor, add effects, or place the logo on busy backgrounds. Do not change the font, spacing, or proportions of the wordmark.</p>
+                </div>
+                <div class="rule-card do">
+                    <span class="rule-badge">Do</span>
+                    <h4>Use Approved Colors</h4>
+                    <p>Only use Golden Gold (#C9A96E), Midnight Navy (#1A1A2E), Ivory White (#FAF9F6), or pure Black (#0F0F0F) for the logo mark.</p>
+                </div>
+                <div class="rule-card dont">
+                    <span class="rule-badge">Don't</span>
+                    <h4>Use Low Contrast</h4>
+                    <p>Avoid placing the gold logo on light yellow backgrounds or the white logo on off-white surfaces. Always ensure sufficient contrast for accessibility.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voice & Tone -->
+        <section class="section" id="voice">
+            <div class="section-header reveal">
+                <span class="section-tag">Expression</span>
+                <h2 class="section-title">Voice & Tone</h2>
+                <p class="section-desc">How we speak is as important as how we look. Our voice is sophisticated yet approachable, premium yet warm.</p>
+            </div>
+            <div class="reveal">
+                <div class="voice-tabs">
+                    <button class="voice-tab active" onclick="switchVoice('sophisticated', this)">Sophisticated</button>
+                    <button class="voice-tab" onclick="switchVoice('warm', this)">Warm</button>
+                    <button class="voice-tab" onclick="switchVoice('confident', this)">Confident</button>
+                    <button class="voice-tab" onclick="switchVoice('inspiring', this)">Inspiring</button>
+                </div>
+                
+                <div id="voice-sophisticated" class="voice-content active">
+                    <div class="voice-example">
+                        <div class="context">Product Description — Evening Gown</div>
+                        <div class="example-text">"Meticulously draped in silk chiffon, this evening silhouette captures the essence of understated glamour. Each fold is intentional; every detail, a whisper of refinement."</div>
+                        <div class="explanation">Use elevated vocabulary and sensory language. Focus on craftsmanship, heritage, and artistry. Avoid casual contractions.</div>
+                    </div>
+                    <div class="voice-example">
+                        <div class="context">Email Subject Line</div>
+                        <div class="example-text">"The New Collection Awaits: Discover Pieces Crafted for Eternity"</div>
+                        <div class="explanation">Evoke curiosity and exclusivity. Use formal yet inviting structures that suggest rarity and value.</div>
+                    </div>
+                </div>
+                
+                <div id="voice-warm" class="voice-content">
+                    <div class="voice-example">
+                        <div class="context">Customer Service — Welcome Email</div>
+                        <div class="example-text">"Welcome to the Goldenice family. We're delighted you've chosen to journey with us, and we can't wait to help you find pieces that feel like they were made just for you."</div>
+                        <div class="explanation">Be personable and genuine. Use "we" and "you" to create connection. Show appreciation and care.</div>
+                    </div>
+                    <div class="voice-example">
+                        <div class="context">Social Media — Behind the Scenes</div>
+                        <div class="example-text">"Meet Maria, the artisan behind our hand-embroidered blouses. She's been stitching stories into fabric for 30 years — and today, she's sharing her favorite technique with us."</div>
+                        <div class="explanation">Humanize the brand. Share stories of people and processes. Be conversational but never sloppy.</div>
+                    </div>
+                </div>
+                
+                <div id="voice-confident" class="voice-content">
+                    <div class="voice-example">
+                        <div class="context">Campaign Tagline</div>
+                        <div class="example-text">"Not Just Worn. Remembered."</div>
+                        <div class="explanation">Be bold and memorable. Use short, punchy statements that command attention and convey authority.</div>
+                    </div>
+                    <div class="voice-example">
+                        <div class="context">About Page</div>
+                        <div class="example-text">"For over two decades, Goldenice International has set the standard for family fashion. We don't follow trends — we define them."</div>
+                        <div class="explanation">Assert expertise and leadership. Use strong verbs and definitive statements. Avoid hedging language.</div>
+                    </div>
+                </div>
+                
+                <div id="voice-inspiring" class="voice-content">
+                    <div class="voice-example">
+                        <div class="context">Brand Manifesto</div>
+                        <div class="example-text">"Every generation deserves to feel extraordinary. From a child's first steps to a gentleman's finest hour, we dress the moments that matter most."</div>
+                        <div class="explanation">Tap into emotion and aspiration. Connect products to life moments and deeper meaning.</div>
+                    </div>
+                    <div class="voice-example">
+                        <div class="context">Seasonal Campaign</div>
+                        <div class="example-text">"This season, dress not for the world you see, but for the one you're creating. Be bold. Be timeless. Be Goldenice."</div>
+                        <div class="explanation">Empower the reader. Use imperative statements and visionary language. Create a call to action that feels personal.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photography -->
+        <section class="section" id="photography" style="background: var(--cream);">
+            <div class="section-header reveal">
+                <span class="section-tag">Expression</span>
+                <h2 class="section-title">Photography Style</h2>
+                <p class="section-desc">Our visual language captures the intersection of luxury and life. Every image should feel aspirational yet attainable.</p>
+            </div>
+            <div class="photo-grid reveal">
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=750&fit=crop" alt="Lifestyle photography">
+                    <div class="photo-overlay">
+                        <h4>Lifestyle</h4>
+                        <p>Natural light, candid moments, authentic joy</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=750&fit=crop" alt="Product photography">
+                    <div class="photo-overlay">
+                        <h4>Product</h4>
+                        <p>Clean backgrounds, precise lighting, texture focus</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=750&fit=crop" alt="Editorial photography">
+                    <div class="photo-overlay">
+                        <h4>Editorial</h4>
+                        <p>High fashion, dramatic composition, storytelling</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 40px; padding: 30px; background: var(--white); border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+                <h4 style="font-family: var(--font-display); font-size: 20px; color: var(--navy); margin-bottom: 15px;">Photography Principles</h4>
+                <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #555;">
+                        <span style="color: var(--gold-primary); font-size: 18px;">✦</span>
+                        <span><strong>Lighting:</strong> Prefer soft, natural light with warm undertones. Avoid harsh flashes.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #555;">
+                        <span style="color: var(--gold-primary); font-size: 18px;">✦</span>
+                        <span><strong>Color Grading:</strong> Warm, slightly desaturated tones. Enhance golds and creams.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #555;">
+                        <span style="color: var(--gold-primary); font-size: 18px;">✦</span>
+                        <span><strong>Composition:</strong> Leave breathing room. Use negative space intentionally.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #555;">
+                        <span style="color: var(--gold-primary); font-size: 18px;">✦</span>
+                        <span><strong>Models:</strong> Diverse, confident, and natural. Avoid over-posed expressions.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Applications -->
+        <section class="section" id="application">
+            <div class="section-header reveal">
+                <span class="section-tag">Expression</span>
+                <h2 class="section-title">Brand Applications</h2>
+                <p class="section-desc">See how the Goldenice identity comes to life across digital and physical touchpoints.</p>
+            </div>
+            <div class="app-showcase reveal">
+                <div class="app-card">
+                    <div class="app-preview">
+                        <div>
+                            <div class="mockup-text">Goldenice</div>
+                            <div class="mockup-sub">E-Commerce Platform</div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>Website & E-Commerce</h3>
+                        <p>Clean layouts with generous whitespace. Gold accents on navy headers. Ivory backgrounds for product pages. Inter for UI, Playfair for headlines.</p>
+                        <div class="app-tags">
+                            <span class="app-tag">Responsive</span>
+                            <span class="app-tag">WCAG AA</span>
+                            <span class="app-tag">Dark Mode</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-preview" style="background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));">
+                        <div>
+                            <div class="mockup-text" style="color: var(--white);">G</div>
+                            <div class="mockup-sub" style="color: rgba(255,255,255,0.8);">Mobile App Icon</div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>Mobile Application</h3>
+                        <p>Streamlined navigation with bottom tabs. Swipeable product carousels. Push notifications in brand voice. Biometric checkout integration.</p>
+                        <div class="app-tags">
+                            <span class="app-tag">iOS</span>
+                            <span class="app-tag">Android</span>
+                            <span class="app-tag">PWA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-preview" style="background: var(--off-white);">
+                        <div>
+                            <div class="mockup-text" style="color: var(--navy); font-size: 22px;">GOLDENICE</div>
+                            <div class="mockup-sub" style="color: var(--gold-dark);">Packaging</div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>Packaging & Unboxing</h3>
+                        <p>Matte black boxes with gold foil stamping. Tissue paper in Champagne. Thank-you cards in Cormorant Garamond italic. Sustainable materials.</p>
+                        <div class="app-tags">
+                            <span class="app-tag">Eco-Friendly</span>
+                            <span class="app-tag">Premium</span>
+                            <span class="app-tag">Gift-Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-preview" style="background: linear-gradient(135deg, #2C2C2C, #1A1A2E);">
+                        <div>
+                            <div class="mockup-text" style="font-size: 20px; letter-spacing: 6px;">@goldenice</div>
+                            <div class="mockup-sub">Social Media</div>
+                        </div>
+                    </div>
+                    <div class="app-info">
+                        <h3>Social Media Presence</h3>
+                        <p>Consistent grid aesthetic. Story highlights in brand colors. Reels with cinematic transitions. User-generated content with branded frames.</p>
+                        <div class="app-tags">
+                            <span class="app-tag">Instagram</span>
+                            <span class="app-tag">TikTok</span>
+                            <span class="app-tag">Pinterest</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="guidelines-footer">
+        <h3>Questions About Our Brand?</h3>
+        <p>For assets, approvals, or partnership inquiries, contact our Brand Team.</p>
+        <div class="footer-brand">Goldenice International</div>
+        <p style="margin-top: 20px; font-size: 12px; color: rgba(255,255,255,0.4);">© 2026 Goldenice International. All rights reserved. Brand Guidelines v2.0.1</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div>
+            <div style="font-weight: 600; font-size: 14px;">Copied!</div>
+            <div style="font-size: 12px; opacity: 0.8;" id="toastMessage">Color copied to clipboard</div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Active State
+        function setActive(element) {
+            document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+            if (window.innerWidth <= 1024) {
+                document.getElementById('navSidebar').classList.remove('open');
+            }
+        }
+
+        // Mobile Nav Toggle
+        function toggleNav() {
+            document.getElementById('navSidebar').classList.toggle('open');
+        }
+
+        // Voice Tab Switching
+        function switchVoice(voice, tab) {
+            // Remove active from all tabs
+            document.querySelectorAll('.voice-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.voice-content').forEach(c => c.classList.remove('active'));
+            
+            // Add active to clicked tab and corresponding content
+            tab.classList.add('active');
+            document.getElementById('voice-' + voice).classList.add('active');
+        }
+
+        // Copy Color to Clipboard
+        function copyColor(hex, name) {
+            navigator.clipboard.writeText(hex).then(() => {
+                showToast(`${name} (${hex}) copied to clipboard`);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = hex;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(`${name} (${hex}) copied to clipboard`);
+            });
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Scroll Spy for Navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Reveal on Scroll Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close mobile nav on outside click
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('navSidebar');
+            const toggle = document.querySelector('.nav-toggle');
+            if (window.innerWidth <= 1024 && 
+                !sidebar.contains(e.target) && 
+                !toggle.contains(e.target) && 
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Add subtle parallax to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < hero.offsetHeight) {
+                hero.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+            }
+        });
+    </script>
+</body>
+</html>

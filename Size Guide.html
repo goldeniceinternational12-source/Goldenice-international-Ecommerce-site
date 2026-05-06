@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Size Guide & Quality | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #A68A4F;
+            --gold-light: #f5efe3;
+            --gold-glow: rgba(201, 169, 110, 0.15);
+            --black: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #27ae60;
+            --success-light: #d4edda;
+            --warning: #f39c12;
+            --info: #3498db;
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 40px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: var(--gold);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            position: relative;
+            color: var(--black);
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        /* Hero */
+        .size-hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 80px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .size-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--gold);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2.5rem;
+        }
+
+        .size-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .size-hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 12px;
+            margin: -30px auto 48px;
+            max-width: 900px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cat-tab {
+            padding: 14px 28px;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-gray);
+        }
+
+        .cat-tab:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .cat-tab.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border-color: var(--gold);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        /* Size Calculator */
+        .calculator-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+        }
+
+        .calc-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .calc-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .calc-header p {
+            color: var(--medium-gray);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .calc-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .calc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calc-group label .tooltip {
+            width: 18px;
+            height: 18px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            cursor: help;
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .calc-input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .calc-input-row input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .calc-input-row input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .unit-toggle {
+            display: flex;
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .unit-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--medium-gray);
+        }
+
+        .unit-btn.active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .calc-btn {
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 169, 110, 0.3);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--white) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-size {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            margin-bottom: 24px;
+        }
+
+        .result-details {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .result-detail {
+            text-align: center;
+        }
+
+        .result-detail-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .result-detail-label {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fit-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--success-light);
+            color: var(--success);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Size Tables */
+        .tables-section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--medium-gray);
+            font-size: 1.05rem;
+        }
+
+        .table-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .table-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .table-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .table-subtitle {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .size-table th {
+            background: var(--light-gray);
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--medium-gray);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .size-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .size-table tr:hover td {
+            background: var(--gold-light);
+        }
+
+        .size-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Quality Guide */
+        .quality-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .quality-card {
+            background: var(--light-gray);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .quality-grade {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .grade-premium {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+        }
+
+        .grade-standard {
+            background: linear-gradient(135deg, #708090, #4a5568);
+            color: var(--white);
+        }
+
+        .grade-budget {
+            background: linear-gradient(135deg, #cd7f32, #a0522d);
+            color: var(--white);
+        }
+
+        .quality-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .quality-card .price-range {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .quality-features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .quality-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quality-features li:last-child {
+            border-bottom: none;
+        }
+
+        .quality-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Measurement Guide */
+        .measure-section {
+            margin-bottom: 48px;
+        }
+
+        .measure-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .measure-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .measure-visual {
+            width: 120px;
+            height: 160px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .measure-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .measure-content p {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .measure-tip {
+            padding: 12px;
+            background: var(--gold-light);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            border-radius: 20px;
+            padding: 48px;
+            color: var(--white);
+            margin-bottom: 48px;
+        }
+
+        .tips-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tips-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .tips-header p {
+            color: #aaa;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .tip-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+
+        .tip-card h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 24px 24px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            min-width: 300px;
+            border-left: 4px solid var(--gold);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .measure-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .size-hero h1 {
+                font-size: 2rem;
+            }
+
+            .category-tabs {
+                gap: 8px;
+            }
+
+            .cat-tab {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+
+            .calculator-section,
+            .quality-section,
+            .tips-section {
+                padding: 32px 24px;
+            }
+
+            .result-size {
+                font-size: 3rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .measure-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Free Personal Styling Consultation — <span>Book Now</span> | Premium Quality Guaranteed
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <button class="mobile-menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="#" class="logo">Goldenice<span>international</span></a>
+
+            <ul class="nav-links">
+                <li><a href="/index.html">Home</a></li>
+                
+                <li><a href="#" class="active">Size Guide</a></li>
+                <li><a href="./top sales.html">Sale</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <a href="./sign in.html">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    </a>
+                   
+                </button>
+
+                <button class="icon-btn">
+                    <a href="./bag.html">
+                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">2</span>
+                    </a>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <a href="./Affiliates.html">Support</a> <span>/</span> Size Guide & Quality
+    </div>
+
+    <!-- Hero -->
+    <section class="size-hero">
+        <div class="hero-content">
+            <div class="hero-icon">📏</div>
+            <h1>Size Guide & Quality Standards</h1>
+            <p>Find your perfect fit with our precision sizing tools and discover the craftsmanship behind every Goldenice garment.</p>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+        <button class="cat-tab active" onclick="switchCategory('men')" data-cat="men">
+            <span>👔</span> Men's Wear
+        </button>
+        <button class="cat-tab" onclick="switchCategory('women')" data-cat="women">
+            <span>👗</span> Women's Wear
+        </button>
+        <button class="cat-tab" onclick="switchCategory('kids')" data-cat="kids">
+            <span>🧒</span> Kids (4-14)
+        </button>
+        <button class="cat-tab" onclick="switchCategory('babies')" data-cat="babies">
+            <span>👶</span> Babies (0-3)
+        </button>
+        <button class="cat-tab" onclick="switchCategory('shoes')" data-cat="shoes">
+            <span>👞</span> Footwear
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- Size Calculator -->
+        <section class="calculator-section">
+            <div class="calc-header">
+                <h2>Smart Size Calculator</h2>
+                <p>Enter your measurements and we'll recommend your perfect Goldenice size</p>
+            </div>
+
+            <div class="calc-grid">
+                <div class="calc-inputs">
+                    <div class="calc-group">
+                        <label>
+                            Height
+                            <span class="tooltip" data-tip="Stand straight against a wall">?</span>
+                        </label>
+                        <div class="calc-input-row">
+                            <input type="number" placeholder="Height" id="calcHeight">
+                            <div class="unit-toggle">
+                                <button class="unit-btn active" onclick="setUnit('cm')">cm</button>
+                                <button class="unit-btn" onclick="setUnit('in')">in</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-group">
+                        <label>
+                            Chest/Bust
+                            <span class="tooltip" data-tip="Measure around fullest part">?</span>
+                        </label>
+                        <div class="calc-input-row">
+                            <input type="number" placeholder="Chest" id="calcChest">
+                            <div class="unit-toggle">
+                                <button class="unit-btn active" onclick="setUnit('cm')">cm</button>
+                                <button class="unit-btn" onclick="setUnit('in')">in</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-group">
+                        <label>
+                            Waist
+                            <span class="tooltip" data-tip="Measure at natural waistline">?</span>
+                        </label>
+                        <div class="calc-input-row">
+                            <input type="number" placeholder="Waist" id="calcWaist">
+                            <div class="unit-toggle">
+                                <button class="unit-btn active" onclick="setUnit('cm')">cm</button>
+                                <button class="unit-btn" onclick="setUnit('in')">in</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-group">
+                        <label>
+                            Hips
+                            <span class="tooltip" data-tip="Measure around fullest part">?</span>
+                        </label>
+                        <div class="calc-input-row">
+                            <input type="number" placeholder="Hips" id="calcHips">
+                            <div class="unit-toggle">
+                                <button class="unit-btn active" onclick="setUnit('cm')">cm</button>
+                                <button class="unit-btn" onclick="setUnit('in')">in</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="calc-btn" onclick="calculateSize()">Calculate My Size</button>
+                </div>
+
+                <div class="result-card" id="resultCard">
+                    <div class="result-size" id="resultSize">M</div>
+                    <div class="result-label">Your Recommended Size</div>
+                    <div class="result-details">
+                        <div class="result-detail">
+                            <div class="result-detail-value" id="resultChest">102 cm</div>
+                            <div class="result-detail-label">Chest</div>
+                        </div>
+                        <div class="result-detail">
+                            <div class="result-detail-value" id="resultWaist">86 cm</div>
+                            <div class="result-detail-label">Waist</div>
+                        </div>
+                        <div class="result-detail">
+                            <div class="result-detail-value" id="resultHips">100 cm</div>
+                            <div class="result-detail-label">Hips</div>
+                        </div>
+                    </div>
+                    <div class="fit-indicator">
+                        <span>✓</span>
+                        <span id="fitText">Perfect Fit Guaranteed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Size Tables -->
+        <section class="tables-section">
+            <div class="section-header">
+                <span style="display: inline-block; padding: 6px 16px; background: var(--gold-light); color: var(--gold-dark); border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">Size Charts</span>
+                <h2>Detailed Size Charts</h2>
+                <p>All measurements in centimeters. Compare with your body measurements.</p>
+            </div>
+
+            <!-- Men's Table -->
+            <div class="table-card active" id="table-men">
+                <h3 class="table-title">Men's Suits & Formal Wear</h3>
+                <p class="table-subtitle">Italian sizing standard • Measure over undergarments</p>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest</th>
+                            <th>Waist</th>
+                            <th>Hips</th>
+                            <th>Shoulder</th>
+                            <th>Sleeve</th>
+                            <th>Height</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="size-badge">44 (XS)</span></td>
+                            <td>88-92</td>
+                            <td>74-78</td>
+                            <td>90-94</td>
+                            <td>42-43</td>
+                            <td>59-60</td>
+                            <td>164-168</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">46 (S)</span></td>
+                            <td>92-96</td>
+                            <td>78-82</td>
+                            <td>94-98</td>
+                            <td>43-44</td>
+                            <td>60-61</td>
+                            <td>168-172</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">48 (M)</span></td>
+                            <td>96-100</td>
+                            <td>82-86</td>
+                            <td>98-102</td>
+                            <td>44-45</td>
+                            <td>61-62</td>
+                            <td>172-176</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">50 (L)</span></td>
+                            <td>100-104</td>
+                            <td>86-90</td>
+                            <td>102-106</td>
+                            <td>45-46</td>
+                            <td>62-63</td>
+                            <td>176-180</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">52 (XL)</span></td>
+                            <td>104-108</td>
+                            <td>90-94</td>
+                            <td>106-110</td>
+                            <td>46-47</td>
+                            <td>63-64</td>
+                            <td>180-184</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">54 (XXL)</span></td>
+                            <td>108-112</td>
+                            <td>94-98</td>
+                            <td>110-114</td>
+                            <td>47-48</td>
+                            <td>64-65</td>
+                            <td>184-188</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">56 (3XL)</span></td>
+                            <td>112-116</td>
+                            <td>98-102</td>
+                            <td>114-118</td>
+                            <td>48-49</td>
+                            <td>65-66</td>
+                            <td>188-192</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Women's Table -->
+            <div class="table-card" id="table-women">
+                <h3 class="table-title">Women's Dresses & Tops</h3>
+                <p class="table-subtitle">European sizing standard • Measure over undergarments</p>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Bust</th>
+                            <th>Waist</th>
+                            <th>Hips</th>
+                            <th>Shoulder</th>
+                            <th>Sleeve</th>
+                            <th>Height</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="size-badge">XS (34)</span></td>
+                            <td>80-84</td>
+                            <td>62-66</td>
+                            <td>86-90</td>
+                            <td>36-37</td>
+                            <td>57-58</td>
+                            <td>158-162</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">S (36)</span></td>
+                            <td>84-88</td>
+                            <td>66-70</td>
+                            <td>90-94</td>
+                            <td>37-38</td>
+                            <td>58-59</td>
+                            <td>162-166</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">M (38)</span></td>
+                            <td>88-92</td>
+                            <td>70-74</td>
+                            <td>94-98</td>
+                            <td>38-39</td>
+                            <td>59-60</td>
+                            <td>166-170</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">L (40)</span></td>
+                            <td>92-96</td>
+                            <td>74-78</td>
+                            <td>98-102</td>
+                            <td>39-40</td>
+                            <td>60-61</td>
+                            <td>170-174</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">XL (42)</span></td>
+                            <td>96-100</td>
+                            <td>78-82</td>
+                            <td>102-106</td>
+                            <td>40-41</td>
+                            <td>61-62</td>
+                            <td>174-178</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">XXL (44)</span></td>
+                            <td>100-104</td>
+                            <td>82-86</td>
+                            <td>106-110</td>
+                            <td>41-42</td>
+                            <td>62-63</td>
+                            <td>178-182</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Kids Table -->
+            <div class="table-card" id="table-kids">
+                <h3 class="table-title">Kids Collection (Ages 4-14)</h3>
+                <p class="table-subtitle">Age-based sizing • Measure over light clothing</p>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Size</th>
+                            <th>Chest</th>
+                            <th>Waist</th>
+                            <th>Hips</th>
+                            <th>Height</th>
+                            <th>Weight (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4-5 Years</td>
+                            <td><span class="size-badge">4Y</span></td>
+                            <td>56-60</td>
+                            <td>52-54</td>
+                            <td>58-62</td>
+                            <td>104-110</td>
+                            <td>16-18</td>
+                        </tr>
+                        <tr>
+                            <td>6-7 Years</td>
+                            <td><span class="size-badge">6Y</span></td>
+                            <td>60-64</td>
+                            <td>54-56</td>
+                            <td>62-66</td>
+                            <td>116-122</td>
+                            <td>20-24</td>
+                        </tr>
+                        <tr>
+                            <td>8-9 Years</td>
+                            <td><span class="size-badge">8Y</span></td>
+                            <td>64-68</td>
+                            <td>56-58</td>
+                            <td>66-70</td>
+                            <td>128-134</td>
+                            <td>25-29</td>
+                        </tr>
+                        <tr>
+                            <td>10-11 Years</td>
+                            <td><span class="size-badge">10Y</span></td>
+                            <td>68-72</td>
+                            <td>58-62</td>
+                            <td>70-74</td>
+                            <td>140-146</td>
+                            <td>30-36</td>
+                        </tr>
+                        <tr>
+                            <td>12-14 Years</td>
+                            <td><span class="size-badge">12Y</span></td>
+                            <td>72-78</td>
+                            <td>62-66</td>
+                            <td>74-80</td>
+                            <td>152-164</td>
+                            <td>37-48</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Babies Table -->
+            <div class="table-card" id="table-babies">
+                <h3 class="table-title">Babies Collection (0-3 Years)</h3>
+                <p class="table-subtitle">Month-based sizing • Measure baby lying down</p>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Age</th>
+                            <th>Size</th>
+                            <th>Chest</th>
+                            <th>Waist</th>
+                            <th>Hips</th>
+                            <th>Height</th>
+                            <th>Weight (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0-3 Months</td>
+                            <td><span class="size-badge">0-3M</span></td>
+                            <td>38-42</td>
+                            <td>38-42</td>
+                            <td>40-44</td>
+                            <td>50-62</td>
+                            <td>3-6</td>
+                        </tr>
+                        <tr>
+                            <td>3-6 Months</td>
+                            <td><span class="size-badge">3-6M</span></td>
+                            <td>42-46</td>
+                            <td>42-44</td>
+                            <td>44-48</td>
+                            <td>62-68</td>
+                            <td>6-8</td>
+                        </tr>
+                        <tr>
+                            <td>6-12 Months</td>
+                            <td><span class="size-badge">6-12M</span></td>
+                            <td>46-50</td>
+                            <td>44-46</td>
+                            <td>48-52</td>
+                            <td>68-80</td>
+                            <td>8-10</td>
+                        </tr>
+                        <tr>
+                            <td>12-18 Months</td>
+                            <td><span class="size-badge">12-18M</span></td>
+                            <td>50-52</td>
+                            <td>46-48</td>
+                            <td>52-54</td>
+                            <td>80-86</td>
+                            <td>10-12</td>
+                        </tr>
+                        <tr>
+                            <td>18-24 Months</td>
+                            <td><span class="size-badge">18-24M</span></td>
+                            <td>52-54</td>
+                            <td>48-50</td>
+                            <td>54-56</td>
+                            <td>86-92</td>
+                            <td>12-14</td>
+                        </tr>
+                        <tr>
+                            <td>2-3 Years</td>
+                            <td><span class="size-badge">2-3Y</span></td>
+                            <td>54-56</td>
+                            <td>50-52</td>
+                            <td>56-60</td>
+                            <td>92-98</td>
+                            <td>14-16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Shoes Table -->
+            <div class="table-card" id="table-shoes">
+                <h3 class="table-title">Footwear Size Guide</h3>
+                <p class="table-subtitle">Measure foot length from heel to longest toe</p>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>EU Size</th>
+                            <th>UK Size</th>
+                            <th>US Size</th>
+                            <th>Foot Length (cm)</th>
+                            <th>Foot Length (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="size-badge">38</span></td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>24.0</td>
+                            <td>9.4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">39</span></td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>24.5</td>
+                            <td>9.6</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">40</span></td>
+                            <td>6.5</td>
+                            <td>7.5</td>
+                            <td>25.0</td>
+                            <td>9.8</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">41</span></td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>25.5</td>
+                            <td>10.0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">42</span></td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>26.0</td>
+                            <td>10.2</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">43</span></td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td>27.0</td>
+                            <td>10.6</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">44</span></td>
+                            <td>9.5</td>
+                            <td>10.5</td>
+                            <td>27.5</td>
+                            <td>10.8</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">45</span></td>
+                            <td>10.5</td>
+                            <td>11.5</td>
+                            <td>28.0</td>
+                            <td>11.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Quality Standards -->
+        <section class="quality-section">
+            <div class="section-header">
+                <span style="display: inline-block; padding: 6px 16px; background: var(--gold-light); color: var(--gold-dark); border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">Quality Tiers</span>
+                <h2>Choose Your Quality Level</h2>
+                <p>Goldenice offers three quality tiers to match your needs and budget</p>
+            </div>
+
+            <div class="quality-grid">
+                <div class="quality-card">
+                    <div class="quality-grade grade-standard">S</div>
+                    <h3>Standard</h3>
+                    <div class="price-range">From $45</div>
+                    <ul class="quality-features">
+                        <li>Premium cotton & polyester blends</li>
+                        <li>Machine washable</li>
+                        <li>Standard stitching (8 SPI)</li>
+                        <li>6-month color guarantee</li>
+                        <li>Basic lining</li>
+                        <li>Standard buttons & zippers</li>
+                        <li>Perfect for everyday wear</li>
+                    </ul>
+                </div>
+
+                <div class="quality-card">
+                    <div class="quality-grade grade-premium">P</div>
+                    <h3>Premium</h3>
+                    <div class="price-range">From $120</div>
+                    <ul class="quality-features">
+                        <li>100% Italian wool & silk</li>
+                        <li>Dry clean recommended</li>
+                        <li>Reinforced stitching (12 SPI)</li>
+                        <li>2-year color guarantee</li>
+                        <li>Full satin lining</li>
+                        <li>Corozo buttons & YKK zippers</li>
+                        <li>Ideal for business & events</li>
+                    </ul>
+                </div>
+
+                <div class="quality-card">
+                    <div class="quality-grade grade-budget">B</div>
+                    <h3>Bespoke</h3>
+                    <div class="price-range">From $350</div>
+                    <ul class="quality-features">
+                        <li>Custom-selected fabrics</li>
+                        <li>Hand-finished details</li>
+                        <li>Hand-stitched (16+ SPI)</li>
+                        <li>Lifetime craftsmanship guarantee</li>
+                        <li>Hand-rolled silk lining</li>
+                        <li>Gold-plated hardware</li>
+                        <li>Made-to-measure perfection</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Measure -->
+        <section class="measure-section">
+            <div class="section-header">
+                <h2>How to Measure</h2>
+                <p>Follow these guides for accurate measurements</p>
+            </div>
+
+            <div class="measure-grid">
+                <div class="measure-card">
+                    <div class="measure-visual">📏</div>
+                    <div class="measure-content">
+                        <h3>Chest / Bust</h3>
+                        <p>Wrap the measuring tape around the fullest part of your chest or bust, keeping the tape parallel to the floor. Ensure the tape is snug but not tight. Breathe normally.</p>
+                        <div class="measure-tip">💡 Tip: Wear a thin, well-fitting shirt for accuracy</div>
+                    </div>
+                </div>
+
+                <div class="measure-card">
+                    <div class="measure-visual">📐</div>
+                    <div class="measure-content">
+                        <h3>Waist</h3>
+                        <p>Measure around your natural waistline — the narrowest part of your torso, typically just above the belly button. Keep the tape snug but comfortable.</p>
+                        <div class="measure-tip">💡 Tip: Don't suck in your stomach</div>
+                    </div>
+                </div>
+
+                <div class="measure-card">
+                    <div class="measure-visual">🎯</div>
+                    <div class="measure-content">
+                        <h3>Hips</h3>
+                        <p>Stand with feet together and measure around the fullest part of your hips and buttocks. This is usually 20-23cm below your waistline.</p>
+                        <div class="measure-tip">💡 Tip: Keep the tape level all around</div>
+                    </div>
+                </div>
+
+                <div class="measure-card">
+                    <div class="measure-visual">📊</div>
+                    <div class="measure-content">
+                        <h3>Shoulder Width</h3>
+                        <p>Measure from the edge of one shoulder bone across your back to the edge of the other. Keep arms relaxed at your sides.</p>
+                        <div class="measure-tip">💡 Tip: Ask someone to help for accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <div class="tips-header">
+                <h2>Fitting Tips</h2>
+                <p>Expert advice for the perfect Goldenice fit</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">1</div>
+                    <h4>Measure Twice</h4>
+                    <p>Always take measurements twice to ensure accuracy. Small errors can affect fit significantly.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">2</div>
+                    <h4>Use a Cloth Tape</h4>
+                    <p>Metal tapes can bend and give incorrect readings. A soft cloth measuring tape is essential.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">3</div>
+                    <h4>Check the Fit</h4>
+                    <p>When in doubt between two sizes, choose the larger one. Alterations are easier than letting out.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">4</div>
+                    <h4>Consider Shrinkage</h4>
+                    <p>Natural fabrics like cotton and wool may shrink 2-3% after first wash. Size up if between sizes.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Golden<span>ice</span></a>
+                <p>Redefining elegance through timeless fashion. Every garment crafted with precision, quality, and care.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./Best Sellers.html">Best Sellers</a></li>
+                    <li><a href="./mens.html">Men's Collection</a></li>
+                    <li><a href="./womenwears.html">Women's Collection</a></li>
+                    <li><a href="./kids.html">Kids & Babies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                    <li><a href="./FAQs.html">FAQs</a></li>
+                    <li><a href="./Shipping Info.html">Shipping Info</a></li>
+                    <li><a href="./Returns.html">Returns</a></li>
+                    
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./Privacy Policy.html">Privacy Policy</a></li>
+                    <li><a href="./Terms of Service.html">Terms of Service</a></li>
+                    <li><a href="./sign in as a partner.html">Partner With Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved. | Precision sizing for perfect fit.
+        </div>
+    </footer>
+
+    <script>
+        // Category Switching
+        function switchCategory(category) {
+            // Update tabs
+            document.querySelectorAll('.cat-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.cat === category) {
+                    tab.classList.add('active');
+                }
+            });
+
+            // Update tables
+            document.querySelectorAll('.table-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.getElementById(`table-${category}`).classList.add('active');
+
+            showToast(`Showing ${category} size chart`);
+        }
+
+        // Unit Toggle
+        let currentUnit = 'cm';
+
+        function setUnit(unit) {
+            currentUnit = unit;
+            event.target.parentElement.querySelectorAll('.unit-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Size Calculator
+        function calculateSize() {
+            const height = parseFloat(document.getElementById('calcHeight').value);
+            const chest = parseFloat(document.getElementById('calcChest').value);
+            const waist = parseFloat(document.getElementById('calcWaist').value);
+            const hips = parseFloat(document.getElementById('calcHips').value);
+
+            if (!height || !chest || !waist || !hips) {
+                showToast('Please fill in all measurements', 'error');
+                return;
+            }
+
+            // Convert to cm if needed
+            let h = height, c = chest, w = waist, hp = hips;
+            if (currentUnit === 'in') {
+                h = height * 2.54;
+                c = chest * 2.54;
+                w = waist * 2.54;
+                hp = hips * 2.54;
+            }
+
+            // Determine size based on chest for men (simplified logic)
+            let size = 'M';
+            let fitText = 'Perfect Fit Guaranteed';
+
+            if (c < 92) size = 'S (46)';
+            else if (c < 100) size = 'M (48)';
+            else if (c < 108) size = 'L (50)';
+            else if (c < 116) size = 'XL (52)';
+            else size = 'XXL (54)';
+
+            // Check proportions
+            const chestWaistDiff = c - w;
+            if (chestWaistDiff > 20) {
+                fitText = 'Athletic Fit Recommended';
+            } else if (chestWaistDiff < 10) {
+                fitText = 'Relaxed Fit Recommended';
+            }
+
+            // Display result
+            document.getElementById('resultSize').textContent = size;
+            document.getElementById('resultChest').textContent = Math.round(c) + ' cm';
+            document.getElementById('resultWaist').textContent = Math.round(w) + ' cm';
+            document.getElementById('resultHips').textContent = Math.round(hp) + ' cm';
+            document.getElementById('fitText').textContent = fitText;
+
+            document.getElementById('resultCard').classList.add('active');
+            showToast(`Your recommended size: ${size}`);
+
+            // Scroll to result
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icon = type === 'success' ? '✓' : '✗';
+            const color = type === 'success' ? 'var(--success)' : 'var(--error)';
+
+            toast.innerHTML = `
+                <div style="width: 32px; height: 32px; background: ${color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">${icon}</div>
+                <div>${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Link Generator | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #E8D5A3;
+            --gold-dark: #9A7B3D;
+            --black: #0A0A0A;
+            --charcoal: #1C1C1E;
+            --gray-100: #F5F5F7;
+            --gray-200: #E5E5EA;
+            --gray-400: #8E8E93;
+            --gray-600: #636366;
+            --white: #FFFFFF;
+            --success: #34C759;
+            --error: #FF3B30;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-100);
+            color: var(--charcoal);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--black);
+            border-bottom: 2px solid var(--gold);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--black);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+        }
+
+        .brand-text h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text span {
+            color: var(--gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 1px;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-title .icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 1rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9375rem;
+            color: var(--charcoal);
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+        }
+
+        .input-hint {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-top: 0.375rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Preset Buttons */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preset-btn {
+            padding: 0.75rem;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: all 0.3s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        .preset-btn.active {
+            border-color: var(--gold);
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--gold-dark);
+        }
+
+        /* Generate Button */
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Output Section */
+        .output-area {
+            background: var(--gray-100);
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1.5px dashed var(--gray-200);
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .output-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .link-output {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--white);
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--charcoal);
+            word-break: break-all;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--charcoal);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--black);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        /* QR Section */
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        #qrcode {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .qr-label {
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* History */
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .history-item:hover {
+            background: var(--gray-100);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-url {
+            font-family: 'SF Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            word-break: break-all;
+            margin-bottom: 0.25rem;
+        }
+
+        .history-meta {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-product { background: #E3F2FD; color: #1565C0; }
+        .badge-collection { background: #F3E5F5; color: #6A1B9A; }
+        .badge-campaign { background: #E8F5E9; color: #2E7D32; }
+        .badge-affiliate { background: #FFF3E0; color: #E65100; }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--gold);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+
+        .toggle-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gray-100);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.6875rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray-400);
+            font-size: 0.8125rem;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-200);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-logo">G</div>
+            <div class="brand-text">
+                <h1>Goldenice International</h1>
+                <span>Deep Link Generator</span>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Generator</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Links Created</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-today">0</div>
+                    <div class="stat-label">Today</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-clicks">0</div>
+                    <div class="stat-label">Est. Clicks</div>
+                </div>
+            </div>
+
+            <!-- Link Configuration -->
+            <div class="card animate-in">
+                <div class="card-title">
+                    <div class="icon">⚡</div>
+                    Link Configuration
+                </div>
+
+                <div class="preset-grid">
+                    <button class="preset-btn active" data-type="product" onclick="setPreset('product')">
+                        <span>👕</span> Product Page
+                    </button>
+                    <button class="preset-btn" data-type="collection" onclick="setPreset('collection')">
+                        <span>🛍️</span> Collection
+                    </button>
+                    <button class="preset-btn" data-type="campaign" onclick="setPreset('campaign')">
+                        <span>🎯</span> Campaign
+                    </button>
+                    <button class="preset-btn" data-type="affiliate" onclick="setPreset('affiliate')">
+                        <span>🔗</span> Affiliate
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination URL</label>
+                    <input type="url" id="baseUrl" placeholder="https://goldenice.com/products/summer-linen-shirt" 
+                           value="https://goldenice.com/products/">
+                    <div class="input-hint">Paste the product or page URL from your store</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Link Type</label>
+                        <select id="linkType" onchange="updateLinkType()">
+                            <option value="universal">Universal Link (iOS/Android)</option>
+                            <option value="app">App-Only Deep Link</option>
+                            <option value="web">Web Fallback</option>
+                            <option value="qr">QR Code Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Campaign Source</label>
+                        <select id="utmSource">
+                            <option value="instagram">Instagram</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="affiliate">Affiliate</option>
+                            <option value="qr">QR Code</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Campaign Medium</label>
+                        <input type="text" id="utmMedium" placeholder="social, banner, cpc" value="social">
+                    </div>
+                    <div class="form-group">
+                        <label>Campaign Name</label>
+                        <input type="text" id="utmCampaign" placeholder="summer_sale_2026">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Content ID (Optional)</label>
+                        <input type="text" id="utmContent" placeholder="hero_banner_a">
+                    </div>
+                    <div class="form-group">
+                        <label>Affiliate ID</label>
+                        <input type="text" id="affiliateId" placeholder="AFF-2026-001">
+                    </div>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-switch active" id="shortenToggle" onclick="toggleSwitch(this)"></div>
+                    <span class="toggle-label">Shorten URL</span>
+                </div>
+
+                <div class="toggle-group">
+                    <div class="toggle-switch" id="qrToggle" onclick="toggleSwitch(this)"></div>
+                    <span class="toggle-label">Generate QR Code</span>
+                </div>
+
+                <button class="btn-primary" onclick="generateLink()">
+                    <span>✨</span> Generate Deep Link
+                </button>
+
+                <div class="output-area" id="outputArea" style="display: none;">
+                    <div class="output-label">Generated Deep Link</div>
+                    <div class="link-output" id="linkOutput"></div>
+                    <button class="copy-btn" id="copyBtn" onclick="copyLink()">Copy</button>
+                    
+                    <div class="qr-container" id="qrContainer" style="display: none;">
+                        <div class="qr-label">Scan to open in app</div>
+                        <div id="qrcode"></div>
+                        <button class="btn-primary" style="margin-top: 1rem; font-size: 0.875rem;" onclick="downloadQR()">
+                            Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Options -->
+            <div class="card animate-in">
+                <div class="card-title">
+                    <div class="icon">🔧</div>
+                    Advanced Routing
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>iOS Fallback</label>
+                        <input type="url" id="iosFallback" placeholder="https://apps.apple.com/app/goldenice">
+                    </div>
+                    <div class="form-group">
+                        <label>Android Fallback</label>
+                        <input type="url" id="androidFallback" placeholder="https://play.google.com/store/apps/details?id=com.goldenice">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Custom Deep Link Path</label>
+                    <input type="text" id="deepPath" placeholder="product/12345?color=blue&size=m">
+                    <div class="input-hint">Override the automatic path mapping (e.g., product/12345)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon">📋</div>
+                    Recent Links
+                </div>
+                <div class="history-list" id="historyList">
+                    <div style="text-align: center; color: var(--gray-400); padding: 2rem; font-size: 0.875rem;">
+                        No links generated yet
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon">📖</div>
+                    Quick Guide
+                </div>
+                <div style="font-size: 0.875rem; color: var(--gray-600); line-height: 1.8;">
+                    <p style="margin-bottom: 1rem;"><strong style="color: var(--gold-dark);">Universal Links</strong> open directly in the Goldenice app if installed, or fall back to web.</p>
+                    <p style="margin-bottom: 1rem;"><strong style="color: var(--gold-dark);">App-Only</strong> links use the custom URI scheme <code>goldenice://</code> and only work when the app is installed.</p>
+                    <p><strong style="color: var(--gold-dark);">QR Codes</strong> are perfect for in-store displays, packaging, and print campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Goldenice International. Deep Link Generator v2.0</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">All links are tracked with UTM parameters and affiliate attribution</p>
+    </footer>
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        // State
+        let currentPreset = 'product';
+        let generatedLinks = JSON.parse(localStorage.getItem('goldenice_links') || '[]');
+        let currentQR = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderHistory();
+            
+            // Set default campaign name with date
+            const today = new Date();
+            document.getElementById('utmCampaign').value = `campaign_${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}`;
+        });
+
+        // Preset handling
+        function setPreset(type) {
+            currentPreset = type;
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-type="${type}"]`).classList.add('active');
+            
+            const baseUrl = document.getElementById('baseUrl');
+            const utmMedium = document.getElementById('utmMedium');
+            
+            switch(type) {
+                case 'product':
+                    baseUrl.value = 'https://goldenice.com/products/';
+                    utmMedium.value = 'product_page';
+                    break;
+                case 'collection':
+                    baseUrl.value = 'https://goldenice.com/collections/';
+                    utmMedium.value = 'collection_page';
+                    break;
+                case 'campaign':
+                    baseUrl.value = 'https://goldenice.com/campaigns/';
+                    utmMedium.value = 'campaign';
+                    break;
+                case 'affiliate':
+                    baseUrl.value = 'https://goldenice.com/shop/';
+                    utmMedium.value = 'affiliate';
+                    break;
+            }
+        }
+
+        // Toggle switch
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+
+        // Update link type UI
+        function updateLinkType() {
+            const type = document.getElementById('linkType').value;
+            const qrToggle = document.getElementById('qrToggle');
+            
+            if (type === 'qr') {
+                qrToggle.classList.add('active');
+            }
+        }
+
+        // Generate the deep link
+        function generateLink() {
+            const baseUrl = document.getElementById('baseUrl').value.trim();
+            const linkType = document.getElementById('linkType').value;
+            const utmSource = document.getElementById('utmSource').value;
+            const utmMedium = document.getElementById('utmMedium').value.trim();
+            const utmCampaign = document.getElementById('utmCampaign').value.trim();
+            const utmContent = document.getElementById('utmContent').value.trim();
+            const affiliateId = document.getElementById('affiliateId').value.trim();
+            const shorten = document.getElementById('shortenToggle').classList.contains('active');
+            const generateQR = document.getElementById('qrToggle').classList.contains('active');
+            const deepPath = document.getElementById('deepPath').value.trim();
+            
+            if (!baseUrl) {
+                alert('Please enter a destination URL');
+                return;
+            }
+
+            // Build URL
+            let url;
+            const params = new URLSearchParams();
+            
+            // Add UTM params
+            if (utmSource && utmSource !== 'custom') params.append('utm_source', utmSource);
+            if (utmMedium) params.append('utm_medium', utmMedium);
+            if (utmCampaign) params.append('utm_campaign', utmCampaign);
+            if (utmContent) params.append('utm_content', utmContent);
+            if (affiliateId) params.append('aff_id', affiliateId);
+            
+            // Add deep link specific params
+            params.append('_gl', '1'); // Goldenice tracking flag
+            params.append('_deeplink', 'true');
+            
+            if (deepPath) {
+                params.append('_path', encodeURIComponent(dePath));
+            }
+
+            // Construct based on type
+            switch(linkType) {
+                case 'universal':
+                    url = `https://go.goldenice.com/${btoa(baseUrl).replace(/[^a-zA-Z0-9]/g, '').substring(0, 8)}?${params.toString()}&fallback=${encodeURIComponent(baseUrl)}`;
+                    break;
+                case 'app':
+                    // Extract path from URL
+                    const pathMatch = baseUrl.match(/goldenice\.com\/(.+)/);
+                    const path = deepPath || (pathMatch ? pathMatch[1] : 'home');
+                    url = `goldenice://${path}?${params.toString()}`;
+                    break;
+                case 'web':
+                    url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${params.toString()}`;
+                    break;
+                case 'qr':
+                    url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}${params.toString()}`;
+                    break;
+                default:
+                    url = baseUrl;
+            }
+
+            // Simulate shortening
+            if (shorten && linkType !== 'app') {
+                const shortCode = Math.random().toString(36).substring(2, 8);
+                url = `https://gice.link/${shortCode}?r=${encodeURIComponent(url)}`;
+            }
+
+            // Display
+            document.getElementById('outputArea').style.display = 'block';
+            document.getElementById('linkOutput').textContent = url;
+            document.getElementById('copyBtn').textContent = 'Copy';
+            document.getElementById('copyBtn').classList.remove('copied');
+
+            // Generate QR if requested
+            const qrContainer = document.getElementById('qrContainer');
+            const qrcodeDiv = document.getElementById('qrcode');
+            
+            if (generateQR || linkType === 'qr') {
+                qrContainer.style.display = 'flex';
+                qrcodeDiv.innerHTML = '';
+                currentQR = new QRCode(qrcodeDiv, {
+                    text: url,
+                    width: 180,
+                    height: 180,
+                    colorDark: '#1C1C1E',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                qrContainer.style.display = 'none';
+            }
+
+            // Save to history
+            saveToHistory(url, linkType, utmSource);
+            updateStats();
+            renderHistory();
+        }
+
+        // Copy to clipboard
+        function copyLink() {
+            const linkText = document.getElementById('linkOutput').textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Download QR
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = `goldenice-qr-${Date.now()}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            }
+        }
+
+        // Save to local history
+        function saveToHistory(url, type, source) {
+            const entry = {
+                url: url,
+                type: type,
+                source: source,
+                preset: currentPreset,
+                timestamp: new Date().toISOString()
+            };
+            generatedLinks.unshift(entry);
+            if (generatedLinks.length > 20) generatedLinks.pop();
+            localStorage.setItem('goldenice_links', JSON.stringify(generatedLinks));
+        }
+
+        // Render history
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            
+            if (generatedLinks.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--gray-400); padding: 2rem; font-size: 0.875rem;">
+                        No links generated yet
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = generatedLinks.map(link => {
+                const date = new Date(link.timestamp);
+                const timeStr = date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const dateStr = date.toLocaleDateString();
+                
+                let badgeClass = 'badge-product';
+                let badgeText = link.preset || 'link';
+                
+                if (link.preset === 'collection') badgeClass = 'badge-collection';
+                if (link.preset === 'campaign') badgeClass = 'badge-campaign';
+                if (link.preset === 'affiliate') badgeClass = 'badge-affiliate';
+
+                return `
+                    <div class="history-item" onclick="restoreLink('${encodeURIComponent(link.url)}')">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span class="badge ${badgeClass}">${badgeText}</span>
+                            <span style="font-size: 0.75rem; color: var(--gray-400);">${timeStr}</span>
+                        </div>
+                        <div class="history-url">${link.url}</div>
+                        <div class="history-meta">
+                            <span>Source: ${link.source}</span>
+                            <span>Type: ${link.type}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Restore link from history
+        function restoreLink(encodedUrl) {
+            const url = decodeURIComponent(encodedUrl);
+            document.getElementById('linkOutput').textContent = url;
+            document.getElementById('outputArea').style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('stat-total').textContent = generatedLinks.length;
+            
+            const today = new Date().toDateString();
+            const todayCount = generatedLinks.filter(l => new Date(l.timestamp).toDateString() === today).length;
+            document.getElementById('stat-today').textContent = todayCount;
+            
+            // Simulated click count based on links created
+            document.getElementById('stat-clicks').textContent = generatedLinks.length * 42;
+        }
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                generateLink();
+            }
+        });
+    </script>
+</body>
+</html>

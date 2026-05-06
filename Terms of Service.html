@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | Goldenice International</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --dark: #1a1a1a;
+            --text: #333333;
+            --bg: #f9f9f9;
+            --white: #ffffff;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #2c2c2c 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        header h1 span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        header p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--gold);
+        }
+
+        .sidebar h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--gold-light);
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: var(--gold-light);
+            color: var(--dark);
+            border-left-color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .last-updated {
+            display: inline-block;
+            background: var(--gold-light);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .content h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        .content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .content ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .content li {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box strong {
+            color: var(--dark);
+        }
+
+        /* Interactive Footer Action */
+        .action-footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+            text-align: center;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, var(--gold) 0%, #B8860B 100%);
+            color: var(--white);
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-accept:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-accept:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><span>GOLDENICE</span> INTERNATIONAL</h1>
+        <p>Terms of Service Agreement</p>
+    </header>
+
+    <div class="container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#introduction" class="nav-link">1. Introduction</a></li>
+                <li><a href="#eligibility" class="nav-link">2. Eligibility</a></li>
+                <li><a href="#account" class="nav-link">3. Account Registration</a></li>
+                <li><a href="#orders" class="nav-link">4. Orders & Payments</a></li>
+                <li><a href="#shipping" class="nav-link">5. Shipping & Delivery</a></li>
+                <li><a href="#returns" class="nav-link">6. Returns & Refunds</a></li>
+                <li><a href="#property" class="nav-link">7. Intellectual Property</a></li>
+                <li><a href="#conduct" class="nav-link">8. User Conduct</a></li>
+                <li><a href="#liability" class="nav-link">9. Limitation of Liability</a></li>
+                <li><a href="#privacy" class="nav-link">10. Privacy Policy</a></li>
+                <li><a href="#changes" class="nav-link">11. Changes to Terms</a></li>
+                <li><a href="#contact" class="nav-link">12. Contact Information</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="last-updated">Last Updated: May 06, 2026</div>
+
+            <section id="introduction">
+                <h2>1. Introduction</h2>
+                <p>Welcome to Goldenice International. These Terms of Service ("Terms") govern your access to and use of the Goldenice International website, mobile applications, and services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms.</p>
+                <p>Please read these Terms carefully before using our Services. If you do not agree to these Terms, you may not access or use the Services.</p>
+            </section>
+
+            <section id="eligibility">
+                <h2>2. Eligibility</h2>
+                <p>By using our Services, you represent and warrant that:</p>
+                <ul>
+                    <li>You are at least 18 years of age or the age of legal majority in your jurisdiction.</li>
+                    <li>You have the legal capacity to enter into a binding contract.</li>
+                    <li>You are not barred from using the Services under applicable laws.</li>
+                    <li>The information you provide to us is accurate, complete, and current at all times.</li>
+                </ul>
+            </section>
+
+            <section id="account">
+                <h2>3. Account Registration</h2>
+                <p>To access certain features of our Services, you may be required to register for an account. You agree to:</p>
+                <ul>
+                    <li>Maintain the confidentiality of your account password.</li>
+                    <li>Notify us immediately of any unauthorized access to your account.</li>
+                    <li>Accept responsibility for all activities that occur under your account.</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Security Tip:</strong> Goldenice International will never ask for your password via email. Always ensure you are on our official domain before entering login credentials.
+                </div>
+            </section>
+
+            <section id="orders">
+                <h2>4. Orders & Payments</h2>
+                <p>All orders placed through our Services are subject to acceptance and availability. We reserve the right to refuse or cancel any order for reasons including but not limited to product availability, errors in product or pricing information, or suspected fraudulent activity.</p>
+                <p>Prices for products are subject to change without notice. We shall not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Service.</p>
+                <p>Payment must be received prior to the acceptance of an order. We accept various forms of payment as indicated on our checkout page.</p>
+            </section>
+
+            <section id="shipping">
+                <h2>5. Shipping & Delivery</h2>
+                <p>Goldenice International ships to addresses within our specified delivery zones. Delivery times are estimates and commence from the date of shipping, not the date of order. We are not responsible for delays caused by customs, weather, or carrier issues.</p>
+                <p>Risk of loss and title for items purchased pass to you upon delivery of the items to the carrier.</p>
+            </section>
+
+            <section id="returns">
+                <h2>6. Returns & Refunds</h2>
+                <p>We want you to be completely satisfied with your purchase. If you are not satisfied, you may return most items within 30 days of delivery for a full refund, subject to the following conditions:</p>
+                <ul>
+                    <li>Items must be unused, unworn, and in original packaging.</li>
+                    <li>Proof of purchase is required.</li>
+                    <li>Customized or personalized items may not be eligible for return.</li>
+                </ul>
+                <p>Refunds will be processed to the original method of payment within 7-14 business days of receiving the returned item.</p>
+            </section>
+
+            <section id="property">
+                <h2>7. Intellectual Property</h2>
+                <p>All content included on the Goldenice International site, such as text, graphics, logos, button icons, images, audio clips, digital downloads, data compilations, and software, is the property of Goldenice International or its content suppliers and protected by international copyright laws.</p>
+                <p>The compilation of all content on this site is the exclusive property of Goldenice International and protected by international copyright laws.</p>
+            </section>
+
+            <section id="conduct">
+                <h2>8. User Conduct</h2>
+                <p>You agree not to use the Services for any unlawful purpose or in any way that interrupts, damages, or impairs the service. Prohibited activities include, but are not limited to:</p>
+                <ul>
+                    <li>Uploading or transmitting viruses or malicious code.</li>
+                    <li>Attempting to gain unauthorized access to our systems.</li>
+                    <li>Using automated means to access or scrape the Services.</li>
+                    <li>Harassing, abusing, or harming another person.</li>
+                </ul>
+            </section>
+
+            <section id="liability">
+                <h2>9. Limitation of Liability</h2>
+                <p>To the fullest extent permitted by law, Goldenice International shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Services.</p>
+            </section>
+
+            <section id="privacy">
+                <h2>10. Privacy Policy</h2>
+                <p>Your privacy is important to us. Our Privacy Policy, which is incorporated into these Terms by reference, explains how we collect, use, and protect your personal information. By using our Services, you consent to the collection and use of information as set forth in the Privacy Policy.</p>
+            </section>
+
+            <section id="changes">
+                <h2>11. Changes to Terms</h2>
+                <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+                <p>By continuing to access or use our Services after any revisions become effective, you agree to be bound by the revised terms.</p>
+            </section>
+
+            <section id="contact">
+                <h2>12. Contact Information</h2>
+                <p>If you have any questions about these Terms, please contact us:</p>
+                <ul>
+                    <li><strong>Email:</strong><a href="goldeniceinternational12@gmail.com">legal@goldenice.com</a> </li>
+                    <li><strong>Address:</strong> Goldenice International HQ, Port-Harcourt, Rivers State, Nigeria</li>
+                    <li><strong>Phone:</strong> 07040856276</li>
+                </ul>
+            </section>
+
+            <!-- Interactive Acceptance Section -->
+            <div class="action-footer">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="agreeCheckbox">
+                    <label for="agreeCheckbox">I have read, understood, and agree to the Terms of Service.</label>
+                </div>
+                <button class="btn-accept" id="acceptBtn" disabled>
+                 <a href="./Privacy Policy.html">Accept & Continue</a>   </button>
+                <div class="success-message" id="successMsg">
+                    ✓ Thank you! You have successfully accepted the Terms of Service.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Interactive Elements
+        const checkbox = document.getElementById('agreeCheckbox');
+        const acceptBtn = document.getElementById('acceptBtn');
+        const successMsg = document.getElementById('successMsg');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Enable/Disable Accept Button based on Checkbox
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                acceptBtn.disabled = false;
+                acceptBtn.textContent = "Accept & Continue";
+            } else {
+                acceptBtn.disabled = true;
+                successMsg.style.display = 'none';
+            }
+        });
+
+        // Handle Accept Button Click
+        acceptBtn.addEventListener('click', function() {
+            if (checkbox.checked) {
+                // Simulate API call or form submission
+                this.textContent = "Processing...";
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.textContent = "Accepted";
+                    successMsg.style.display = 'block';
+                    // In a real app, you would redirect the user here
+                    // window.location.href = '/dashboard';
+                }, 1500);
+            }
+        });
+
+        // Active Navigation Highlighting on Scroll
+        const sections = document.querySelectorAll('section[id]');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add smooth scrolling for older browsers (fallback)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

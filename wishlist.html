@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --dark: #0F0F0F;
+            --dark-secondary: #1A1A1A;
+            --dark-tertiary: #252525;
+            --text: #E5E5E5;
+            --text-muted: #888888;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 50%, #0F0F0F 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .wishlist-count i {
+            color: var(--danger);
+        }
+
+        .wishlist-count span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Controls Bar */
+        .controls {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .add-all-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+            border: none;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .add-all-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .clear-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .clear-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Wishlist Grid */
+        .wishlist-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .wishlist-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wishlist-card.removing {
+            animation: fadeOut 0.4s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(0.9); }
+        }
+
+        .wishlist-card:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-image {
+            position: relative;
+            height: 360px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .wishlist-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.9);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .remove-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: var(--danger);
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .stock-badge.in-stock {
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
+        }
+
+        .stock-badge.low-stock {
+            background: rgba(234, 179, 8, 0.9);
+            color: var(--dark);
+        }
+
+        .stock-badge.out-stock {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+        }
+
+        .quick-view-btn {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            padding: 0.7rem 1.8rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 50px;
+            opacity: 0;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .wishlist-card:hover .quick-view-btn {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .quick-view-btn:hover {
+            background: var(--gold);
+        }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .card-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .price-current {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .price-original {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-cart {
+            flex: 1;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+            border: none;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cart:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-cart:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-cart.added {
+            background: var(--success);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 6rem 2rem;
+            display: none;
+        }
+
+        .empty-state.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: var(--glass);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .btn-shop {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--dark-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .modal-image {
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px 0 0 24px;
+        }
+
+        .modal-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-details .category {
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .modal-details .price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-details .price .original {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 1rem;
+            font-weight: 400;
+        }
+
+        .modal-details p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-actions .btn-cart {
+            flex: 1;
+        }
+
+        .modal-actions .btn-remove {
+            padding: 0.9rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .modal-actions .btn-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .toast {
+            background: var(--dark-secondary);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon {
+            background: var(--success);
+            color: white;
+        }
+
+        .toast.error .toast-icon {
+            background: var(--danger);
+            color: white;
+        }
+
+        .toast.info .toast-icon {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        .toast-msg {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            
+            .hero { padding: 4rem 1.5rem 2rem; }
+            
+            .controls {
+                justify-content: center;
+            }
+            
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-image {
+                min-height: 300px;
+            }
+            
+            .modal-image img {
+                border-radius: 24px 24px 0 0;
+            }
+            
+            .modal-details {
+                padding: 2rem;
+            }
+            
+            .card-image { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Goldenice <span>International</span></a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./newarrivals.html">New Arrivals</a></li>
+                
+                <li><a href="#" class="active">Wishlist</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="icon-btn"><i class="fas fa-search"></i></button>
+                <a href="" class="icon-btn" style="color: var(--danger);">
+                    <i class="fas fa-heart"></i>
+                </a>
+                <button class="icon-btn" id="cartBtn">
+                    <a href="./bag.html">
+                      <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>My Wishlist</h1>
+        <p>Your curated collection of coveted pieces</p>
+        <div class="wishlist-count">
+            <i class="fas fa-heart"></i>
+            <span id="wishlistCounter">0 items</span> saved for later
+        </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls" id="controlsBar">
+        <button class="add-all-btn" id="addAllBtn" onclick="addAllToCart()">
+            <i class="fas fa-shopping-bag"></i> Add All to Cart
+        </button>
+        <button class="clear-btn" onclick="clearWishlist()">
+            <i class="fas fa-trash-alt"></i> Clear Wishlist
+        </button>
+    </section>
+
+    <!-- Wishlist Content -->
+    <section class="wishlist-container">
+        <div class="wishlist-grid" id="wishlistGrid"></div>
+        
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+                <i class="far fa-heart"></i>
+            </div>
+            <h2>Your Wishlist is Empty</h2>
+            <p>Explore our latest collections and save your favorite pieces for later. Your wishlist awaits its first treasure.</p>
+            <a href="./index.html" class="btn-shop">
+                <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <div class="category" id="modalCategory"></div>
+                    <h2 id="modalTitle"></h2>
+                    <div class="price">
+                        <span id="modalPrice"></span>
+                        <span class="original" id="modalOriginal"></span>
+                    </div>
+                    <p id="modalDesc"></p>
+                    <div class="modal-actions">
+                        <button class="btn-cart" id="modalAddBtn">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                        <button class="btn-remove" id="modalRemoveBtn">
+                            <i class="fas fa-trash-alt"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Wishlist Data
+        let wishlistItems = [
+            {
+                id: 1,
+                name: "Imperial Wool Overcoat",
+                category: "Men",
+                price: 485,
+                originalPrice: 650,
+                image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop",
+                stock: "in-stock",
+                description: "Handcrafted from premium Italian wool with a tailored silhouette. Features genuine horn buttons and a satin-lined interior."
+            },
+            {
+                id: 2,
+                name: "Velvet Evening Gown",
+                category: "Women",
+                price: 720,
+                originalPrice: 950,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop",
+                stock: "in-stock",
+                description: "A statement piece in deep emerald velvet. The draped neckline and flowing skirt create an unforgettable silhouette."
+            },
+            {
+                id: 3,
+                name: "Heritage Leather Briefcase",
+                category: "Men",
+                price: 395,
+                originalPrice: 520,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=800&fit=crop",
+                stock: "low-stock",
+                description: "Full-grain vegetable-tanned leather with brass hardware. Designed to age beautifully and last a lifetime."
+            },
+            {
+                id: 4,
+                name: "Silk Midi Dress",
+                category: "Women",
+                price: 380,
+                originalPrice: 520,
+                image: "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=600&h=800&fit=crop",
+                stock: "in-stock",
+                description: "Effortless elegance in pure mulberry silk. The bias cut flatters every figure while the subtle sheen catches the light."
+            },
+            {
+                id: 5,
+                name: "Cashmere Turtleneck",
+                category: "Men",
+                price: 295,
+                originalPrice: 395,
+                image: "https://images.unsplash.com/photo-1617122836839-17e04c5e8e12?w=600&h=800&fit=crop",
+                stock: "out-stock",
+                description: "Luxurious Mongolian cashmere in a modern slim fit. Incredibly soft with natural temperature regulation."
+            },
+            {
+                id: 6,
+                name: "Mini Explorer Jacket",
+                category: "Kids",
+                price: 145,
+                originalPrice: 195,
+                image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&h=800&fit=crop",
+                stock: "in-stock",
+                description: "Adventure-ready jacket with water-resistant finish. Designed for comfort and durability with reflective safety details."
+            }
+        ];
+
+        let cartCount = 0;
+        let currentModalId = null;
+
+        const grid = document.getElementById('wishlistGrid');
+        const emptyState = document.getElementById('emptyState');
+        const controlsBar = document.getElementById('controlsBar');
+        const wishlistCounter = document.getElementById('wishlistCounter');
+        const cartCountEl = document.getElementById('cartCount');
+        const addAllBtn = document.getElementById('addAllBtn');
+
+        // Stock Labels
+        const stockLabels = {
+            'in-stock': { text: 'In Stock', class: 'in-stock' },
+            'low-stock': { text: 'Low Stock', class: 'low-stock' },
+            'out-stock': { text: 'Out of Stock', class: 'out-stock' }
+        };
+
+        function renderWishlist() {
+            if (wishlistItems.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.add('active');
+                controlsBar.style.display = 'none';
+                wishlistCounter.textContent = '0 items';
+                return;
+            }
+
+            emptyState.classList.remove('active');
+            controlsBar.style.display = 'flex';
+            wishlistCounter.textContent = `${wishlistItems.length} item${wishlistItems.length !== 1 ? 's' : ''}`;
+
+            const inStockCount = wishlistItems.filter(i => i.stock !== 'out-stock').length;
+            addAllBtn.disabled = inStockCount === 0;
+
+            grid.innerHTML = wishlistItems.map(item => {
+                const stock = stockLabels[item.stock];
+                const disabled = item.stock === 'out-stock' ? 'disabled' : '';
+                
+                return `
+                    <article class="wishlist-card" data-id="${item.id}">
+                        <div class="card-image">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy">
+                            <span class="stock-badge ${stock.class}">${stock.text}</span>
+                            <button class="remove-btn" onclick="removeItem(${item.id})" title="Remove from Wishlist">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="quick-view-btn" onclick="openModal(${item.id})">Quick View</button>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-category">${item.category}</div>
+                            <h3 class="card-name">${item.name}</h3>
+                            <div class="card-price">
+                                <span class="price-current">$${item.price}</span>
+                                <span class="price-original">$${item.originalPrice}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn-cart" onclick="addToCart(${item.id})" ${disabled}>
+                                    <i class="fas fa-shopping-bag"></i> ${item.stock === 'out-stock' ? 'Unavailable' : 'Add to Cart'}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function removeItem(id) {
+            const card = document.querySelector(`[data-id="${id}"]`);
+            if (card) {
+                card.classList.add('removing');
+                setTimeout(() => {
+                    wishlistItems = wishlistItems.filter(item => item.id !== id);
+                    renderWishlist();
+                    showToast('Removed from Wishlist', 'Item has been removed from your saved list.', 'error');
+                }, 400);
+            }
+        }
+
+        function addToCart(id) {
+            const item = wishlistItems.find(i => i.id === id);
+            if (!item || item.stock === 'out-stock') return;
+
+            cartCount++;
+            cartCountEl.textContent = cartCount;
+            
+            // Animate cart
+            cartCountEl.style.transform = 'scale(1.4)';
+            setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+
+            // Button feedback
+            const btn = event.target.closest('.btn-cart');
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-check"></i> Added';
+                btn.classList.add('added');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
+                    btn.classList.remove('added');
+                }, 2000);
+            }
+
+            showToast('Added to Cart', `${item.name} has been added to your shopping bag.`, 'success');
+        }
+
+        function addAllToCart() {
+            const available = wishlistItems.filter(i => i.stock !== 'out-stock');
+            if (available.length === 0) return;
+
+            cartCount += available.length;
+            cartCountEl.textContent = cartCount;
+            
+            cartCountEl.style.transform = 'scale(1.4)';
+            setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+
+            showToast('Added All to Cart', `${available.length} items moved to your shopping bag.`, 'success');
+        }
+
+        function clearWishlist() {
+            if (!confirm('Are you sure you want to clear your entire wishlist?')) return;
+            
+            const cards = document.querySelectorAll('.wishlist-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => card.classList.add('removing'), index * 100);
+            });
+
+            setTimeout(() => {
+                wishlistItems = [];
+                renderWishlist();
+                showToast('Wishlist Cleared', 'All items have been removed.', 'error');
+            }, cards.length * 100 + 400);
+        }
+
+        // Modal
+        function openModal(id) {
+            const item = wishlistItems.find(i => i.id === id);
+            if (!item) return;
+            
+            currentModalId = id;
+            document.getElementById('modalImg').src = item.image;
+            document.getElementById('modalCategory').textContent = item.category;
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalPrice').textContent = `$${item.price}`;
+            document.getElementById('modalOriginal').textContent = `$${item.originalPrice}`;
+            document.getElementById('modalDesc').textContent = item.description;
+
+            const addBtn = document.getElementById('modalAddBtn');
+            if (item.stock === 'out-stock') {
+                addBtn.disabled = true;
+                addBtn.innerHTML = '<i class="fas fa-times"></i> Out of Stock';
+            } else {
+                addBtn.disabled = false;
+                addBtn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
+                addBtn.onclick = () => {
+                    addToCart(id);
+                    closeModal();
+                };
+            }
+
+            document.getElementById('modalRemoveBtn').onclick = () => {
+                removeItem(id);
+                closeModal();
+            };
+
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentModalId = null;
+        }
+
+        // Toast System
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check',
+                error: 'fa-trash-alt',
+                info: 'fa-info'
+            };
+
+            toast.innerHTML = `
+                <div class="toast-icon"><i class="fas ${icons[type]}"></i></div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-msg">${message}</div>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            
+            // Trigger animation
+            requestAnimationFrame(() => toast.classList.add('show'));
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        // Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize
+        renderWishlist();
+    </script>
+</body>
+</html>

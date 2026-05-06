@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenice International | Our Commitment to Sustainability</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A962;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A68B3C;
+            --forest: #2D5A3D;
+            --forest-light: #4A7C59;
+            --earth: #8B7355;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --gray: #2A2A2A;
+            --light-gray: #888;
+            --white: #F5F5F5;
+            --cream: #FAF8F3;
+            --sage: #E8F0E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            background: var(--forest);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(45,90,61,0.9);
+            border: 1px solid var(--forest-light);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            line-height: 1.1;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Impact Dashboard */
+        .impact-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+        }
+
+        .impact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .impact-card {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .impact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--forest);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .impact-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--black);
+        }
+
+        .impact-card p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-metric {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .impact-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        .impact-unit {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--forest), var(--forest-light));
+            border-radius: 3px;
+            transition: width 2s ease-out;
+            width: 0;
+        }
+
+        /* Material Explorer */
+        .materials-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black) 100%);
+            color: var(--white);
+        }
+
+        .materials-section .section-header h2 {
+            color: var(--white);
+        }
+
+        .materials-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .materials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .material-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .material-tab {
+            padding: 12px 28px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .material-tab:hover, .material-tab.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .material-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .material-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .material-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s;
+        }
+
+        .material-info h3 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .material-info p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .material-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .material-stat {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .material-stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .material-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .material-benefits {
+            list-style: none;
+        }
+
+        .material-benefits li {
+            padding: 0.8rem 0;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .material-benefits li::before {
+            content: '✓';
+            color: var(--forest-light);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Carbon Calculator */
+        .calculator-section {
+            padding: 6rem 5%;
+            background: var(--sage);
+        }
+
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .calculator-inputs h3 {
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: var(--white);
+        }
+
+        .input-group select:focus, .input-group input:focus {
+            outline: none;
+            border-color: var(--forest);
+        }
+
+        .calculator-result {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-result::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .result-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .result-comparison {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .result-comparison strong {
+            color: var(--gold-light);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .calculate-btn:hover {
+            background: var(--forest);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(45,90,61,0.3);
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--forest), var(--gold));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 400px;
+            margin-right: 3rem;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 0;
+            margin-left: 3rem;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--gold-light);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--forest);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--black);
+        }
+
+        .timeline-desc {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .timeline-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .status-completed {
+            background: rgba(45,90,61,0.1);
+            color: var(--forest);
+        }
+
+        .status-progress {
+            background: rgba(201,169,98,0.1);
+            color: var(--gold-dark);
+        }
+
+        .status-future {
+            background: rgba(136,136,136,0.1);
+            color: var(--light-gray);
+        }
+
+        /* Pledge Section */
+        .pledge-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--forest) 0%, #1a3a2a 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .pledge-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pledge-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .pledge-section p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .pledge-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .pledge-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .pledge-form input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .pledge-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .pledge-btn {
+            padding: 15px 35px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .pledge-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,169,98,0.3);
+        }
+
+        /* Certifications */
+        .certifications-section {
+            padding: 4rem 5%;
+            background: var(--cream);
+        }
+
+        .cert-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .cert-item {
+            text-align: center;
+            opacity: 0.7;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .cert-item:hover {
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        .cert-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .cert-name {
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .cert-detail {
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            margin-top: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--forest);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-stats { gap: 2rem; }
+            .material-display { grid-template-columns: 1fr; }
+            .material-visual { height: 300px; }
+            .calculator-grid { grid-template-columns: 1fr; }
+            .timeline-line { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+            .timeline-content, .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 0;
+                margin-right: 0;
+                max-width: 100%;
+            }
+            .timeline-dot { left: 20px; }
+            .pledge-form { flex-direction: column; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">🌿 Committed to Net Zero by 2030 — Trace Every Garment's Journey</div>
+        <nav>
+            <a href="#" class="brand">Goldenice <span>International</span></a>
+            <ul class="nav-links">
+                <li><a href="#">Collections</a></li>
+                <li><a href="#">Our Craft</a></li>
+                <li><a href="#" class="active">Sustainability</a></li>
+                <li><a href="#">Journal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Sustainability at Goldenice</div>
+            <h1>Fashion That Respects the Future</h1>
+            <p>We believe true luxury is sustainable. Every Goldenice garment is designed with circularity in mind — from regenerative fiber sourcing to carbon-neutral shipping, we are redefining what it means to dress well.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number" id="statWater">0</div>
+                    <div class="hero-stat-label">Liters Water Saved</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number" id="statCarbon">0</div>
+                    <div class="hero-stat-label">Tons CO₂ Offset</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number" id="statWaste">0</div>
+                    <div class="hero-stat-label">% Zero Waste Goal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Dashboard -->
+    <section class="impact-section">
+        <div class="section-header">
+            <h2>Our Impact in Numbers</h2>
+            <p>Transparency is the foundation of trust. Here is how our commitments translate into measurable environmental and social progress.</p>
+        </div>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-icon">💧</div>
+                <h3>Water Stewardship</h3>
+                <p>Our closed-loop dyeing processes and organic cotton sourcing have eliminated harmful wastewater from 85% of our production lines.</p>
+                <div class="impact-metric">
+                    <span class="impact-number">2.4M</span>
+                    <span class="impact-unit">liters saved annually</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="85%"></div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">🌱</div>
+                <h3>Regenerative Agriculture</h3>
+                <p>Partnering with farms practicing regenerative wool and cotton cultivation to restore soil health and biodiversity.</p>
+                <div class="impact-metric">
+                    <span class="impact-number">12,000</span>
+                    <span class="impact-unit">hectares under regenerative management</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="62%"></div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">♻️</div>
+                <h3>Circular Design</h3>
+                <p>Every garment is designed for disassembly. Our take-back program ensures materials live multiple lives.</p>
+                <div class="impact-metric">
+                    <span class="impact-number">94%</span>
+                    <span class="impact-unit">of materials recyclable or biodegradable</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="94%"></div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">⚡</div>
+                <h3>Renewable Energy</h3>
+                <p>Our manufacturing facilities run on 100% renewable energy, with solar arrays powering our flagship atelier.</p>
+                <div class="impact-metric">
+                    <span class="impact-number">100%</span>
+                    <span class="impact-unit">renewable energy in operations</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" data-width="100%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Explorer -->
+    <section class="materials-section">
+        <div class="section-header">
+            <h2>Material Innovation</h2>
+            <p>We scrutinize every fiber. Explore the sustainable materials that define our collections.</p>
+        </div>
+        <div class="materials-container">
+            <div class="material-tabs">
+                <button class="material-tab active" onclick="showMaterial('organic-cotton')">Organic Cotton</button>
+                <button class="material-tab" onclick="showMaterial('merino-wool')">Merino Wool</button>
+                <button class="material-tab" onclick="showMaterial('recycled-poly')">Recycled Polyester</button>
+                <button class="material-tab" onclick="showMaterial('tencel')">TENCEL™ Lyocell</button>
+                <button class="material-tab" onclick="showMaterial('peace-silk')">Peace Silk</button>
+            </div>
+            <div class="material-display" id="materialDisplay">
+                <div class="material-visual">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&h=1000&fit=crop" alt="Organic Cotton" id="materialImage">
+                </div>
+                <div class="material-info" id="materialInfo">
+                    <h3>Organic Cotton</h3>
+                    <p>Grown without synthetic pesticides or fertilizers, our organic cotton is sourced from farms practicing crop rotation and natural pest management. The result is a fiber that is softer, stronger, and kinder to the soil and the farmers who cultivate it.</p>
+                    <div class="material-stats">
+                        <div class="material-stat">
+                            <div class="material-stat-value">91%</div>
+                            <div class="material-stat-label">Less Water Used</div>
+                        </div>
+                        <div class="material-stat">
+                            <div class="material-stat-value">0</div>
+                            <div class="material-stat-label">Synthetic Chemicals</div>
+                        </div>
+                        <div class="material-stat">
+                            <div class="material-stat-value">GOTS</div>
+                            <div class="material-stat-label">Certified</div>
+                        </div>
+                        <div class="material-stat">
+                            <div class="material-stat-value">100%</div>
+                            <div class="material-stat-label">Traceable Origin</div>
+                        </div>
+                    </div>
+                    <ul class="material-benefits">
+                        <li>Hypoallergenic and breathable</li>
+                        <li>Supports biodiversity in farming regions</li>
+                        <li>Fair Trade premiums paid to cooperatives</li>
+                        <li>Biodegradable at end of life</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Calculator -->
+    <section class="calculator-section">
+        <div class="section-header">
+            <h2>Carbon Footprint Calculator</h2>
+            <p>Understand the environmental cost of your wardrobe choices and see how Goldenice compares.</p>
+        </div>
+        <div class="calculator-container">
+            <div class="calculator-grid">
+                <div class="calculator-inputs">
+                    <h3>Your Garment Profile</h3>
+                    <div class="input-group">
+                        <label>Garment Type</label>
+                        <select id="calcType">
+                            <option value="suit">Evening Suit / Tuxedo</option>
+                            <option value="shirt">Dress Shirt</option>
+                            <option value="shoes">Formal Shoes</option>
+                            <option value="accessory">Accessory (Tie/Cufflinks)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Material</label>
+                        <select id="calcMaterial">
+                            <option value="conventional">Conventional (Virgin Polyester/Cotton)</option>
+                            <option value="organic">Organic / Recycled Materials</option>
+                            <option value="goldenice">Goldenice Sustainable Blend</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Estimated Wears Per Year</label>
+                        <input type="number" id="calcWears" value="12" min="1" max="365">
+                    </div>
+                    <div class="input-group">
+                        <label>Planned Lifespan (Years)</label>
+                        <input type="number" id="calcYears" value="5" min="1" max="20">
+                    </div>
+                    <button class="calculate-btn" onclick="calculateFootprint()">Calculate Impact</button>
+                </div>
+                <div class="calculator-result">
+                    <div class="result-label">Estimated Carbon Footprint</div>
+                    <div class="result-value" id="resultValue">0.0</div>
+                    <div class="result-comparison" id="resultComparison">
+                        kg CO₂e per wear<br>
+                        <strong>Switch to Goldenice materials</strong> to reduce this by up to <strong>73%</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="section-header">
+            <h2>Our Journey to 2030</h2>
+            <p>A roadmap of commitments, achievements, and the ambitious goals that drive us forward.</p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2018</div>
+                    <div class="timeline-title">Sustainability Foundation</div>
+                    <div class="timeline-desc">Launched our first fully traceable supply chain, mapping every tier from farm to finished garment using blockchain verification.</div>
+                    <span class="timeline-status status-completed">Completed</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-title">100% Renewable Energy</div>
+                    <div class="timeline-desc">All manufacturing and corporate facilities transitioned to renewable energy sources. Achieved carbon neutrality in Scope 1 & 2 emissions.</div>
+                    <span class="timeline-status status-completed">Completed</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-title">Circular Collection Launch</div>
+                    <div class="timeline-desc">Introduced our first fully circular evening wear line — designed for disassembly, with take-back program and fiber-to-fiber recycling partnerships established.</div>
+                    <span class="timeline-status status-completed">Completed</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-title">Regenerative Sourcing Milestone</div>
+                    <div class="timeline-desc">Target: 50% of all natural fibers sourced from regenerative agriculture systems. Currently at 42% and accelerating partnerships with regenerative wool and cotton farms.</div>
+                    <span class="timeline-status status-progress">In Progress</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-title">Zero Waste Operations</div>
+                    <div class="timeline-desc">Eliminate all operational waste to landfill across design, production, and retail. Implementing closed-loop water systems and industrial composting for textile offcuts.</div>
+                    <span class="timeline-status status-future">Committed</span>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-title">Net Positive Impact</div>
+                    <div class="timeline-desc">Beyond net-zero: every Goldenice garment will sequester more carbon than it emits, restore more water than it uses, and improve livelihoods across our entire value chain.</div>
+                    <span class="timeline-status status-future">Vision</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="certifications-section">
+        <div class="section-header">
+            <h2>Our Certifications & Partnerships</h2>
+            <p>Third-party validation ensures our claims meet the highest standards.</p>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-item">
+                <div class="cert-icon">🌍</div>
+                <div class="cert-name">B Corp Certified</div>
+                <div class="cert-detail">Since 2021</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">🌿</div>
+                <div class="cert-name">GOTS Organic</div>
+                <div class="cert-detail">Textile Standard</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">♻️</div>
+                <div class="cert-name">Cradle to Cradle</div>
+                <div class="cert-detail">Gold Certified</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">🤝</div>
+                <div class="cert-name">Fair Trade USA</div>
+                <div class="cert-detail">Partner Factory</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">🐑</div>
+                <div class="cert-name">Responsible Wool</div>
+                <div class="cert-detail">Standard Certified</div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">💧</div>
+                <div class="cert-name">Bluesign®</div>
+                <div class="cert-detail">System Partner</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pledge -->
+    <section class="pledge-section">
+        <div class="pledge-content">
+            <h2>Join the Movement</h2>
+            <p>Subscribe to our sustainability journal. Receive quarterly impact reports, care guides to extend garment life, and early access to our circular collection drops.</p>
+            <form class="pledge-form" onsubmit="handlePledge(event)">
+                <input type="email" placeholder="Enter your email address" required id="pledgeEmail">
+                <button type="submit" class="pledge-btn">Take the Pledge</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Goldenice International</h4>
+                <p>Crafting exceptional evening wear with an unwavering commitment to planetary stewardship since 1998.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Sustainability</h4>
+                <p><a href="#">Impact Report 2025</a></p>
+                <p><a href="#">Supply Chain Map</a></p>
+                <p><a href="#">Circular Program</a></p>
+                <p><a href="#">Carbon Disclosure</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Care</h4>
+                <p><a href="#">Care & Repair</a></p>
+                <p><a href="#">Take-Back Program</a></p>
+                <p><a href="#">Size Guide</a></p>
+                <p><a href="#">Contact Us</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Visit Us</h4>
+                <p>128 Avenue of the Americas<br>New York, NY 10020</p>
+                <p>+1 (212) 555-0147</p>
+                <p>sustainability@goldenice.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved. | Sustainability Report | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <span id="toastMessage">Thank you for joining!</span>
+    </div>
+
+    <script>
+        // Material Data
+        const materials = {
+            'organic-cotton': {
+                image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&h=1000&fit=crop',
+                title: 'Organic Cotton',
+                desc: 'Grown without synthetic pesticides or fertilizers, our organic cotton is sourced from farms practicing crop rotation and natural pest management. The result is a fiber that is softer, stronger, and kinder to the soil and the farmers who cultivate it.',
+                stats: [
+                    { value: '91%', label: 'Less Water Used' },
+                    { value: '0', label: 'Synthetic Chemicals' },
+                    { value: 'GOTS', label: 'Certified' },
+                    { value: '100%', label: 'Traceable Origin' }
+                ],
+                benefits: [
+                    'Hypoallergenic and breathable',
+                    'Supports biodiversity in farming regions',
+                    'Fair Trade premiums paid to cooperatives',
+                    'Biodegradable at end of life'
+                ]
+            },
+            'merino-wool': {
+                image: 'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=800&h=1000&fit=crop',
+                title: 'Merino Wool',
+                desc: 'Our merino wool is sourced from farms practicing regenerative grazing in New Zealand and Patagonia. These sheep roam freely on pastures managed to sequester carbon and improve soil health, producing a fiber that is naturally temperature-regulating and odor-resistant.',
+                stats: [
+                    { value: '100%', label: 'Mulesing-Free' },
+                    { value: 'RWS', label: 'Certified' },
+                    { value: '30%', label: 'Carbon Sequestered' },
+                    { value: 'Biodegradable', label: 'In 1-5 Years' }
+                ],
+                benefits: [
+                    'Naturally breathable and moisture-wicking',
+                    'Regenerative grazing restores ecosystems',
+                    'Extremely durable — garments last decades',
+                    'Fully biodegradable and renewable'
+                ]
+            },
+            'recycled-poly': {
+                image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&h=1000&fit=crop',
+                title: 'Recycled Polyester',
+                desc: 'Created from post-consumer plastic bottles and pre-consumer textile waste, our recycled polyester diverts plastic from oceans and landfills. Advanced mechanical recycling preserves fiber quality while eliminating the need for virgin petroleum extraction.',
+                stats: [
+                    { value: '45%', label: 'Less CO₂ vs Virgin' },
+                    { value: '100%', label: 'Post-Consumer' },
+                    { value: 'GRS', label: 'Certified' },
+                    { value: '∞', label: 'Recyclable Again' }
+                ],
+                benefits: [
+                    'Diverts plastic from marine ecosystems',
+                    'Uses 59% less energy than virgin polyester',
+                    'Maintains performance and durability',
+                    'Part of closed-loop recycling system'
+                ]
+            },
+            'tencel': {
+                image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&h=1000&fit=crop',
+                title: 'TENCEL™ Lyocell',
+                desc: 'Derived from sustainably harvested wood pulp in a closed-loop process that recycles 99% of solvents. TENCEL™ Lyocell delivers a silk-like drape and exceptional breathability, making it ideal for our formal shirting and lining applications.',
+                stats: [
+                    { value: '99%', label: 'Solvent Recycled' },
+                    { value: 'FSC', label: 'Forest Certified' },
+                    { value: '50%', label: 'More Absorbent' },
+                    { value: 'Biodegradable', label: 'Compostable' }
+                ],
+                benefits: [
+                    'Botanical origin from renewable wood',
+                    'Closed-loop production — near zero waste',
+                    'Gentle on sensitive skin',
+                    'Fully compostable and biodegradable'
+                ]
+            },
+            'peace-silk': {
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&h=1000&fit=crop',
+                title: 'Peace Silk (Ahimsa)',
+                desc: 'Unlike conventional silk production, Peace Silk allows the silkworm moth to emerge from the cocoon before the silk is harvested. This cruelty-free process produces a matte, textured silk with a unique character — perfect for our most conscious evening accessories.',
+                stats: [
+                    { value: '100%', label: 'Cruelty-Free' },
+                    { value: 'Hand', label: 'Spun & Woven' },
+                    { value: 'Rural', label: 'Artisan Cooperatives' },
+                    { value: 'Rare', label: 'Limited Production' }
+                ],
+                benefits: [
+                    'No silkworms harmed in production',
+                    'Supports rural artisan livelihoods',
+                    'Unique texture and matte luster',
+                    'Preserves traditional craft techniques'
+                ]
+            }
+        };
+
+        // Animate counters on load
+        function animateCounter(id, target, suffix = '') {
+            const el = document.getElementById(id);
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 20);
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate hero stats
+            setTimeout(() => {
+                animateCounter('statWater', 2400000);
+                animateCounter('statCarbon', 1847);
+                animateCounter('statWaste', 94, '%');
+            }, 500);
+
+            // Animate progress bars
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const fill = entry.target;
+                        fill.style.width = fill.dataset.width;
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                observer.observe(bar);
+            });
+        });
+
+        // Material Explorer
+        function showMaterial(key) {
+            const data = materials[key];
+            if (!data) return;
+
+            // Update tabs
+            document.querySelectorAll('.material-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(data.title.toLowerCase().split(' ')[0].toLowerCase())) {
+                    tab.classList.add('active');
+                }
+            });
+
+            // Update image with fade
+            const img = document.getElementById('materialImage');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = data.image;
+                img.alt = data.title;
+                img.style.opacity = '1';
+            }, 300);
+
+            // Update info
+            const info = document.getElementById('materialInfo');
+            info.innerHTML = `
+                <h3>${data.title}</h3>
+                <p>${data.desc}</p>
+                <div class="material-stats">
+                    ${data.stats.map(s => `
+                        <div class="material-stat">
+                            <div class="material-stat-value">${s.value}</div>
+                            <div class="material-stat-label">${s.label}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <ul class="material-benefits">
+                    ${data.benefits.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // Carbon Calculator
+        function calculateFootprint() {
+            const type = document.getElementById('calcType').value;
+            const material = document.getElementById('calcMaterial').value;
+            const wears = parseInt(document.getElementById('calcWears').value) || 1;
+            const years = parseInt(document.getElementById('calcYears').value) || 1;
+
+            // Base emissions by garment type (kg CO2e)
+            const baseEmissions = {
+                'suit': 45,
+                'shirt': 12,
+                'shoes': 18,
+                'accessory': 3
+            };
+
+            // Material multiplier
+            const materialMultipliers = {
+                'conventional': 1.0,
+                'organic': 0.55,
+                'goldenice': 0.27
+            };
+
+            const totalWears = wears * years;
+            const base = baseEmissions[type];
+            const multiplier = materialMultipliers[material];
+            const perWear = ((base * multiplier) / totalWears).toFixed(2);
+
+            // Animate result
+            const resultEl = document.getElementById('resultValue');
+            let current = 0;
+            const target = parseFloat(perWear);
+            const increment = target / 30;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                resultEl.textContent = current.toFixed(2);
+            }, 30);
+
+            // Update comparison text
+            const comparison = document.getElementById('resultComparison');
+            if (material === 'goldenice') {
+                comparison.innerHTML = `kg CO₂e per wear<br><strong>Excellent choice!</strong> You're wearing one of the lowest-impact formal garments available.`;
+            } else if (material === 'organic') {
+                const savings = Math.round((1 - 0.55/1.0) * 100);
+                comparison.innerHTML = `kg CO₂e per wear<br><strong>Switch to Goldenice materials</strong> to reduce this by an additional <strong>${Math.round((1 - 0.27/0.55) * 100)}%</strong>`;
+            } else {
+                comparison.innerHTML = `kg CO₂e per wear<br><strong>Switch to Goldenice materials</strong> to reduce this by up to <strong>73%</strong>`;
+            }
+        }
+
+        // Pledge form
+        function handlePledge(e) {
+            e.preventDefault();
+            const email = document.getElementById('pledgeEmail').value;
+            if (email) {
+                showToast('Welcome to the movement! Check your inbox for your sustainability starter kit.');
+                document.getElementById('pledgeEmail').value = '';
+            }
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // Scroll animations for timeline
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            timelineObserver.observe(item);
+        });
+    </script>
+</body>
+</html>

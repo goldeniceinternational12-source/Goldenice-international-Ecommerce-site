@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Sales - Baby Collection | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8941F;
+            --black: #1A1A1A;
+            --charcoal: #2D2D2D;
+            --cream: #FAF8F5;
+            --white: #FFFFFF;
+            --gray: #6B6B6B;
+            --light-gray: #E8E8E8;
+            --success: #2E7D32;
+            --rose: #C9A0A0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .announcement-bar {
+            background: var(--black);
+            color: var(--gold);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--charcoal);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-icons a:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 100%);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '★';
+            position: absolute;
+            font-size: 300px;
+            color: rgba(212, 175, 55, 0.08);
+            top: -50px;
+            right: -50px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Filter Bar */
+        .filter-section {
+            background: var(--white);
+            padding: 25px 40px;
+            border-bottom: 1px solid var(--light-gray);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border: 1.5px solid var(--light-gray);
+            background: transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gray);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .sort-select {
+            padding: 10px 20px;
+            border: 1.5px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            background: var(--white);
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--light-gray);
+            background: var(--white);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .view-btn:hover, .view-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .products-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .products-grid.list-view .product-card {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            align-items: center;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: var(--gold-light);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+            letter-spacing: 0.5px;
+        }
+
+        .product-badge.bestseller {
+            background: var(--black);
+        }
+
+        .product-badge.limited {
+            background: var(--rose);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .wishlist-btn:hover {
+            background: var(--gold);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn.active {
+            background: var(--gold);
+            color: white;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--cream);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.9);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: bottom 0.4s;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .product-card:hover .quick-view {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .sold-count {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .current-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .add-to-cart {
+            width: 45px;
+            height: 45px;
+            background: var(--black);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart:hover {
+            background: var(--gold);
+            transform: scale(1.1);
+        }
+
+        .add-to-cart.added {
+            background: var(--success);
+        }
+
+        /* Age Filter Pills */
+        .age-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .age-pill {
+            padding: 10px 24px;
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--charcoal);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .age-pill:hover, .age-pill.active {
+            background: var(--gold);
+            color: white;
+            border-color: var(--gold);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            color: var(--light-gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: white;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--gold);
+        }
+
+        .newsletter-btn {
+            padding: 15px 35px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--black);
+            color: white;
+            padding: 18px 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Quick View Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--cream);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        .modal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .modal-image {
+            aspect-ratio: 1;
+            background: var(--cream);
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .modal-details {
+            padding: 40px;
+        }
+
+        .modal-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .size-selector {
+            margin-bottom: 25px;
+        }
+
+        .size-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .size-option {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--light-gray);
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .size-option:hover, .size-option.active {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+        }
+
+        .modal-add-cart {
+            width: 100%;
+            padding: 16px;
+            background: var(--black);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-add-cart:hover {
+            background: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            .modal-image img {
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                gap: 25px;
+            }
+            .products-section {
+                padding: 40px 20px;
+            }
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--light-gray) 25%, #f0f0f0 50%, var(--light-gray) 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Free Express Shipping on Orders Over $75 | Baby's Comfort is Our Priority
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <a href="#" class="logo">
+                <i class="fas fa-gem"></i>
+                Goldenice <span>International</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="./index.html">Home</a></li>
+                    
+                    <li><a href="#" class="active">Baby</a></li>
+                    <li><a href="./kids.html">Kids</a></li>
+                    <li><a href="./top sales.html">Sale</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="./sign in.html"><i class="fas fa-user"></i></a>
+                <a href="./wishlist.html"><i class="fas fa-heart"></i></a>
+                <a href="./bag.html" style="position: relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">Best Sellers</div>
+        <h1>Top Sales for Babies</h1>
+        <p>Discover our most loved baby essentials, curated from thousands of happy parents worldwide. Premium comfort for your little ones.</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="statProducts">0</div>
+                <div class="stat-label">Products</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statSold">0</div>
+                <div class="stat-label">Items Sold</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statHappy">0</div>
+                <div class="stat-label">Happy Parents</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-group">
+                <span class="filter-label">Filter by:</span>
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="clothing">Clothing</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+                <button class="filter-btn" data-filter="bedding">Bedding</button>
+                <button class="filter-btn" data-filter="feeding">Feeding</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Sort by:</span>
+                <select class="sort-select" id="sortSelect">
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Newest Arrivals</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Best Selling Baby Items</h2>
+            <div class="view-toggle">
+                <button class="view-btn active" id="gridView"><i class="fas fa-th"></i></button>
+                <button class="view-btn" id="listView"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+
+        <div class="age-filters">
+            <button class="age-pill active" data-age="all">All Ages</button>
+            <button class="age-pill" data-age="0-6">0-6 Months</button>
+            <button class="age-pill" data-age="6-12">6-12 Months</button>
+            <button class="age-pill" data-age="12-18">12-18 Months</button>
+            <button class="age-pill" data-age="18-24">18-24 Months</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Join the Goldenice Family</h2>
+        <p>Subscribe to receive exclusive offers, early access to new arrivals, and parenting tips from our experts.</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+            <button type="submit" class="newsletter-btn">
+            <a href="https://wa.me/7040856276">Subscribe</a>    </button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-gem"></i>
+                    Goldenice <span>International</span>
+                </a>
+                <p>Crafting premium baby essentials with love and care since 2010. Every piece is designed to provide the utmost comfort and safety for your precious little ones.</p>
+            </div>
+            <div class="footer-links">
+                
+            </div>
+            <div class="footer-links">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="./Track Order.html">Order Status</a></li>
+                    <li><a href="./Shipping Info.html">Shipping Info</a></li>
+                    <li><a href="./Returns.html">Returns</a></li>
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="./about.html">About Us</a></li>
+                    <li><a href="./Careers.html">Careers</a></li>
+                    <li><a href="./Sustainability.html">Sustainability</a></li>
+                    <li><a href="./press.html">Press</a></li>
+                    <li><a href="./Affiliates.html">Affiliates</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Goldenice International. All rights reserved.</p>
+            
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check"></i></div>
+        <div id="toastMessage">Added to cart</div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- Modal content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Organic Cotton Sleep Sack",
+                category: "bedding",
+                age: "0-6",
+                price: 45.00,
+                originalPrice: 65.00,
+                rating: 4.9,
+                reviews: 2847,
+                sold: 15234,
+                badge: "bestseller",
+                image: "https://images.unsplash.com/photo-1540479859555-17af45c78602?w=500&h=500&fit=crop",
+                description: "Premium organic cotton sleep sack with 2-way zipper for easy diaper changes. TOG rating 1.0 perfect for room temperatures 68-72°F."
+            },
+            {
+                id: 2,
+                name: "Bamboo Swaddle Blanket Set",
+                category: "bedding",
+                age: "0-6",
+                price: 38.00,
+                originalPrice: 55.00,
+                rating: 4.8,
+                reviews: 1956,
+                sold: 12890,
+                badge: "trending",
+                image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&h=500&fit=crop",
+                description: "Luxuriously soft bamboo swaddle blankets. Breathable, hypoallergenic, and stretchy for the perfect swaddle every time. Set of 3."
+            },
+            {
+                id: 3,
+                name: "Merino Wool Baby Booties",
+                category: "clothing",
+                age: "0-6",
+                price: 32.00,
+                originalPrice: 42.00,
+                rating: 4.7,
+                reviews: 1234,
+                sold: 9876,
+                badge: "popular",
+                image: "https://images.unsplash.com/photo-1522771930-78848dc92939?w=500&h=500&fit=crop",
+                description: "Hand-knitted merino wool booties with organic cotton lining. Adjustable tie ensures they stay on tiny feet. Machine washable."
+            },
+            {
+                id: 4,
+                name: "Silicone Feeding Set",
+                category: "feeding",
+                age: "6-12",
+                price: 28.00,
+                originalPrice: 40.00,
+                rating: 4.9,
+                reviews: 3421,
+                sold: 21567,
+                badge: "bestseller",
+                image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500&h=500&fit=crop",
+                description: "Complete feeding set including suction plate, bowl, spoon, and cup. 100% food-grade silicone, BPA-free, and dishwasher safe."
+            },
+            {
+                id: 5,
+                name: "Cashmere Baby Cardigan",
+                category: "clothing",
+                age: "6-12",
+                price: 89.00,
+                originalPrice: 120.00,
+                rating: 4.8,
+                reviews: 876,
+                sold: 5432,
+                badge: "limited",
+                image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500&h=500&fit=crop",
+                description: "Luxurious cashmere cardigan with pearl buttons. Hand-finished details and pre-washed for ultimate softness. Perfect for special occasions."
+            },
+            {
+                id: 6,
+                name: "Muslin Burp Cloth Pack",
+                category: "accessories",
+                age: "0-6",
+                price: 24.00,
+                originalPrice: 35.00,
+                rating: 4.6,
+                reviews: 2100,
+                sold: 18765,
+                badge: "popular",
+                image: "https://images.unsplash.com/photo-1599814693686-43e0c155a048?w=500&h=500&fit=crop",
+                description: "Super absorbent 6-layer muslin burp cloths. Gets softer with every wash. Generous size for full shoulder coverage. Pack of 4."
+            },
+            {
+                id: 7,
+                name: "Baby Carrier Premium",
+                category: "accessories",
+                age: "0-6",
+                price: 149.00,
+                originalPrice: 199.00,
+                rating: 4.9,
+                reviews: 4532,
+                sold: 32109,
+                badge: "bestseller",
+                image: "https://images.unsplash.com/photo-1590422749897-3d53b972d515?w=500&h=500&fit=crop",
+                description: "Ergonomic baby carrier with lumbar support and padded shoulder straps. Suitable from newborn to toddler (7-45 lbs). Multiple carrying positions."
+            },
+            {
+                id: 8,
+                name: "Linen Romper Set",
+                category: "clothing",
+                age: "12-18",
+                price: 52.00,
+                originalPrice: 75.00,
+                rating: 4.7,
+                reviews: 1543,
+                sold: 8765,
+                badge: "trending",
+                image: "https://images.unsplash.com/photo-1522771930-78848dc92939?w=500&h=500&fit=crop",
+                description: "Breathable European linen romper with matching bonnet. Natural temperature regulation keeps baby cool in summer and warm in winter."
+            },
+            {
+                id: 9,
+                name: "Nursing Pillow Deluxe",
+                category: "feeding",
+                age: "0-6",
+                price: 65.00,
+                originalPrice: 85.00,
+                rating: 4.8,
+                reviews: 3890,
+                sold: 25678,
+                badge: "popular",
+                image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=500&fit=crop",
+                description: "Memory foam nursing pillow with removable organic cotton cover. Provides optimal positioning for breastfeeding and bottle feeding."
+            },
+            {
+                id: 10,
+                name: "Wooden Teething Ring",
+                category: "accessories",
+                age: "6-12",
+                price: 18.00,
+                originalPrice: 25.00,
+                rating: 4.5,
+                reviews: 2341,
+                sold: 19876,
+                badge: "trending",
+                image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500&h=500&fit=crop",
+                description: "Natural maple wood teething ring with organic cotton bunny ears. Safe, non-toxic, and perfectly sized for little hands to grip."
+            },
+            {
+                id: 11,
+                name: "Velvet Baby Headband",
+                category: "accessories",
+                age: "0-6",
+                price: 15.00,
+                originalPrice: 22.00,
+                rating: 4.6,
+                reviews: 1876,
+                sold: 14321,
+                badge: "popular",
+                image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&h=500&fit=crop",
+                description: "Soft velvet headband with handmade bow. Stretchy nylon band ensures comfortable fit without leaving marks. Available in 12 colors."
+            },
+            {
+                id: 12,
+                name: "Convertible Crib Sheet Set",
+                category: "bedding",
+                age: "0-6",
+                price: 42.00,
+                originalPrice: 60.00,
+                rating: 4.9,
+                reviews: 4123,
+                sold: 28976,
+                badge: "bestseller",
+                image: "https://images.unsplash.com/photo-1540479859555-17af45c78602?w=500&h=500&fit=crop",
+                description: "Premium fitted crib sheets with deep pockets and elastic all around. Fits standard and convertible cribs. Set of 2 with matching pillowcase."
+            }
+        ];
+
+        // State
+        let cartCount = 0;
+        let currentFilter = 'all';
+        let currentAge = 'all';
+        let currentSort = 'popular';
+        let wishlist = new Set();
+        let isGridView = true;
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const cartCountEl = document.getElementById('cartCount');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const modalClose = document.getElementById('modalClose');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            animateStats();
+            renderProducts();
+            setupEventListeners();
+        });
+
+        // Animate Stats
+        function animateStats() {
+            const stats = [
+                { el: document.getElementById('statProducts'), target: products.length, suffix: '+' },
+                { el: document.getElementById('statSold'), target: 250000, suffix: '+' },
+                { el: document.getElementById('statHappy'), target: 50000, suffix: '+' }
+            ];
+
+            stats.forEach(stat => {
+                let current = 0;
+                const increment = stat.target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    stat.el.textContent = Math.floor(current).toLocaleString() + stat.suffix;
+                }, 30);
+            });
+        }
+
+        // Render Products
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                const matchCategory = currentFilter === 'all' || p.category === currentFilter;
+                const matchAge = currentAge === 'all' || p.age === currentAge;
+                return matchCategory && matchAge;
+            });
+
+            // Sort
+            filtered.sort((a, b) => {
+                switch(currentSort) {
+                    case 'price-low': return a.price - b.price;
+                    case 'price-high': return b.price - a.price;
+                    case 'rating': return b.rating - a.rating;
+                    case 'newest': return b.id - a.id;
+                    default: return b.sold - a.sold;
+                }
+            });
+
+            productsGrid.innerHTML = filtered.map(product => `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-badge ${product.badge}">${product.badge}</div>
+                    <button class="wishlist-btn ${wishlist.has(product.id) ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        <div class="quick-view" onclick="openModal(${product.id})">Quick View</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-rating">
+                            <span class="stars">${getStars(product.rating)}</span>
+                            <span class="rating-count">(${product.reviews.toLocaleString()})</span>
+                        </div>
+                        <div class="sold-count">
+                            <i class="fas fa-fire"></i> ${product.sold.toLocaleString()} sold
+                        </div>
+                        <div class="product-footer">
+                            <div class="price">
+                                <span class="current-price">$${product.price.toFixed(2)}</span>
+                                <span class="original-price">$${product.originalPrice.toFixed(2)}</span>
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < full; i++) stars += '<i class="fas fa-star"></i>';
+            if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+            for (let i = full + (half ? 1 : 0); i < 5; i++) stars += '<i class="far fa-star"></i>';
+            return stars;
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.filter;
+                    renderProducts();
+                });
+            });
+
+            // Age pills
+            document.querySelectorAll('.age-pill').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.age-pill').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentAge = e.target.dataset.age;
+                    renderProducts();
+                });
+            });
+
+            // Sort select
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+
+            // View toggle
+            document.getElementById('gridView').addEventListener('click', () => {
+                isGridView = true;
+                productsGrid.classList.remove('list-view');
+                document.getElementById('gridView').classList.add('active');
+                document.getElementById('listView').classList.remove('active');
+            });
+
+            document.getElementById('listView').addEventListener('click', () => {
+                isGridView = false;
+                productsGrid.classList.add('list-view');
+                document.getElementById('listView').classList.add('active');
+                document.getElementById('gridView').classList.remove('active');
+            });
+
+            // Modal close
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) closeModal();
+            });
+
+            // Newsletter
+            document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('Successfully subscribed to our newsletter!');
+                e.target.reset();
+            });
+        }
+
+        // Actions
+        function addToCart(id) {
+            cartCount++;
+            cartCountEl.textContent = cartCount;
+            
+            const btn = document.querySelector(`[data-id="${id}"] .add-to-cart`);
+            btn.classList.add('added');
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = '<i class="fas fa-shopping-bag"></i>';
+            }, 1500);
+
+            const product = products.find(p => p.id === id);
+            showToast(`${product.name} added to cart`);
+        }
+
+        function toggleWishlist(id) {
+            const btn = document.querySelector(`[data-id="${id}"] .wishlist-btn`);
+            if (wishlist.has(id)) {
+                wishlist.delete(id);
+                btn.classList.remove('active');
+                showToast('Removed from wishlist');
+            } else {
+                wishlist.add(id);
+                btn.classList.add('active');
+                showToast('Added to wishlist');
+            }
+        }
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            modalContent.innerHTML = `
+                <div class="modal-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="modal-details">
+                    <div class="product-category">${product.category}</div>
+                    <h2>${product.name}</h2>
+                    <div class="product-rating" style="margin: 15px 0;">
+                        <span class="stars">${getStars(product.rating)}</span>
+                        <span class="rating-count">(${product.reviews.toLocaleString()} reviews)</span>
+                    </div>
+                    <div class="modal-price">$${product.price.toFixed(2)} <span style="text-decoration: line-through; color: var(--gray); font-size: 1.1rem;">$${product.originalPrice.toFixed(2)}</span></div>
+                    <p class="modal-description">${product.description}</p>
+                    <div class="sold-count" style="margin-bottom: 20px;">
+                        <i class="fas fa-fire"></i> ${product.sold.toLocaleString()} sold this month
+                    </div>
+                    <div class="size-selector">
+                        <label>Select Size:</label>
+                        <div class="size-options">
+                            <button class="size-option">0-3M</button>
+                            <button class="size-option active">3-6M</button>
+                            <button class="size-option">6-9M</button>
+                            <button class="size-option">9-12M</button>
+                        </div>
+                    </div>
+                    <button class="modal-add-cart" onclick="addToCart(${product.id}); closeModal();">
+                        <i class="fas fa-shopping-bag"></i> Add to Cart - $${product.price.toFixed(2)}
+                    </button>
+                </div>
+            `;
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

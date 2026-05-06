@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returns & Exchanges | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #A68A4F;
+            --gold-light: #f0e6d3;
+            --black: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --success: #27ae60;
+            --success-light: #d4edda;
+            --warning: #f39c12;
+            --error: #e74c3c;
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 40px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .top-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .top-bar span {
+            color: var(--gold);
+        }
+
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            position: relative;
+            color: var(--black);
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        /* Hero Section */
+        .returns-hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            padding: 80px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .returns-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--gold);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2rem;
+        }
+
+        .returns-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .returns-hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* Return Process Steps */
+        .process-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--medium-gray);
+            font-size: 1.05rem;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-light);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 20px;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            line-height: 1.5;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 60px;
+            right: -36px;
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            opacity: 0.3;
+        }
+
+        .step-card:last-child .step-connector {
+            display: none;
+        }
+
+        /* Policy Cards */
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .policy-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+        }
+
+        .policy-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .policy-card h3 span {
+            font-size: 1.5rem;
+        }
+
+        .policy-card ul {
+            list-style: none;
+        }
+
+        .policy-card ul li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .policy-card ul li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .policy-card .note {
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--gold-light);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+        }
+
+        /* Return Tracker */
+        .tracker-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+        }
+
+        .tracker-form {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .tracker-input-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .tracker-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tracker-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .tracker-btn {
+            padding: 16px 32px;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .tracker-btn:hover {
+            background: var(--gold-dark);
+        }
+
+        /* Timeline */
+        .timeline {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .timeline-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-header p {
+            color: var(--medium-gray);
+        }
+
+        .timeline-steps {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-steps::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .timeline-item.completed .timeline-dot {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(201, 169, 110, 0); }
+        }
+
+        .timeline-content {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-content p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* Return Form */
+        .return-form-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 48px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+        }
+
+        .form-group label .required {
+            color: var(--error);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .preview-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 18px;
+            background: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 48px;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--gold);
+            color: var(--white);
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 32px 24px;
+        }
+
+        .faq-answer p {
+            color: var(--medium-gray);
+            line-height: 1.7;
+        }
+
+        /* Contact Banner */
+        .contact-banner {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 20px;
+            padding: 48px;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .contact-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .contact-option:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-option span:first-child {
+            font-size: 1.5rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            min-width: 300px;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 24px 24px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-connector {
+                display: none;
+            }
+
+            .policy-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .returns-hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .policy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tracker-input-group {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .tracker-section,
+            .return-form-section,
+            .contact-banner {
+                padding: 32px 24px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Hassle-Free Returns Within <span>30 Days</span> | Free Return Shipping on Defective Items
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <button class="mobile-menu-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="#" class="logo">Golden<span>ice</span></a>
+
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                
+                
+                <li><a href="./newarrivals.html">New Arrivals</a></li>
+                <li><a href="./top sales.html">Sale</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <a href="./sign in.html">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    </a>
+                    
+                </button>
+
+                <button class="icon-btn">
+                    <a href="./bag.html">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">2</span>
+                    </a>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <a href="./Privacy Policy.html">Support</a> <span>/</span> Returns & Exchanges
+    </div>
+
+    <!-- Hero Section -->
+    <section class="returns-hero">
+        <div class="hero-content">
+            <div class="hero-icon">↩</div>
+            <h1>Returns & Exchanges</h1>
+            <p>Your satisfaction is our priority. We offer a seamless return process with full refunds or exchanges within 30 days of purchase.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">30</span>
+                    <span class="stat-label">Day Returns</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Refund Guarantee</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24h</span>
+                    <span class="stat-label">Processing Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- Return Process -->
+        <section class="process-section">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Four simple steps to return or exchange your item</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-connector"></div>
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📝</div>
+                    <h3>Request Return</h3>
+                    <p>Fill out the return form below or track your order to initiate a return request within 30 days.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-connector"></div>
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📦</div>
+                    <h3>Pack Item</h3>
+                    <p>Securely pack the item in original packaging with all tags attached. Include the return slip.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-connector"></div>
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🚚</div>
+                    <h3>Ship Back</h3>
+                    <p>Use our prepaid return label or drop off at any authorized courier location near you.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">💰</div>
+                    <h3>Get Refunded</h3>
+                    <p>Receive your refund within 5-7 business days after we inspect and approve the return.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Policy Details -->
+        <div class="policy-grid">
+            <div class="policy-card">
+                <h3><span>✓</span> Eligible Items</h3>
+                <ul>
+                    <li>Unworn items with original tags</li>
+                    <li>Items purchased within 30 days</li>
+                    <li>Defective or damaged products</li>
+                    <li>Wrong size or color received</li>
+                    <li>Items not meeting description</li>
+                </ul>
+                <div class="note">Sale items over 50% off are final sale unless defective.</div>
+            </div>
+
+            <div class="policy-card">
+                <h3><span>✗</span> Non-Returnable</h3>
+                <ul>
+                    <li>Intimate apparel (swimwear, undergarments)</li>
+                    <li>Personalized or custom-made items</li>
+                    <li>Items without original packaging</li>
+                    <li>Products damaged by customer misuse</li>
+                    <li>Gift cards and digital products</li>
+                </ul>
+                <div class="note">Perfumes and cosmetics must be unopened for hygiene reasons.</div>
+            </div>
+
+            <div class="policy-card">
+                <h3><span>↻</span> Exchange Options</h3>
+                <ul>
+                    <li>Same item different size/color</li>
+                    <li>Store credit for future purchases</li>
+                    <li>Exchange for different item (price adjusted)</li>
+                    <li>Full refund to original payment method</li>
+                    <li>Partial refund for minor defects</li>
+                </ul>
+                <div class="note">Exchanges are subject to stock availability.</div>
+            </div>
+        </div>
+
+        <!-- Return Tracker -->
+        <section class="tracker-section">
+            <div class="section-header">
+                <h2>Track Your Return</h2>
+                <p>Enter your order number or return ID to check status</p>
+            </div>
+
+            <div class="tracker-form">
+                <div class="tracker-input-group">
+                    <input type="text" class="tracker-input" id="returnIdInput" placeholder="Enter Order # (e.g., ORD-2026-001234) or Return ID">
+                    <button class="tracker-btn" onclick="trackReturn()">Track Return</button>
+                </div>
+            </div>
+
+            <div class="timeline" id="returnTimeline">
+                <div class="timeline-header">
+                    <h3>Return Status: <span style="color: var(--gold);">In Transit</span></h3>
+                    <p>Return ID: RET-2026-884721 | Order: ORD-2026-001234</p>
+                </div>
+                <div class="timeline-steps">
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot">✓</div>
+                        <div class="timeline-content">
+                            <h4>Return Requested</h4>
+                            <p>Your return request has been submitted and approved.</p>
+                            <div class="timeline-date">May 2, 2026 at 10:30 AM</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot">✓</div>
+                        <div class="timeline-content">
+                            <h4>Return Label Generated</h4>
+                            <p>Prepaid shipping label sent to your email. Package dropped off at Lagos Hub.</p>
+                            <div class="timeline-date">May 3, 2026 at 2:15 PM</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-dot">●</div>
+                        <div class="timeline-content">
+                            <h4>In Transit to Warehouse</h4>
+                            <p>Package is on its way to our processing center. Estimated arrival: May 6, 2026.</p>
+                            <div class="timeline-date">Current Status</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">○</div>
+                        <div class="timeline-content">
+                            <h4>Inspection & Processing</h4>
+                            <p>Our team will inspect the item and process your refund or exchange.</p>
+                            <div class="timeline-date">Pending</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">○</div>
+                        <div class="timeline-content">
+                            <h4>Refund Issued</h4>
+                            <p>Refund will be credited to your original payment method within 5-7 business days.</p>
+                            <div class="timeline-date">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Return Request Form -->
+        <section class="return-form-section">
+            <div class="section-header">
+                <h2>Start a Return</h2>
+                <p>Fill out the form below to initiate your return request</p>
+            </div>
+
+            <form class="form-grid" id="returnForm" onsubmit="submitReturn(event)">
+                <div class="form-group">
+                    <label>Order Number <span class="required">*</span></label>
+                    <input type="text" required placeholder="e.g., ORD-2026-001234">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Item to Return <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Select item from order...</option>
+                        <option>Royal Velvet Tuxedo - $450</option>
+                        <option>Silk Evening Gown - $380</option>
+                        <option>Classic Business Suit - $320</option>
+                        <option>Linen Summer Blazer - $185</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Return Reason <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Select reason...</option>
+                        <option value="size">Wrong Size</option>
+                        <option value="color">Wrong Color</option>
+                        <option value="defective">Defective/Damaged</option>
+                        <option value="not-described">Not as Described</option>
+                        <option value="changed">Changed My Mind</option>
+                        <option value="late">Arrived Too Late</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Detailed Description</label>
+                    <textarea placeholder="Please describe the issue in detail (e.g., defect location, sizing issue, etc.)"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Upload Photos (Optional)</label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <input type="file" id="fileInput" multiple accept="image/*" onchange="handleFileSelect(event)">
+                        <div class="upload-icon">📷</div>
+                        <p>Click to upload photos of the item</p>
+                        <p style="font-size: 0.85rem; color: var(--medium-gray); margin-top: 8px;">Max 5 images, 5MB each</p>
+                    </div>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Resolution <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Choose option...</option>
+                        <option value="refund">Full Refund</option>
+                        <option value="exchange">Exchange for Same Item</option>
+                        <option value="store-credit">Store Credit</option>
+                        <option value="different">Exchange for Different Item</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Phone <span class="required">*</span></label>
+                    <input type="tel" required placeholder="+234 800 000 0000">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                <a href="https://wa.me/7040856276">Submit Return Request</a>    </button>
+            </form>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common return questions</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long do I have to return an item?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You have 30 days from the date of delivery to initiate a return. For defective items, we accept returns up to 60 days from delivery. The item must be unworn, unwashed, and have all original tags attached.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do I have to pay for return shipping?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Return shipping is free for defective items, wrong items sent, or items not matching the description. For size exchanges or change of mind returns within Nigeria, a flat fee of ₦2,500 applies. International return shipping costs are the responsibility of the customer unless the item is defective.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long does it take to get my refund?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Once we receive and inspect your return (typically 1-2 business days), refunds are processed within 24 hours. Depending on your payment method: Credit/Debit cards take 5-7 business days, Bank transfers take 3-5 business days, and Store credit is instant.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can I exchange an item for a different size or color?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Size and color exchanges are free for the same item (you only pay return shipping if applicable). If the desired size/color is out of stock, we will offer a full refund or store credit. Exchanges are processed as soon as we receive your returned item.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What if my item arrives damaged or defective?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We sincerely apologize for any inconvenience. Please contact us within 48 hours of delivery with photos of the damage. We will arrange a free return pickup, offer a full refund, or send a replacement immediately at no extra cost. Your satisfaction is guaranteed.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Can I return a gift I received?
+                        <div class="faq-toggle">+</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, gifts can be returned for store credit equal to the purchase price. You will need the order number or gift receipt. If you prefer a refund to your own payment method, the original purchaser must initiate the return. Gift returns must also be within the 30-day window.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Banner -->
+        <section class="contact-banner">
+            <h2>Need Help With Your Return?</h2>
+            <p>Our dedicated support team is available to assist you with any return or exchange inquiries.</p>
+            <div class="contact-options">
+                <div class="contact-option">
+                    <span>📧</span>
+                    <div>
+                        <div style="font-weight: 600;">Email Us</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">goldeniceinternational12@gmail.com</div>
+                    </div>
+                </div>
+                <div class="contact-option">
+                    <span>📞</span>
+                    <div>
+                        <div style="font-weight: 600;">Call Us</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">07040856276 GOLDICE</div>
+                    </div>
+                </div>
+                <div class="contact-option">
+                    <span>💬</span>
+                    <div>
+                        <div style="font-weight: 600;">Live Chat</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Mon-Fri, 9AM-6PM WAT</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Golden<span>ice</span></a>
+                <p>Redefining elegance through timeless fashion. Goldenice International brings you curated collections for every occasion.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="./newarrivals.html">New Arrivals</a></li>
+                    <li><a href="./Best Sellers.html">Best Sellers</a></li>
+                    <li><a href="./mens.html">Men's Collection</a></li>
+                    <li><a href="./womenwears.html">Women's Collection</a></li>
+                    <li><a href="./kids.html">Kids & Babies</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="./Contact Us.html">Contact Us</a></li>
+                    <li><a href="./FAQs.html">FAQs</a></li>
+                    <li><a href="./Shipping Info.html">Shipping Info</a></li>
+                    
+                    <li><a href="./Size Guide.html">Size Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="./about.html">About Us</a></li>
+                    
+                    <li><a href="./Privacy Policy.html">Privacy Policy</a></li>
+                    <li><a href="./Terms of Service.html">Terms of Service</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Track Return
+        function trackReturn() {
+            const input = document.getElementById('returnIdInput');
+            const timeline = document.getElementById('returnTimeline');
+            
+            if (!input.value.trim()) {
+                showToast('Please enter an order or return ID', 'error');
+                input.focus();
+                return;
+            }
+
+            // Simulate loading
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="loading"></span> Tracking...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                timeline.classList.add('active');
+                showToast('Return status found!', 'success');
+                
+                // Scroll to timeline
+                timeline.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // File Upload Preview
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('filePreview');
+            
+            if (files.length > 5) {
+                showToast('Maximum 5 images allowed', 'error');
+                return;
+            }
+
+            preview.innerHTML = '';
+            
+            Array.from(files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`${file.name} exceeds 5MB limit`, 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'preview-item';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            if (files.length > 0) {
+                showToast(`${files.length} image(s) selected`, 'success');
+            }
+        }
+
+        // Submit Return Form
+        function submitReturn(event) {
+            event.preventDefault();
+            
+            const btn = event.target.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="loading"></span> Submitting...';
+            btn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                // Generate return ID
+                const returnId = 'RET-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+                
+                showToast(`Return request submitted! ID: ${returnId}`, 'success');
+                
+                // Reset form
+                event.target.reset();
+                document.getElementById('filePreview').innerHTML = '';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? '✓' : '✗';
+            
+            toast.innerHTML = `
+                <div style="width: 32px; height: 32px; background: ${type === 'success' ? 'var(--success)' : 'var(--error)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">${icon}</div>
+                <div>${message}</div>
+            `;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // Enter key on tracker input
+        document.getElementById('returnIdInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') trackReturn();
+        });
+    </script>
+</body>
+</html>

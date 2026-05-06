@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become an Affiliate | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #e94560;
+            --accent-hover: #d63d56;
+            --gold: #c9a227;
+            --gold-light: #f4e4a6;
+            --success: #00b894;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --border: #e8e8e8;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .btn-outline {
+            padding: 0.625rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #16213e 100%);
+            color: white;
+            padding: 6rem 2rem 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+            position: relative;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(233,69,96,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233,69,96,0.4);
+        }
+
+        .btn-gold {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            object-fit: cover;
+            height: 520px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--card);
+            color: var(--text);
+            padding: 1.25rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .card-1 {
+            top: 10%;
+            left: -30px;
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            bottom: 15%;
+            right: -20px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 2rem;
+            background: var(--card);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header-center h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-header-center p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .step-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .step-connector {
+            display: none;
+        }
+
+        /* Commission Calculator */
+        .calculator-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+        }
+
+        .calculator-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .calculator-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            color: var(--text-light);
+        }
+
+        .calculator-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201,162,39,0.1);
+        }
+
+        .slider-container {
+            margin-top: 0.5rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(233,69,96,0.3);
+        }
+
+        .slider-value {
+            text-align: right;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--primary), #16213e);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .result-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-period {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .result-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .breakdown-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .breakdown-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 0.25rem;
+        }
+
+        .breakdown-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            padding: 5rem 2rem;
+            background: var(--card);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .benefit-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--gold-light), rgba(201,162,39,0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .benefit-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Application Form */
+        .form-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--primary), #16213e);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,162,39,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-header h2 span {
+            color: var(--gold);
+        }
+
+        .form-header p {
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .application-form {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold);
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--gold), #d4a017);
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,162,39,0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            color: #ff7675;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #ff7675;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(6px);
+            padding: 2rem;
+        }
+
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-content {
+            background: var(--card);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            padding: 3rem;
+            text-align: center;
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--success), #00cec9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .success-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .success-content p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .success-details {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .success-details p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .success-details strong {
+            color: var(--primary);
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 5rem 2rem;
+            background: var(--bg);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            background: var(--accent);
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                height: 350px;
+            }
+
+            .calculator-body {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .stat {
+                text-align: center;
+            }
+
+            .calculator-container {
+                padding: 1.5rem;
+            }
+
+            .result-amount {
+                font-size: 2.5rem;
+            }
+
+            .application-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card,
+        .benefit-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Goldenice <span>International</span></a>
+            
+            <nav>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    
+                    <li><a href="#">Affiliate</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./Contact Us.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./sign in as a partner.html" class="btn-outline">Apply Now</a>
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>💎</span>
+                    <span>Premium Partner Program</span>
+                </div>
+                <h1>Turn Your Influence Into <span>Income</span></h1>
+                <p>Join Goldenice International's exclusive affiliate program and earn up to 20% commission on every sale. Partner with a trusted global fashion brand and monetize your audience.</p>
+                <div class="hero-cta">
+                    <a href="./sign in as a partner.html" class="btn-primary">
+                        Become an Affiliate
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#calculator" class="btn-gold">Calculate Earnings</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">20%</div>
+                        <div class="stat-label">Max Commission</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">30-Day</div>
+                        <div class="stat-label">Cookie Duration</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$5K+</div>
+                        <div class="stat-label">Top Monthly</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&auto=format&fit=crop&q=80" alt="Affiliate Partnership">
+                <div class="floating-card card-1">
+                    <div class="icon">💰</div>
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">This Month</div>
+                        <div style="font-size: 1.1rem; color: var(--accent);">+$2,450.00</div>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="icon">📈</div>
+                    <div>
+                        <div style="font-size: 0.8rem; opacity: 0.7;">Conversion</div>
+                        <div style="font-size: 1.1rem; color: var(--success);">4.8%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="section-container">
+            <div class="section-header-center">
+                <h2>How It Works</h2>
+                <p>Start earning in three simple steps. No technical knowledge required.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card" style="animation-delay: 0s;">
+                    <div class="step-number">1</div>
+                    <h3>Apply & Get Approved</h3>
+                    <p>Fill out our simple application form. Our team reviews and approves qualified partners within 24-48 hours.</p>
+                </div>
+                <div class="step-card" style="animation-delay: 0.1s;">
+                    <div class="step-number">2</div>
+                    <h3>Share Your Link</h3>
+                    <p>Receive your unique affiliate link and creative assets. Share on your blog, social media, or email list.</p>
+                </div>
+                <div class="step-card" style="animation-delay: 0.2s;">
+                    <div class="step-number">3</div>
+                    <h3>Earn Commissions</h3>
+                    <p>Earn up to 20% on every sale. Get paid monthly via PayPal, bank transfer, or store credit with bonuses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Calculator -->
+    <section class="calculator-section" id="calculator">
+        <div class="calculator-container">
+            <div class="calculator-header">
+                <h2>Earnings Calculator</h2>
+                <p>See how much you could earn based on your audience size</p>
+            </div>
+            <div class="calculator-body">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label>Monthly Visitors / Followers</label>
+                        <input type="number" id="visitorInput" value="10000" min="100" step="100">
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="visitorSlider" min="1000" max="1000000" value="10000" step="1000">
+                            <div class="slider-value" id="visitorValue">10,000</div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Conversion Rate (%)</label>
+                        <input type="number" id="conversionInput" value="2.5" min="0.1" max="10" step="0.1">
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="conversionSlider" min="0.1" max="10" value="2.5" step="0.1">
+                            <div class="slider-value" id="conversionValue">2.5%</div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Average Order Value ($)</label>
+                        <select id="aovSelect">
+                            <option value="45">$45 (Baby & Kids)</option>
+                            <option value="75" selected>$75 (Mixed Collections)</option>
+                            <option value="120">$120 (Men & Women)</option>
+                            <option value="200">$200 (Premium/Suits)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Commission Tier</label>
+                        <select id="tierSelect">
+                            <option value="10">Starter (0-10 sales) — 10%</option>
+                            <option value="15" selected>Partner (11-50 sales) — 15%</option>
+                            <option value="20">Ambassador (50+ sales) — 20%</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Estimated Monthly Earnings</div>
+                    <div class="result-amount" id="resultAmount">$2,812.50</div>
+                    <div class="result-period">per month</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Monthly Sales</div>
+                            <div class="breakdown-value" id="monthlySales">250</div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-label">Revenue</div>
+                            <div class="breakdown-value" id="monthlyRevenue">$18,750</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+        <div class="section-container">
+            <div class="section-header-center">
+                <h2>Why Partner With Us?</h2>
+                <p>Industry-leading benefits designed to help you succeed</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card" style="animation-delay: 0s;">
+                    <div class="benefit-icon">💎</div>
+                    <div class="benefit-content">
+                        <h3>High Commission Rates</h3>
+                        <p>Earn up to 20% per sale — among the highest in the fashion industry. Scale your earnings as you grow.</p>
+                    </div>
+                </div>
+                <div class="benefit-card" style="animation-delay: 0.05s;">
+                    <div class="benefit-icon">🍪</div>
+                    <div class="benefit-content">
+                        <h3>30-Day Cookie</h3>
+                        <p>Generous 30-day cookie duration ensures you get credited even if customers don't buy immediately.</p>
+                    </div>
+                </div>
+                <div class="benefit-card" style="animation-delay: 0.1s;">
+                    <div class="benefit-icon">🎨</div>
+                    <div class="benefit-content">
+                        <h3>Creative Assets</h3>
+                        <p>Access banners, product images, videos, and exclusive content. New assets added every season.</p>
+                    </div>
+                </div>
+                <div class="benefit-card" style="animation-delay: 0.15s;">
+                    <div class="benefit-icon">📊</div>
+                    <div class="benefit-content">
+                        <h3>Real-Time Dashboard</h3>
+                        <p>Track clicks, conversions, and earnings in real-time. Detailed analytics to optimize your strategy.</p>
+                    </div>
+                </div>
+                <div class="benefit-card" style="animation-delay: 0.2s;">
+                    <div class="benefit-icon">🎁</div>
+                    <div class="benefit-content">
+                        <h3>Exclusive Perks</h3>
+                        <p>Free products for review, early access to sales, bonus campaigns, and invitation-only events.</p>
+                    </div>
+                </div>
+                <div class="benefit-card" style="animation-delay: 0.25s;">
+                    <div class="benefit-icon">🤝</div>
+                    <div class="benefit-content">
+                        <h3>Dedicated Support</h3>
+                        <p>Personal affiliate manager, priority support, and monthly strategy calls for top performers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="form-section" id="apply">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Apply to Become an <span>Affiliate</span></h2>
+                <p>Join 2,000+ creators and influencers earning with Goldenice</p>
+            </div>
+            <form class="application-form" id="affiliateForm">
+                <div class="form-row">
+                    <div class="form-group" id="group-firstName">
+                        <label>First Name *</label>
+                        <input type="text" name="firstName" placeholder="John" required>
+                        <div class="error-message">Please enter your first name</div>
+                    </div>
+                    <div class="form-group" id="group-lastName">
+                        <label>Last Name *</label>
+                        <input type="text" name="lastName" placeholder="Doe" required>
+                        <div class="error-message">Please enter your last name</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group-email">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group" id="group-phone">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" id="group-country">
+                        <label>Country *</label>
+                        <select name="country" required>
+                            <option value="">Select your country</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="AU">Australia</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="IT">Italy</option>
+                            <option value="ES">Spain</option>
+                            <option value="NL">Netherlands</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message">Please select your country</div>
+                    </div>
+                    <div class="form-group" id="group-platform">
+                        <label>Primary Platform *</label>
+                        <select name="platform" required>
+                            <option value="">Select platform</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="blog">Blog / Website</option>
+                            <option value="pinterest">Pinterest</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="newsletter">Email Newsletter</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error-message">Please select your primary platform</div>
+                    </div>
+                </div>
+                <div class="form-group" id="group-profileUrl">
+                    <label>Profile / Website URL *</label>
+                    <input type="url" name="profileUrl" placeholder="https://instagram.com/yourhandle" required>
+                    <div class="error-message">Please enter your profile or website URL</div>
+                </div>
+                <div class="form-group" id="group-followers">
+                    <label>Audience Size *</label>
+                    <select name="followers" required>
+                        <option value="">Select audience size</option>
+                        <option value="1-5k">1,000 - 5,000</option>
+                        <option value="5-20k">5,000 - 20,000</option>
+                        <option value="20-50k">20,000 - 50,000</option>
+                        <option value="50-100k">50,000 - 100,000</option>
+                        <option value="100-500k">100,000 - 500,000</option>
+                        <option value="500k+">500,000+</option>
+                    </select>
+                    <div class="error-message">Please select your audience size</div>
+                </div>
+                <div class="form-group" id="group-message">
+                    <label>Tell Us About Your Audience</label>
+                    <textarea name="message" placeholder="Describe your niche, audience demographics, and why you'd be a great fit for Goldenice..."></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="./Affiliate Terms & Conditions.html">Affiliate Terms & Conditions</a> and <a href="./Privacy Policy.html">Privacy Policy</a> *</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="marketing" name="marketing">
+                    <label for="marketing">I want to receive affiliate tips, promotions, and exclusive offers via email</label>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <a href="https://wa.me/7040856276">
+                      Submit Application
+                    <span id="btnLoader" style="display: none;"> ⏳</span>
+                    </a>
+                    
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="section-header-center">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our affiliate program</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much can I earn as an affiliate?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our commission structure is tiered: Starter (10% for 0-10 sales/month), Partner (15% for 11-50 sales), and Ambassador (20% for 50+ sales). Top affiliates earn $5,000+ monthly. There's no cap on your earnings.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>When and how do I get paid?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Payments are processed on the 15th of each month for the previous month's commissions. We offer payment via PayPal, direct bank transfer (ACH/Wire), or store credit with a 10% bonus. Minimum payout threshold is $50.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long is the cookie duration?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a generous 30-day cookie duration. If a customer clicks your link and purchases within 30 days, you'll receive commission credit for that sale, even if they don't buy immediately.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need a website to apply?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No! While having a website or blog is beneficial, we accept affiliates from various platforms including Instagram, TikTok, YouTube, Pinterest, and email newsletters. Quality content and engaged audiences matter most.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I promote Goldenice internationally?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We ship to 50+ countries and accept affiliates worldwide. Your unique tracking link works globally, and commissions are paid in your local currency where supported.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What marketing materials do you provide?</span>
+                        <div class="faq-icon">▼</div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Approved affiliates get access to our creative library including banners, product photos, lifestyle images, videos, pre-written copy, seasonal lookbooks, and exclusive discount codes for your audience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3>Application Submitted!</h3>
+            <p>Thank you for your interest in partnering with Goldenice International. Our team will review your application within 24-48 hours.</p>
+            <div class="success-details">
+                <p><strong>Reference ID:</strong> <span id="refId">GIA-2026-78432</span></p>
+                <p><strong>Email:</strong> <span id="confirmEmail">john@example.com</span></p>
+                <p><strong>Next Steps:</strong> Check your email for confirmation and onboarding instructions.</p>
+            </div>
+            <button class="btn-primary" onclick="closeSuccessModal()" style="width: 100%; justify-content: center;">Got It!</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Goldenice International</h3>
+                <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">Premium fashion for the entire family. Quality, style, and comfort in every stitch.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Program</h3>
+                <ul>
+                    
+                    <li><a href="./sign in as a partner.html">Affiliate Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                   
+                    <li><a href="./Contact Us.html">Contact Manager</a></li>
+                    <li><a href="./Terms of Service.html">Terms & Conditions</a></li>
+                    <li><a href="./Privacy Policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+               
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Calculator Logic
+        const visitorInput = document.getElementById('visitorInput');
+        const visitorSlider = document.getElementById('visitorSlider');
+        const visitorValue = document.getElementById('visitorValue');
+        const conversionInput = document.getElementById('conversionInput');
+        const conversionSlider = document.getElementById('conversionSlider');
+        const conversionValue = document.getElementById('conversionValue');
+        const aovSelect = document.getElementById('aovSelect');
+        const tierSelect = document.getElementById('tierSelect');
+        const resultAmount = document.getElementById('resultAmount');
+        const monthlySales = document.getElementById('monthlySales');
+        const monthlyRevenue = document.getElementById('monthlyRevenue');
+
+        function formatNumber(num) {
+            return num.toLocaleString();
+        }
+
+        function calculateEarnings() {
+            const visitors = parseInt(visitorInput.value) || 0;
+            const conversion = parseFloat(conversionInput.value) || 0;
+            const aov = parseInt(aovSelect.value) || 75;
+            const commission = parseInt(tierSelect.value) || 15;
+
+            const sales = Math.round(visitors * (conversion / 100));
+            const revenue = sales * aov;
+            const earnings = revenue * (commission / 100);
+
+            resultAmount.textContent = '$' + earnings.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            monthlySales.textContent = formatNumber(sales);
+            monthlyRevenue.textContent = '$' + formatNumber(revenue);
+        }
+
+        // Sync sliders and inputs
+        visitorSlider.addEventListener('input', (e) => {
+            visitorInput.value = e.target.value;
+            visitorValue.textContent = formatNumber(parseInt(e.target.value));
+            calculateEarnings();
+        });
+
+        visitorInput.addEventListener('input', (e) => {
+            visitorSlider.value = e.target.value;
+            visitorValue.textContent = formatNumber(parseInt(e.target.value) || 0);
+            calculateEarnings();
+        });
+
+        conversionSlider.addEventListener('input', (e) => {
+            conversionInput.value = e.target.value;
+            conversionValue.textContent = e.target.value + '%';
+            calculateEarnings();
+        });
+
+        conversionInput.addEventListener('input', (e) => {
+            conversionSlider.value = e.target.value;
+            conversionValue.textContent = e.target.value + '%';
+            calculateEarnings();
+        });
+
+        aovSelect.addEventListener('change', calculateEarnings);
+        tierSelect.addEventListener('change', calculateEarnings);
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all
+                document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+                
+                // Open clicked if wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Form Validation & Submission
+        const form = document.getElementById('affiliateForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnLoader = document.getElementById('btnLoader');
+        const successModal = document.getElementById('successModal');
+
+        function validateField(field) {
+            const group = field.closest('.form-group');
+            let isValid = true;
+
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                isValid = false;
+            }
+
+            if (field.type === 'email' && field.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(field.value)) isValid = false;
+            }
+
+            if (field.type === 'url' && field.value) {
+                const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+                if (!urlRegex.test(field.value)) isValid = false;
+            }
+
+            if (isValid) {
+                group.classList.remove('error');
+            } else {
+                group.classList.add('error');
+            }
+
+            return isValid;
+        }
+
+        // Real-time validation
+        form.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.closest('.form-group').classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!validateField(field)) isValid = false;
+            });
+
+            if (!isValid) {
+                showToast('Please fill in all required fields correctly');
+                return;
+            }
+
+            // Simulate submission
+            submitBtn.disabled = true;
+            btnLoader.style.display = 'inline';
+
+            const formData = new FormData(form);
+            const email = formData.get('email');
+            
+            // Generate reference ID
+            const refId = 'GIA-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+            
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Show success modal
+            document.getElementById('refId').textContent = refId;
+            document.getElementById('confirmEmail').textContent = email;
+            successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            submitBtn.disabled = false;
+            btnLoader.style.display = 'none';
+            form.reset();
+        });
+
+        function closeSuccessModal() {
+            successModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: var(--primary);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: var(--shadow-hover);
+                z-index: 4000;
+                font-weight: 600;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize calculator
+        calculateEarnings();
+    </script>
+</body>
+</html>

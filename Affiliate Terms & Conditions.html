@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Terms & Conditions | Goldenice International</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #e94560;
+            --gold: #c9a227;
+            --gold-light: #f4e4a6;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --bg: #fafafa;
+            --card: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --text-muted: #999;
+            --border: #e8e8e8;
+            --border-light: #f0f0f0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .btn-primary {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent), #d63d56);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233,69,96,0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,162,39,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            opacity: 0.8;
+        }
+
+        .breadcrumb-separator {
+            opacity: 0.5;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 700px;
+        }
+
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.625rem 0.875rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .nav-link:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(201,162,39,0.1), rgba(233,69,96,0.05));
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-link .section-number {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            font-weight: 600;
+        }
+
+        .reading-progress {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border-light);
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* Content Area */
+        .content {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 120px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .section-header:hover {
+            border-color: var(--gold);
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            flex: 1;
+        }
+
+        .section-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .section-toggle:hover {
+            background: var(--border);
+        }
+
+        .section-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .section-body {
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            max-height: 5000px;
+            opacity: 1;
+        }
+
+        .section-body.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .content-section p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .content-section p strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .content-section ul, .content-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .content-section li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            padding-left: 0.5rem;
+        }
+
+        .content-section li::marker {
+            color: var(--gold);
+        }
+
+        .sub-section {
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--border-light);
+        }
+
+        .sub-section-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(201,162,39,0.08), rgba(233,69,96,0.04));
+            border-left: 4px solid var(--gold);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box.warning {
+            background: linear-gradient(135deg, rgba(253,203,110,0.1), rgba(253,203,110,0.05));
+            border-left-color: var(--warning);
+        }
+
+        .highlight-box.danger {
+            background: linear-gradient(135deg, rgba(214,48,49,0.08), rgba(214,48,49,0.04));
+            border-left-color: var(--danger);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: var(--text);
+        }
+
+        .highlight-box p strong {
+            color: var(--primary);
+        }
+
+        .definition-list {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .definition-item {
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .definition-term {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .definition-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Acceptance Section */
+        .acceptance-section {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .acceptance-box {
+            background: linear-gradient(135deg, var(--primary), #16213e);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .acceptance-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201,162,39,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .acceptance-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .acceptance-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .acceptance-box p {
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            padding: 1.25rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--gold);
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 0.95rem;
+            cursor: pointer;
+            line-height: 1.6;
+        }
+
+        .checkbox-group a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .signature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .signature-field {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            transition: var(--transition);
+        }
+
+        .signature-field:focus-within {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .signature-field label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .signature-field input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .signature-field input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .accept-btn {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--gold), #d4a017);
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .accept-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,162,39,0.3);
+        }
+
+        .accept-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(6px);
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            padding: 2.5rem;
+            text-align: center;
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--success), #00cec9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-hover);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 6rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .sidebar, .acceptance-section, .print-btn, .scroll-top, footer {
+                display: none !important;
+            }
+
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 0;
+            }
+
+            .content {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+
+            .content-section {
+                page-break-inside: avoid;
+            }
+
+            .section-body {
+                max-height: none !important;
+                opacity: 1 !important;
+            }
+
+            body {
+                background: white;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+                max-height: none;
+                order: -1;
+            }
+
+            .nav-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .nav-item {
+                margin-bottom: 0;
+            }
+
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+                border: 1px solid var(--border);
+                border-radius: 50px;
+            }
+
+            .reading-progress {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .signature-row {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .print-btn {
+                bottom: 1rem;
+                right: 1rem;
+                width: 48px;
+                height: 48px;
+            }
+
+            .scroll-top {
+                bottom: 1rem;
+                right: 4.5rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Goldenice <span>International</span></a>
+            
+            <nav>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                   
+                    <li><a href="./Affiliates.html">Affiliate Program</a></li>
+                    <li><a href="./Terms of Service.html" class="active">Terms & Conditions</a></li>
+                    <li><a href="./Contact Us.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="./sign in as a partner.html" class="btn-primary">Apply Now</a>
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-container">
+            <div class="breadcrumb">
+                <a href="./index.html">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#">Affiliate Program</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>Terms & Conditions</span>
+            </div>
+            <h1>Affiliate Terms & Conditions</h1>
+            <p>Please read these terms carefully before participating in the Goldenice International Affiliate Program. By applying, you agree to be bound by these terms.</p>
+            <div class="last-updated">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                </svg>
+                Last Updated: May 4, 2026
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">Table of Contents</div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button class="nav-link active" onclick="scrollToSection('sec1')">
+                        <span>Definitions</span>
+                        <span class="section-number">1</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec2')">
+                        <span>Enrollment</span>
+                        <span class="section-number">2</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec3')">
+                        <span>Commission Structure</span>
+                        <span class="section-number">3</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec4')">
+                        <span>Tracking & Cookies</span>
+                        <span class="section-number">4</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec5')">
+                        <span>Promotional Guidelines</span>
+                        <span class="section-number">5</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec6')">
+                        <span>Prohibited Activities</span>
+                        <span class="section-number">6</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec7')">
+                        <span>Payment Terms</span>
+                        <span class="section-number">7</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec8')">
+                        <span>Termination</span>
+                        <span class="section-number">8</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec9')">
+                        <span>Liability</span>
+                        <span class="section-number">9</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="scrollToSection('sec10')">
+                        <span>Modifications</span>
+                        <span class="section-number">10</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="reading-progress">
+                <div class="progress-label">
+                    <span>Reading Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <!-- Section 1: Definitions -->
+            <section class="content-section" id="sec1">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">1</div>
+                    <h2 class="section-title">Definitions</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p>For the purposes of these Terms and Conditions, the following definitions shall apply:</p>
+                    
+                    <div class="definition-list">
+                        <div class="definition-item">
+                            <div class="definition-term">"Company," "We," "Us," or "Our"</div>
+                            <div class="definition-desc">Refers to Goldenice International, its subsidiaries, affiliates, and parent companies, collectively referred to as the entity operating the Affiliate Program.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Affiliate," "You," or "Your"</div>
+                            <div class="definition-desc">Refers to the individual, entity, or organization that has applied to and been accepted into the Affiliate Program, authorized to promote Company products and services.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Affiliate Program"</div>
+                            <div class="definition-desc">The performance-based marketing program whereby Affiliates earn commissions for referring customers to Goldenice International through approved tracking links.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Affiliate Link" or "Tracking Link"</div>
+                            <div class="definition-desc">The unique URL provided to each Affiliate containing embedded tracking parameters to attribute sales and traffic to the Affiliate's account.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Commission"</div>
+                            <div class="definition-desc">The monetary compensation paid to the Affiliate based on a percentage of Qualifying Purchases, as determined by the applicable Commission Tier.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Qualifying Purchase"</div>
+                            <div class="definition-desc">A completed transaction made by a Referred Customer through a valid Affiliate Link, excluding returns, refunds, chargebacks, fraudulent transactions, and purchases made using the Affiliate's own payment methods.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Referred Customer"</div>
+                            <div class="definition-desc">A new or existing customer who clicks an Affiliate Link and completes a Qualifying Purchase within the Cookie Duration period.</div>
+                        </div>
+                        <div class="definition-item">
+                            <div class="definition-term">"Cookie Duration"</div>
+                            <div class="definition-desc">The period of thirty (30) days following a customer's initial click on an Affiliate Link, during which any purchase by that customer will be attributed to the Affiliate.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Enrollment -->
+            <section class="content-section" id="sec2">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">2</div>
+                    <h2 class="section-title">Enrollment & Eligibility</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>2.1 Application Process.</strong> To enroll in the Affiliate Program, you must complete and submit the online application form available on our website. All information provided must be accurate, complete, and current. We reserve the right to reject any application for any reason, including but not limited to:</p>
+                    <ul>
+                        <li>Submission of incomplete, false, or misleading information</li>
+                        <li>Operation of a website or platform containing objectionable material, including but not limited to content that is unlawful, defamatory, obscene, harassing, or discriminatory</li>
+                        <li>Previous termination from the Affiliate Program for violation of these Terms</li>
+                        <li>Residence in a country or jurisdiction where participation would violate applicable laws or sanctions</li>
+                        <li>Failure to meet minimum quality standards as determined by the Company in its sole discretion</li>
+                    </ul>
+
+                    <p><strong>2.2 Age Requirement.</strong> You must be at least eighteen (18) years of age, or the age of majority in your jurisdiction, whichever is greater, to participate in the Affiliate Program.</p>
+
+                    <p><strong>2.3 Account Security.</strong> Upon approval, you will receive access credentials to your Affiliate Dashboard. You are solely responsible for maintaining the confidentiality of your account information and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account.</p>
+
+                    <p><strong>2.4 Non-Exclusive Relationship.</strong> Your participation in the Affiliate Program does not create an exclusive relationship between you and the Company. We reserve the right to engage other affiliates, partners, and marketing channels at any time.</p>
+
+                    <div class="highlight-box">
+                        <p><strong>Important:</strong> Approval into the Affiliate Program does not constitute an endorsement by Goldenice International of your content, opinions, or business practices. Affiliates are independent contractors and not employees, agents, or representatives of the Company.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Commission Structure -->
+            <section class="content-section" id="sec3">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">3</div>
+                    <h2 class="section-title">Commission Structure & Tiers</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>3.1 Commission Rates.</strong> Commissions are calculated as a percentage of the net sale amount (excluding taxes, shipping, discounts, and returns) based on the following tier structure:</p>
+
+                    <div class="sub-section">
+                        <div class="sub-section-title">Commission Tiers</div>
+                        <ul>
+                            <li><strong>Starter Tier:</strong> 10% commission on Qualifying Purchases for affiliates generating 0–10 sales per calendar month</li>
+                            <li><strong>Partner Tier:</strong> 15% commission on Qualifying Purchases for affiliates generating 11–50 sales per calendar month</li>
+                            <li><strong>Ambassador Tier:</strong> 20% commission on Qualifying Purchases for affiliates generating 51 or more sales per calendar month</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>3.2 Tier Assignment.</strong> Your commission tier is determined based on the number of Qualifying Purchases completed in the preceding calendar month. Tier upgrades are applied on the first day of each month. Tier downgrades may occur if your sales volume falls below the threshold for two consecutive months.</p>
+
+                    <p><strong>3.3 Bonus Commissions.</strong> From time to time, the Company may offer bonus commissions, promotional rates, or special campaigns. Such bonuses are discretionary and will be communicated via email or through the Affiliate Dashboard. Bonus commissions are subject to these Terms unless expressly stated otherwise.</p>
+
+                    <p><strong>3.4 Commission Exclusions.</strong> No commission shall be paid on:</p>
+                    <ul>
+                        <li>Purchases made by the Affiliate themselves, their immediate family members, or employees</li>
+                        <li>Orders that are cancelled, returned, or refunded within thirty (30) days of purchase</li>
+                        <li>Transactions identified as fraudulent, abusive, or in violation of these Terms</li>
+                        <li>Gift card purchases (commissions apply when gift cards are redeemed for merchandise)</li>
+                        <li>Wholesale or bulk orders exceeding $5,000 in a single transaction unless pre-approved</li>
+                        <li>Sales attributed to other marketing channels (e.g., direct traffic, paid search, other affiliates) through our multi-touch attribution model</li>
+                    </ul>
+
+                    <div class="highlight-box warning">
+                        <p><strong>Note:</strong> Commission rates and tiers are subject to change with thirty (30) days' advance notice. Continued participation following such notice constitutes acceptance of the revised rates.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Tracking -->
+            <section class="content-section" id="sec4">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">4</div>
+                    <h2 class="section-title">Tracking, Cookies & Attribution</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>4.1 Cookie Duration.</strong> Our affiliate tracking system places a cookie on the customer's browser upon clicking your Affiliate Link. This cookie remains active for thirty (30) days. If the customer completes a Qualifying Purchase within this period, the sale will be attributed to you, provided no other affiliate's cookie has overwritten yours.</p>
+
+                    <p><strong>4.2 Last-Click Attribution.</strong> We operate on a last-click attribution model. If a customer clicks multiple Affiliate Links from different affiliates before making a purchase, the commission will be awarded to the affiliate whose link was clicked last within the Cookie Duration.</p>
+
+                    <p><strong>4.3 Cookie Limitations.</strong> You acknowledge and agree that:</p>
+                    <ul>
+                        <li>Cookies may be deleted, blocked, or disabled by users through browser settings, which may prevent tracking</li>
+                        <li>Private browsing modes, incognito windows, and certain ad-blocking software may interfere with cookie placement</li>
+                        <li>Mobile app purchases may not always be trackable if the user does not have cookies enabled</li>
+                        <li>The Company is not liable for lost commissions due to cookie deletion, blocking, or technical limitations beyond our reasonable control</li>
+                    </ul>
+
+                    <p><strong>4.4 Tracking Accuracy.</strong> While we employ industry-standard tracking technology, you acknowledge that tracking may not be 100% accurate in all circumstances. The Company's tracking records shall be the definitive and binding record of all clicks, conversions, and commissions.</p>
+
+                    <p><strong>4.5 Dispute Resolution.</strong> If you believe a commission has not been properly tracked, you must submit a dispute through your Affiliate Dashboard within sixty (60) days of the suspected transaction. Disputes submitted after this period will not be considered. We will investigate disputes in good faith and provide a response within fourteen (14) business days.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Promotional Guidelines -->
+            <section class="content-section" id="sec5">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">5</div>
+                    <h2 class="section-title">Promotional Guidelines</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>5.1 Approved Marketing Channels.</strong> You may promote Goldenice International products through the following channels, provided all content complies with these Terms:</p>
+                    <ul>
+                        <li>Personal websites, blogs, and content platforms</li>
+                        <li>Social media accounts (Instagram, TikTok, YouTube, Pinterest, Facebook, Twitter/X, etc.)</li>
+                        <li>Email newsletters and marketing campaigns (subject to anti-spam laws)</li>
+                        <li>Podcasts and video content</li>
+                        <li>Digital advertising (subject to restrictions in Section 6)</li>
+                    </ul>
+
+                    <p><strong>5.2 Brand Representation.</strong> When promoting our products, you must:</p>
+                    <ul>
+                        <li>Accurately represent our products, prices, and promotions</li>
+                        <li>Use only approved marketing materials provided through the Affiliate Dashboard</li>
+                        <li>Clearly disclose your affiliate relationship in accordance with FTC guidelines and applicable laws</li>
+                        <li>Not make false, misleading, or exaggerated claims about product efficacy, quality, or availability</li>
+                        <li>Not modify, alter, or distort our trademarks, logos, or brand assets without written permission</li>
+                    </ul>
+
+                    <p><strong>5.3 Disclosure Requirements.</strong> You must include a clear and conspicuous disclosure on all platforms where you share Affiliate Links, such as: "As a Goldenice International affiliate, I earn from qualifying purchases" or "#ad #goldenicepartner." The disclosure must be visible before the user clicks the link and must comply with the FTC's Endorsement Guides and equivalent regulations in your jurisdiction.</p>
+
+                    <p><strong>5.4 Content Standards.</strong> All promotional content must be:</p>
+                    <ul>
+                        <li>Truthful, accurate, and not misleading</li>
+                        <li>Respectful and free from hate speech, discrimination, or harassment</li>
+                        <li>Age-appropriate if targeting audiences that may include minors</li>
+                        <li>Compliant with all applicable laws, including advertising standards and consumer protection regulations</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>Best Practice:</strong> We encourage authentic, personal reviews and styling content. Affiliates who create high-quality, original content often see significantly higher conversion rates than those using generic promotional language.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Prohibited Activities -->
+            <section class="content-section" id="sec6">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">6</div>
+                    <h2 class="section-title">Prohibited Activities</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>6.1 Strictly Prohibited Conduct.</strong> Engaging in any of the following activities will result in immediate termination of your affiliate account, forfeiture of all pending commissions, and potential legal action:</p>
+
+                    <div class="sub-section">
+                        <div class="sub-section-title">Paid Search & Trademark Bidding</div>
+                        <ul>
+                            <li>Bidding on Goldenice International trademarks, brand terms, or misspellings in paid search campaigns (Google Ads, Bing Ads, etc.)</li>
+                            <li>Using our domain name (goldenice.com) or variations as display URLs in paid advertisements</li>
+                            <li>Engaging in direct linking (displaying our URL in ad copy) without express written permission</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-title">Spam & Unsolicited Communications</div>
+                        <ul>
+                            <li>Sending unsolicited commercial emails (spam) containing Affiliate Links</li>
+                            <li>Posting Affiliate Links in forums, comment sections, or social media groups without permission or relevance</li>
+                            <li>Using automated bots, scripts, or software to generate artificial clicks or impressions</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-title">Fraudulent Activity</div>
+                        <ul>
+                            <li>Making purchases through your own Affiliate Link using your own payment methods</li>
+                            <li>Encouraging or incentivizing others to make purchases solely to generate commissions (cookie stuffing, click fraud)</li>
+                            <li>Creating fake accounts, using stolen identities, or otherwise manipulating the tracking system</li>
+                            <li>Offering cashback, rebates, or rewards to customers that are not approved by the Company</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section">
+                        <div class="sub-section-title">Content Violations</div>
+                        <ul>
+                            <li>Promoting our products on websites or platforms containing illegal, pornographic, violent, or hate-related content</li>
+                            <li>Using our brand to promote competing products within the same content</li>
+                            <li>Creating websites, social media accounts, or content that impersonates Goldenice International or its employees</li>
+                            <li>Making health, medical, or therapeutic claims about our products</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box danger">
+                        <p><strong>Zero Tolerance:</strong> Fraudulent activity, including self-referrals and click fraud, will result in permanent ban from the Affiliate Program, reversal of all commissions, and potential referral to law enforcement authorities. We actively monitor for suspicious activity using advanced fraud detection systems.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Payment -->
+            <section class="content-section" id="sec7">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">7</div>
+                    <h2 class="section-title">Payment Terms</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>7.1 Payment Schedule.</strong> Commissions are calculated on a monthly basis and paid on the 15th day of the following month (or the next business day if the 15th falls on a weekend or holiday). For example, commissions earned in January will be paid on February 15th.</p>
+
+                    <p><strong>7.2 Minimum Payout Threshold.</strong> You must accrue a minimum of $50.00 (fifty US dollars) in commissions before a payment is issued. If your balance is below this threshold, it will roll over to the following month until the minimum is reached.</p>
+
+                    <p><strong>7.3 Payment Methods.</strong> We offer the following payment methods:</p>
+                    <ul>
+                        <li><strong>PayPal:</strong> Available globally. Funds typically arrive within 1-2 business days. PayPal fees may apply.</li>
+                        <li><strong>Bank Transfer (ACH/Wire):</strong> Available in select countries. Wire transfers may incur intermediary bank fees.</li>
+                        <li><strong>Store Credit:</strong> Receive your commission as Goldenice International store credit with a 10% bonus applied. Store credit never expires.</li>
+                    </ul>
+
+                    <p><strong>7.4 Currency & Conversion.</strong> All commissions are calculated and reported in US Dollars (USD). If you elect to receive payment in another currency, conversion will be performed at the prevailing exchange rate on the payment date, and currency conversion fees may apply.</p>
+
+                    <p><strong>7.5 Tax Obligations.</strong> You are solely responsible for reporting and paying all applicable taxes on your affiliate income. If required by law, we will issue tax forms (e.g., Form 1099-NEC for US affiliates) for annual earnings exceeding $600. Non-US affiliates may be required to submit tax documentation (e.g., W-8BEN) to claim treaty benefits.</p>
+
+                    <p><strong>7.6 Commission Adjustments.</strong> We reserve the right to withhold, deduct, or reverse commissions in the event of:</p>
+                    <ul>
+                        <li>Product returns or refunds initiated by the customer</li>
+                        <li>Credit card chargebacks or payment disputes</li>
+                        <li>Discovery of fraudulent or invalid transactions</li>
+                        <li>Violation of these Terms resulting in account termination</li>
+                    </ul>
+
+                    <div class="highlight-box warning">
+                        <p><strong>Hold Period:</strong> Commissions are subject to a 30-day validation period to account for potential returns and refunds. During this period, commissions are marked as "Pending" and become "Approved" only after the hold period expires without incident.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8: Termination -->
+            <section class="content-section" id="sec8">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">8</div>
+                    <h2 class="section-title">Termination</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>8.1 Termination by Affiliate.</strong> You may terminate your participation in the Affiliate Program at any time by providing written notice to affiliates@goldenice.com. Upon termination:</p>
+                    <ul>
+                        <li>Your Affiliate Links will be deactivated within 48 hours</li>
+                        <li>Any pending commissions that have passed the validation period will be paid according to the regular payment schedule</li>
+                        <li>You must immediately cease using all Goldenice International trademarks, marketing materials, and Affiliate Links</li>
+                        <li>You must remove all Goldenice International content from your platforms within seven (7) days</li>
+                    </ul>
+
+                    <p><strong>8.2 Termination by Company.</strong> We may terminate your affiliate account, with or without cause, at any time by providing written notice to your registered email address. We may terminate immediately without notice if:</p>
+                    <ul>
+                        <li>You violate any provision of these Terms</li>
+                        <li>You engage in fraudulent, deceptive, or illegal activity</li>
+                        <li>Your website or platform contains content that damages our brand reputation</li>
+                        <li>You fail to generate any Qualifying Purchases for a continuous period of twelve (12) months</li>
+                    </ul>
+
+                    <p><strong>8.3 Effect of Termination.</strong> Upon termination for any reason:</p>
+                    <ul>
+                        <li>All licenses granted to you herein shall immediately cease</li>
+                        <li>You forfeit any pending commissions that have not yet passed the validation period</li>
+                        <li>We reserve the right to withhold final payment if termination results from a violation of these Terms</li>
+                        <li>Sections 6, 8, 9, and 10 of these Terms shall survive termination</li>
+                    </ul>
+
+                    <p><strong>8.4 Reinstatement.</strong> Terminated affiliates may apply for reinstatement after twelve (12) months, subject to review and approval. Reinstatement is not guaranteed and will be evaluated on a case-by-case basis.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Liability -->
+            <section class="content-section" id="sec9">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">9</div>
+                    <h2 class="section-title">Limitation of Liability & Indemnification</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>9.1 Independent Contractor.</strong> You acknowledge and agree that you are an independent contractor and nothing in these Terms shall be construed to create an employment, partnership, joint venture, or agency relationship between you and Goldenice International. You have no authority to bind the Company to any obligation.</p>
+
+                    <p><strong>9.2 Disclaimer of Warranties.</strong> THE AFFILIATE PROGRAM IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. WE DO NOT WARRANT THAT THE PROGRAM WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT DEFECTS WILL BE CORRECTED.</p>
+
+                    <p><strong>9.3 Limitation of Liability.</strong> TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, GOLDENICE INTERNATIONAL SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, ARISING OUT OF OR RELATED TO THESE TERMS OR THE AFFILIATE PROGRAM, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+
+                    <p><strong>9.4 Cap on Liability.</strong> Our total cumulative liability to you for any claims arising under these Terms shall not exceed the total amount of commissions paid or payable to you in the twelve (12) months preceding the claim.</p>
+
+                    <p><strong>9.5 Indemnification.</strong> You agree to indemnify, defend, and hold harmless Goldenice International, its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses (including reasonable attorneys' fees) arising out of or in connection with:</p>
+                    <ul>
+                        <li>Your violation of these Terms</li>
+                        <li>Your violation of any third-party right, including intellectual property or privacy rights</li>
+                        <li>Your negligent or willful misconduct</li>
+                        <li>Any content you create or distribute in connection with the Affiliate Program</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 10: Modifications -->
+            <section class="content-section" id="sec10">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-number">10</div>
+                    <h2 class="section-title">Modifications & Governing Law</h2>
+                    <button class="section-toggle">▼</button>
+                </div>
+                <div class="section-body">
+                    <p><strong>10.1 Modifications.</strong> We reserve the right to modify, amend, or update these Terms at any time. Material changes will be communicated via email to your registered address and posted on the Affiliate Dashboard with at least thirty (30) days' advance notice. Your continued participation in the Affiliate Program following the effective date of any changes constitutes your acceptance of the revised Terms.</p>
+
+                    <p><strong>10.2 Governing Law.</strong> These Terms shall be governed by and construed in accordance with the laws of the State of New York, United States, without regard to its conflict of law principles.</p>
+
+                    <p><strong>10.3 Dispute Resolution.</strong> Any dispute arising out of or relating to these Terms shall first be addressed through good-faith negotiations between the parties. If such negotiations fail, the dispute shall be resolved through binding arbitration administered by the American Arbitration Association in accordance with its Commercial Arbitration Rules. The arbitration shall take place in New York, New York.</p>
+
+                    <p><strong>10.4 Severability.</strong> If any provision of these Terms is found to be invalid, illegal, or unenforceable by a court of competent jurisdiction, the remaining provisions shall continue in full force and effect.</p>
+
+                    <p><strong>10.5 Entire Agreement.</strong> These Terms constitute the entire agreement between you and Goldenice International regarding the Affiliate Program and supersede all prior or contemporaneous agreements, understandings, and communications, whether written or oral.</p>
+
+                    <p><strong>10.6 Contact Information.</strong> For questions regarding these Terms or the Affiliate Program, please contact us at:</p>
+                    <div class="highlight-box">
+                        <p><strong>Goldenice International Affiliate Team</strong><br>
+                        Email: <a href="goldeniceinternational12@gmail.com">
+                           affiliates@goldenice.com
+                        </a>     <br>
+                        Address: Port-Harcourt, Rivers State, Nigeria<br>
+                        Hours: Monday–Friday, 9:00 AM – 6:00 PM EST</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Acceptance Section -->
+            <div class="acceptance-section">
+                <div class="acceptance-box">
+                    <div class="acceptance-content">
+                        <h3>Accept Terms & Conditions</h3>
+                        <p>By checking the box below and clicking "I Agree," you acknowledge that you have read, understood, and agree to be bound by these Affiliate Terms and Conditions.</p>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="acceptTerms" onchange="toggleAcceptButton()">
+                            <label for="acceptTerms">I have read and agree to the Affiliate Terms and Conditions, Privacy Policy, and Commission Structure outlined above. I understand that violation of these terms may result in account termination and forfeiture of commissions.</label>
+                        </div>
+
+                        <div class="signature-row">
+                            <div class="signature-field">
+                                <label>Full Legal Name</label>
+                                <input type="text" id="legalName" placeholder="Type your full name" oninput="toggleAcceptButton()">
+                            </div>
+                            <div class="signature-field">
+                                <label>Date</label>
+                                <input type="text" id="signatureDate" readonly>
+                            </div>
+                        </div>
+
+                        <button class="accept-btn" id="acceptBtn" onclick="submitAcceptance()" disabled>
+                            <a href="./Affiliates.html">
+                                I Agree & Continue to Application
+                            </a>
+                            
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h3>Terms Accepted</h3>
+            <p>You have successfully agreed to the Affiliate Terms & Conditions. You will now be redirected to the application form.</p>
+            <button class="btn-primary" onclick="window.location.href='#'" style="width: 100%; justify-content: center;">
+                
+                Continue to Application
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()" aria-label="Print Terms">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <path d="M6 14h12v8H6z"/>
+        </svg>
+    </button>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Goldenice International</h3>
+                <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">Premium fashion for the entire family. Quality, style, and comfort in every stitch.</p>
+            </div>
+            <div class="footer-section">
+                
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="./Terms of Service.html">Terms & Conditions</a></li>
+                    <li><a href="./Privacy Policy.html">Privacy Policy</a></li>
+                   
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                   
+                    <li><a href="./Contact Manager.html">Contact Manager</a></li>
+                    <li><a href="./FAQs.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Set current date in signature field
+        document.getElementById('signatureDate').value = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                updateActiveNav(id);
+            }
+        }
+
+        // Update active nav
+        function updateActiveNav(activeId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`button[onclick="scrollToSection('${activeId}')"]`);
+            if (activeLink) activeLink.classList.add('active');
+        }
+
+        // Toggle section collapse
+        function toggleSection(header) {
+            const body = header.nextElementSibling;
+            const toggle = header.querySelector('.section-toggle');
+            
+            body.classList.toggle('collapsed');
+            toggle.classList.toggle('collapsed');
+        }
+
+        // Reading progress
+        function updateProgress() {
+            const sections = document.querySelectorAll('.content-section');
+            const windowHeight = window.innerHeight;
+            let readSections = 0;
+
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < windowHeight * 0.8) {
+                    readSections++;
+                }
+            });
+
+            const progress = Math.round((readSections / sections.length) * 100);
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = progress + '%';
+        }
+
+        // Scroll spy for nav
+        function onScroll() {
+            const sections = document.querySelectorAll('.content-section');
+            const scrollPos = window.scrollY + 150;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const bottom = top + section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < bottom) {
+                    updateActiveNav(id);
+                }
+            });
+
+            // Show/hide scroll to top
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+
+            updateProgress();
+        }
+
+        window.addEventListener('scroll', onScroll);
+
+        // Toggle accept button
+        function toggleAcceptButton() {
+            const checkbox = document.getElementById('acceptTerms');
+            const nameInput = document.getElementById('legalName');
+            const btn = document.getElementById('acceptBtn');
+
+            if (checkbox.checked && nameInput.value.trim().length > 2) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        }
+
+        // Submit acceptance
+        function submitAcceptance() {
+            const checkbox = document.getElementById('acceptTerms');
+            const name = document.getElementById('legalName').value.trim();
+
+            if (!checkbox.checked) {
+                showToast('Please accept the terms and conditions');
+                return;
+            }
+
+            if (name.length < 3) {
+                showToast('Please enter your full legal name');
+                return;
+            }
+
+            // Show success modal
+            document.getElementById('successModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const existing = document.querySelector('.toast-notification');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: var(--primary);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                box-shadow: var(--shadow-hover);
+                z-index: 4000;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.style.transform = 'translateX(-50%) translateY(0)', 10);
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Close modal on overlay click
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('successModal')) {
+                document.getElementById('successModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Initialize
+        onScroll();
+    </script>
+</body>
+</html>
